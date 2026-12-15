@@ -194,7 +194,7 @@ const SETTINGS = {
 
 const CATEGORIES = [
   { id: 'crm',     label: 'ระบบ CRM',              color: ['#FFF3DC', '#8A5A00'] },
-  { id: 'cms',     label: 'ระบบ CMS (The1Jobs)',   color: ['#E6F4EE', '#1B6B45'] },
+  { id: 'cms',     label: 'ระบบ CMS',   color: ['#E6F4EE', '#1B6B45'] },
   { id: 'mail',    label: 'อีเมล',                 color: ['#E8F1FB', '#0B4F94'] },
   { id: 'hr',      label: 'HRM / ลงเวลา',          color: ['#E6F4EE', '#1B6B45'] },
   { id: 'print',   label: 'เครื่องพิมพ์ / สแกน',     color: ['#FDF0E4', '#8A4A10'] },
@@ -959,7 +959,7 @@ const MANUALS = [
           },
           {
             title: "Go to CMS (ขั้นสุดท้าย)",
-            body: "เมื่อเพิ่มข้อมูลลูกค้าและที่อยู่ครบแล้ว กดเมนู Go to The1Jobs ระบบจะลิงก์ไปที่เว็บไซต์ CMS เพื่อจัดการ Order ของลูกค้าและ Match CV ส่งให้ลูกค้า"
+            body: "เมื่อเพิ่มข้อมูลลูกค้าและที่อยู่ครบแล้ว กดเมนู Go to CMS ระบบจะลิงก์ไปที่เว็บไซต์ CMS เพื่อจัดการ Order ของลูกค้าและ Match CV ส่งให้ลูกค้า"
           }
         ]
       },
@@ -978,14 +978,14 @@ const MANUALS = [
     id: "cms",
     cat: "cms",
     updated: "15/12/2026",
-    title: "คู่มือการใช้งานระบบ CMS (The1Jobs) สำหรับ Sale",
+    title: "คู่มือการใช้งานระบบ CMS สำหรับ Sale",
     desc: "ตั้งแต่เข้าสู่ระบบ เพิ่ม Order, Match CV ส่งให้ลูกค้า นัดสัมภาษณ์ ไปจนถึง Complete และ Check Status",
     sections: [
       {
         title: "ภาพรวมการทำงาน",
         steps: [
           {
-            title: "ขั้นตอนการทำงานในเว็บไซต์ The1Jobs",
+            title: "ขั้นตอนการทำงานในระบบ CMS",
             table: {
               head: [
                 "ขั้นที่",
@@ -996,12 +996,12 @@ const MANUALS = [
                 [
                   "1",
                   "Login",
-                  "เข้าหน้าเว็บไซต์ The1Jobs แล้ว Login เข้าสู่ระบบ"
+                  "เข้าหน้าเว็บไซต์ CMS แล้ว Login เข้าสู่ระบบ"
                 ],
                 [
                   "2",
                   "Dashboard",
-                  "หน้าหลักที่แสดงข้อมูลทั้งหมดในเว็บไซต์ The1Jobs"
+                  "หน้าหลักที่แสดงข้อมูลทั้งหมดในระบบ CMS"
                 ],
                 [
                   "3",
@@ -1056,8 +1056,8 @@ const MANUALS = [
             ]
           },
           {
-            title: "เข้าผ่านระบบ CRM (Go to The1Jobs)",
-            body: "ถ้ากดเมนู Go to The1Jobs จากระบบ CRM ระบบจะเข้าสู่หน้า Send to Customer เป็นหน้าแรก ซึ่งแสดงรายละเอียดข้อมูลของลูกค้าต่างๆ",
+            title: "เข้าผ่านระบบ CRM (Go to CMS)",
+            body: "ถ้ากดเมนู Go to CMS จากระบบ CRM ระบบจะเข้าสู่หน้า Send to Customer เป็นหน้าแรก ซึ่งแสดงรายละเอียดข้อมูลของลูกค้าต่างๆ",
             images: [
               "images/cms/p04-0.png"
             ]
@@ -2285,7 +2285,7 @@ const flatOf = m => m._flat || (m._flat = m.sections
   ? m.sections.flatMap((sec, si) => sec.steps.map((st, k) => ({ ...st, num: `${si + 1}.${k + 1}`, si, sec, first: k === 0 })))
   : m.steps.map((st, k) => ({ ...st, num: String(k + 1) })));
 const countText = m => m.sections ? `${m.sections.length} หัวข้อ` : `${m.steps.length} ขั้นตอน`;
-const IMG_VERSION = '4';   // เปลี่ยนเลขนี้เมื่อแก้รูป เพื่อให้เบราว์เซอร์โหลดรูปใหม่
+const IMG_VERSION = '5';   // เปลี่ยนเลขนี้เมื่อแก้รูป เพื่อให้เบราว์เซอร์โหลดรูปใหม่
 const imgsOf = s => (s.images || (s.image ? [s.image] : [])).map(u => u + (u.includes('?') ? '' : '?v=' + IMG_VERSION));
 document.addEventListener('click', e => {
   if (e.target.matches('.shots img')) { const z = document.createElement('div'); z.className = 'zoom'; z.innerHTML = `<img src="${e.target.getAttribute('src')}" alt="">`; z.onclick = () => z.remove(); document.body.appendChild(z); }
