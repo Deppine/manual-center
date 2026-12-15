@@ -194,6 +194,7 @@ const SETTINGS = {
 
 const CATEGORIES = [
   { id: 'crm',     label: 'ระบบ CRM',              color: ['#FFF3DC', '#8A5A00'] },
+  { id: 'cms',     label: 'ระบบ CMS (The1Jobs)',   color: ['#E6F4EE', '#1B6B45'] },
   { id: 'mail',    label: 'อีเมล',                 color: ['#E8F1FB', '#0B4F94'] },
   { id: 'hr',      label: 'HRM / ลงเวลา',          color: ['#E6F4EE', '#1B6B45'] },
   { id: 'print',   label: 'เครื่องพิมพ์ / สแกน',     color: ['#FDF0E4', '#8A4A10'] },
@@ -968,6 +969,1036 @@ const MANUALS = [
           {
             title: "สิ่งที่ต้องทำทุกครั้งที่เพิ่มลูกค้าใหม่",
             body: "☐ ค้นหาลูกค้าด้วยชื่อบริษัทหรือ Tax Number แล้ว ไม่พบในระบบ\n☐ กรอกข้อมูลบริษัท: Company Name EN, Tax ID, Mobile Phone, Office Phone, Business Type\n☐ เพิ่มผู้ติดต่อ: Email, First name, Last name, Mobile Phone, Office Phone\n☐ บันทึก Activity: เลือก Status → Action (และ Call Again date ถ้าเลือก Interested / Call Again)\n☐ กด Save\n☐ เปิดหน้ารายละเอียดลูกค้า แล้วเพิ่ม Address (Address No. เป็นตัวเลขเท่านั้น) และแนบภาพแผนที่\n☐ ส่งอนุมัติลูกค้า (แท็บ Approve Customer) กรอกทุนจดทะเบียน แล้วกด Submit\n☐ กด Go to CMS เพื่อจัดการ Order และ Match CV"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "cms",
+    cat: "cms",
+    updated: "15/12/2026",
+    title: "คู่มือการใช้งานระบบ CMS (The1Jobs) สำหรับ Sale",
+    desc: "ตั้งแต่เข้าสู่ระบบ เพิ่ม Order, Match CV ส่งให้ลูกค้า นัดสัมภาษณ์ ไปจนถึง Complete และ Check Status",
+    sections: [
+      {
+        title: "ภาพรวมการทำงาน",
+        steps: [
+          {
+            title: "ขั้นตอนการทำงานในเว็บไซต์ The1Jobs",
+            table: {
+              head: [
+                "ขั้นที่",
+                "ขั้นตอน",
+                "ทำอะไร"
+              ],
+              rows: [
+                [
+                  "1",
+                  "Login",
+                  "เข้าหน้าเว็บไซต์ The1Jobs แล้ว Login เข้าสู่ระบบ"
+                ],
+                [
+                  "2",
+                  "Dashboard",
+                  "หน้าหลักที่แสดงข้อมูลทั้งหมดในเว็บไซต์ The1Jobs"
+                ],
+                [
+                  "3",
+                  "Order Processing",
+                  "หน้าที่แสดงข้อมูล Order ของ Customer ที่เพิ่มเข้าไป"
+                ],
+                [
+                  "4",
+                  "Match CV",
+                  "เลือก CV ของ Candidate ไป Match กับตำแหน่งที่ลูกค้าต้องการ แล้วส่งให้ลูกค้า"
+                ],
+                [
+                  "5",
+                  "Interview Appointment",
+                  "นัดหมายสัมภาษณ์กับ Candidate และ Update Status"
+                ],
+                [
+                  "6",
+                  "Confirm",
+                  "Confirm กับทาง Candidate"
+                ]
+              ]
+            },
+            images: [
+              "images/cms/p02-0.png"
+            ]
+          },
+          {
+            title: "Data Flow Diagram ระหว่าง Sale, Recruit และ HR",
+            body: "Sale: ① สร้าง Order เข้าระบบ → ② ตรวจสอบ CV ของ Candidate → ③ Match CV ส่งให้ลูกค้า → ④ แจ้งขอนัดสัมภาษณ์ Candidate → ⑤ บันทึกผลสัมภาษณ์ของ Candidate กับลูกค้า\nRecruit: ตรวจสอบ Order → ตรวจสอบและเพิ่มข้อมูล Candidate → นัดสัมภาษณ์ → อัปเดตข้อมูล Candidate → ส่ง CV ให้ Sale → นัดสัมภาษณ์ Candidate กับลูกค้า → แจ้งผลสัมภาษณ์ให้ Candidate และ HR\nHR: นัด Candidate เข้าเซ็นสัญญาจ้าง → แจ้งผลการเซ็นสัญญา → บันทึกข้อมูล Candidate เข้าเป็นพนักงาน",
+            images: [
+              "images/cms/p42-0.png"
+            ]
+          }
+        ]
+      },
+      {
+        title: "การเข้าสู่ระบบ",
+        steps: [
+          {
+            title: "เข้าสู่ระบบ (Sign In)",
+            body: "ระบบจะแสดงหน้าต่างเข้าสู่ระบบ กรอก Email และ Password ให้ถูกต้อง แล้วกด Sign In",
+            images: [
+              "images/cms/p03-0.png"
+            ]
+          },
+          {
+            title: "ลืมรหัสผ่าน",
+            body: "① ที่หน้าเข้าสู่ระบบ กด I forgot my password ระบบจะไปที่หน้า Reset Password\n② กรอก Email แล้วกด Reset Pass\n③ เข้าไปเช็กอีเมล ยืนยันตัวตน ใส่รหัสผ่านใหม่ แล้วเข้าสู่ระบบอีกครั้ง",
+            images: [
+              "images/cms/p03-1.png"
+            ]
+          },
+          {
+            title: "เข้าผ่านระบบ CRM (Go to The1Jobs)",
+            body: "ถ้ากดเมนู Go to The1Jobs จากระบบ CRM ระบบจะเข้าสู่หน้า Send to Customer เป็นหน้าแรก ซึ่งแสดงรายละเอียดข้อมูลของลูกค้าต่างๆ",
+            images: [
+              "images/cms/p04-0.png"
+            ]
+          }
+        ]
+      },
+      {
+        title: "รู้จักเมนูและไอคอนในระบบ",
+        steps: [
+          {
+            title: "เมนูของ Sale",
+            table: {
+              head: [
+                "เมนู",
+                "ใช้ทำอะไร"
+              ],
+              rows: [
+                [
+                  "Dashboard",
+                  "แสดงรายชื่อลูกค้าทั้งหมดที่เพิ่มข้อมูลไว้"
+                ],
+                [
+                  "  › New CV",
+                  "รายชื่อ CV ใหม่ล่าสุดที่ทาง Recruit Generate"
+                ],
+                [
+                  "  › Send to Customer",
+                  "รายชื่อ Candidate ที่ส่งให้ลูกค้าแล้ว"
+                ],
+                [
+                  "  › Check Status",
+                  "รายชื่อ Candidate ที่ขอเช็กสถานะ"
+                ],
+                [
+                  "  › Order Processing",
+                  "Order ตำแหน่งงานที่กำลัง Process เปิดรับอยู่"
+                ],
+                [
+                  "  › My Customer",
+                  "รายละเอียดข้อมูลบริษัทที่เป็นลูกค้า"
+                ],
+                [
+                  "CV",
+                  "รายละเอียดข้อมูล Resume ทั้งหมดที่มีในระบบ"
+                ],
+                [
+                  "Calendar Appointment",
+                  "ตารางกิจกรรมนัดหมายบนปฏิทิน"
+                ],
+                [
+                  "  › Interview Customer",
+                  "ตารางนัดหมายระหว่าง Candidate กับลูกค้า"
+                ],
+                [
+                  "Order",
+                  "ข้อมูล Order (Requisition) ทั้งหมด"
+                ],
+                [
+                  "Customer",
+                  "ลิงก์ไปยังส่วนของ Customer ในระบบ CRM"
+                ],
+                [
+                  "New Report › Overall Report",
+                  "Report โดยรวมทั้งหมด"
+                ],
+                [
+                  "New Report › Requirement Report",
+                  "Report Candidate ที่มีความต้องการหรือสนใจ"
+                ],
+                [
+                  "New Report › Send CV Report",
+                  "Sale ส่ง CV Candidate ที่สนใจให้ Recruit"
+                ],
+                [
+                  "New Report › Appointment Report",
+                  "Report การนัดหมายของ Candidate"
+                ],
+                [
+                  "Manual",
+                  "คู่มือการใช้งานระบบ ทั้งแผนก Recruit และ Sale"
+                ]
+              ]
+            }
+          },
+          {
+            title: "ไอคอนต่างๆ ในระบบ",
+            table: {
+              head: [
+                "ไอคอน",
+                "ใช้ทำอะไร"
+              ],
+              rows: [
+                [
+                  "View (รูปตา สีเขียว)",
+                  "ดูข้อมูล CV ของ Candidate"
+                ],
+                [
+                  "PDF Resume (สีแดง)",
+                  "ดูข้อมูล CV ของ Candidate เป็นไฟล์ PDF"
+                ],
+                [
+                  "History Send to Client (สีฟ้า)",
+                  "เช็กประวัติที่เคยส่งให้ลูกค้า"
+                ],
+                [
+                  "Check Status (รูปโทรโข่ง สีส้ม)",
+                  "ขอ Check Status ของ Candidate"
+                ],
+                [
+                  "Manage Send to Customer (รูปเฟือง)",
+                  "จัดการข้อมูลของลูกค้า"
+                ],
+                [
+                  "Manage Check Status (รูปเฟือง)",
+                  "จัดการข้อมูลสถานะการ Check Status"
+                ],
+                [
+                  "Match CV (ลูกศร สีน้ำเงิน)",
+                  "Match CV ของ Candidate กับ Order ของลูกค้า"
+                ],
+                [
+                  "Edit Order (รูปดินสอ สีส้ม)",
+                  "แก้ไขข้อมูลของ Order"
+                ],
+                [
+                  "Delete Order (กากบาท สีแดง)",
+                  "ลบ Order ในระบบ"
+                ],
+                [
+                  "Management Customer (รูปดินสอ)",
+                  "แก้ไขและจัดการข้อมูลของลูกค้า"
+                ],
+                [
+                  "Management Customer (รถเข็น สีเขียว)",
+                  "เพิ่มและจัดการข้อมูลของลูกค้า"
+                ],
+                [
+                  "Repair CV (รูปประแจ สีส้ม)",
+                  "แก้ไข CV ที่ใช้งานไม่ได้ให้กลับมาใช้งานได้"
+                ],
+                [
+                  "Chat",
+                  "แสดงหน้าต่างการแชท"
+                ],
+                [
+                  "Copy Link",
+                  "Copy Link ของโปรไฟล์ Candidate"
+                ],
+                [
+                  "PDPA History",
+                  "เช็กประวัติของเอกสาร PDPA"
+                ],
+                [
+                  "Send to Customer History",
+                  "เช็กประวัติที่ส่งไปหาลูกค้า"
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        title: "การเพิ่ม Order",
+        note: "ก่อนเพิ่ม Order ให้กรอกชื่อ Order ที่ต้องการเพิ่มในช่องค้นหาก่อน เพื่อป้องกันการเพิ่มข้อมูลซ้ำ",
+        steps: [
+          {
+            title: "ค้นหา Order ก่อนเพิ่ม",
+            body: "เพิ่ม Order ได้ที่เมนู Order Processing หรือเมนู Order\nพิมพ์ชื่อ Order ที่ต้องการเพิ่มในช่อง Search ก่อน ถ้ายังไม่มี จึงเพิ่มใหม่",
+            images: [
+              "images/cms/p08-0.png"
+            ]
+          },
+          {
+            title: "กด New และกรอกข้อมูล Order",
+            body: "กดปุ่ม New ที่หัวข้อเมนู Order Processing ระบบจะแสดงหน้าต่าง New Order",
+            table: {
+              head: [
+                "ช่องข้อมูล",
+                "กรอกอะไร",
+                "ต้องกรอก"
+              ],
+              rows: [
+                [
+                  "Job Position",
+                  "ตำแหน่งงานที่ต้องการสร้าง Order",
+                  "✔"
+                ],
+                [
+                  "Customer Name",
+                  "ชื่อลูกค้าที่เพิ่มข้อมูลไว้ในระบบ CRM",
+                  "✔"
+                ],
+                [
+                  "Main Contact",
+                  "ผู้ติดต่อที่เพิ่มข้อมูลไว้ในระบบ CRM",
+                  "–"
+                ],
+                [
+                  "New",
+                  "จำนวน Candidate ที่ลูกค้าต้องการ",
+                  "✔"
+                ],
+                [
+                  "Existing",
+                  "จำนวน Candidate ที่มีอยู่แล้ว",
+                  "–"
+                ],
+                [
+                  "Replace",
+                  "จำนวน Candidate ที่ต้องการหาไปแทน",
+                  "–"
+                ],
+                [
+                  "Order Service",
+                  "ประเภทของงาน (ดูตารางด้านล่าง)",
+                  "✔"
+                ]
+              ]
+            },
+            images: [
+              "images/cms/p09-1.png"
+            ]
+          },
+          {
+            title: "ประเภทงาน (Order Service) และสถานที่ทำงาน (Work Place)",
+            table: {
+              head: [
+                "ตัวเลือก",
+                "หมายถึง"
+              ],
+              rows: [
+                [
+                  "Outsource",
+                  "ปิด Candidate ได้แล้ว Candidate ไปนั่งทำงานที่ Site ของลูกค้า แต่ยังเป็นพนักงานของบริษัทเรา"
+                ],
+                [
+                  "Placement",
+                  "ปิด Candidate ได้แล้ว Candidate ไปเป็นพนักงานของลูกค้าทันที"
+                ],
+                [
+                  "Project",
+                  "จ้างงานเป็นราย Project โดย Candidate ยังเป็นพนักงานบริษัทเรา"
+                ],
+                [
+                  "Work Place: Our customer",
+                  "ไปปฏิบัติงานที่บริษัทของลูกค้า"
+                ],
+                [
+                  "Work Place: Customer's customer",
+                  "ไปปฏิบัติงานที่บริษัทที่เป็นลูกค้าของลูกค้าอีกที"
+                ]
+              ]
+            }
+          },
+          {
+            title: "Location: เลือกที่อยู่ หรือเพิ่มที่อยู่ใหม่",
+            body: "เลือกที่อยู่เดิมที่เคยเพิ่มในระบบ CRM ได้ หรือสร้างที่อยู่ใหม่โดยเลือก + Add New Address แล้วกรอกข้อมูล",
+            table: {
+              head: [
+                "ช่องข้อมูล",
+                "กรอกอะไร",
+                "ต้องกรอก"
+              ],
+              rows: [
+                [
+                  "Address No.",
+                  "บ้านเลขที่ (กรอกเฉพาะตัวเลขเท่านั้น)",
+                  "✔"
+                ],
+                [
+                  "Building",
+                  "อาคาร/หมู่บ้าน",
+                  "–"
+                ],
+                [
+                  "Alley",
+                  "ตรอก/ซอย",
+                  "–"
+                ],
+                [
+                  "Road",
+                  "ถนน",
+                  "–"
+                ],
+                [
+                  "Zip Code",
+                  "รหัสไปรษณีย์",
+                  "✔"
+                ],
+                [
+                  "Sub Area",
+                  "แขวง/ตำบล (ต้องกรอกรหัสไปรษณีย์ก่อน จึงจะแสดงรายชื่อ)",
+                  "✔"
+                ],
+                [
+                  "Area",
+                  "เขต/อำเภอ (ระบบแสดงให้)",
+                  "–"
+                ],
+                [
+                  "Province",
+                  "จังหวัด (ระบบแสดงให้)",
+                  "–"
+                ],
+                [
+                  "Office Phone",
+                  "เบอร์โทรของบริษัทลูกค้า",
+                  "✔"
+                ],
+                [
+                  "Fax",
+                  "หมายเลข Fax ของลูกค้า",
+                  "–"
+                ],
+                [
+                  "BTS / MRT",
+                  "สถานีรถไฟฟ้าที่ใกล้กับบริษัทลูกค้า",
+                  "–"
+                ]
+              ]
+            },
+            images: [
+              "images/cms/p11-0.png"
+            ]
+          },
+          {
+            title: "Description: รายละเอียดตำแหน่งงาน",
+            table: {
+              head: [
+                "ช่องข้อมูล",
+                "กรอกอะไร"
+              ],
+              rows: [
+                [
+                  "Start Date",
+                  "วันที่เริ่มงาน"
+                ],
+                [
+                  "วันทำงาน",
+                  "จันทร์–ศุกร์ / จันทร์–เสาร์ / อื่นๆ (เลือกอื่นๆ จะมีช่องให้กรอกเพิ่ม)"
+                ],
+                [
+                  "เวลาทำงาน",
+                  "ช่วงเวลาทำงาน เช่น 8.30–17.30"
+                ],
+                [
+                  "Gender",
+                  "Not Specify (ไม่จำกัด) / Male / Female"
+                ],
+                [
+                  "Age",
+                  "ช่วงอายุที่ต้องการ (ถ้าไม่กำหนด ให้เลือก Min กับ Max ไว้)"
+                ],
+                [
+                  "Experience",
+                  "จำนวนปีประสบการณ์ 1–15 Year (ถ้าไม่ระบุ ให้เลือก Min)"
+                ],
+                [
+                  "Cost Range",
+                  "ช่วงของ Cost"
+                ],
+                [
+                  "Education Level",
+                  "ระดับการศึกษาที่ต้องการ"
+                ],
+                [
+                  "Branch",
+                  "สาขาที่ต้องการ"
+                ],
+                [
+                  "English Skill",
+                  "ระดับภาษาอังกฤษที่ต้องการ"
+                ],
+                [
+                  "Typing (Eng) / Typing (Thai)",
+                  "จำนวนคำที่พิมพ์ได้ต่อนาที ภาษาอังกฤษ / ไทย"
+                ],
+                [
+                  "Specific Required",
+                  "ความต้องการเฉพาะ"
+                ],
+                [
+                  "Programming / Database skill",
+                  "Skill ที่ต้องการ"
+                ],
+                [
+                  "Interview / Test",
+                  "ระบุว่าต้องสัมภาษณ์ / ทดสอบหรือไม่"
+                ],
+                [
+                  "Priority",
+                  "ความเร่งด่วนของ Order: Low / Medium / High"
+                ],
+                [
+                  "เบี้ยขยัน, คอมมิชชั่น, ค่ากะ, O.T., ค่าครองชีพ",
+                  "กรอกถ้ามี"
+                ]
+              ]
+            }
+          },
+          {
+            title: "กด Save",
+            body: "กรอกข้อมูลครบแล้ว กดปุ่ม Save ระบบจะบันทึก Order เข้าไปที่ Order Processing และเพิ่มไปในเมนู Sale Recruitment ของทาง Recruit"
+          }
+        ]
+      },
+      {
+        title: "การแก้ไขข้อมูล Order",
+        steps: [
+          {
+            title: "แก้ไข Order",
+            body: "① คลิกปุ่ม Edit Order (รูปดินสอ สีส้ม) หน้า Order ที่ต้องการแก้ไข\n② ระบบจะแสดงหน้าต่างแบบเดียวกับการเพิ่ม Order แก้ไขเสร็จแล้วกด Save",
+            images: [
+              "images/cms/p14-2.png"
+            ]
+          }
+        ]
+      },
+      {
+        title: "การ Match CV",
+        steps: [
+          {
+            title: "ขั้นตอนการ Match CV",
+            table: {
+              head: [
+                "ขั้นที่",
+                "ขั้นตอน",
+                "ทำอะไร"
+              ],
+              rows: [
+                [
+                  "1",
+                  "Order Processing",
+                  "ดูข้อมูล Order ตำแหน่งที่กำลัง Process"
+                ],
+                [
+                  "2",
+                  "Match CV",
+                  "เลือก CV ของ Candidate ไป Match กับตำแหน่งที่ลูกค้าต้องการ"
+                ],
+                [
+                  "3",
+                  "Appointment",
+                  "นัดสัมภาษณ์กับทาง Candidate"
+                ],
+                [
+                  "4",
+                  "Complete",
+                  "หา Candidate ให้ลูกค้าได้แล้ว"
+                ]
+              ]
+            },
+            images: [
+              "images/cms/p16-0.png"
+            ]
+          },
+          {
+            title: "เปิดเมนู Order Processing",
+            body: "ที่ Sidebar Menu ด้านซ้าย คลิกเมนู Dashboard › Order Processing",
+            images: [
+              "images/cms/p15-0.png"
+            ]
+          },
+          {
+            title: "กดปุ่ม Match CV",
+            body: "ที่หน้า Order Processing กดปุ่ม Match CV (ลูกศร สีน้ำเงิน) หน้า Order ที่ต้องการ ระบบจะแสดง CV ทั้งหมดที่ทาง Recruit ส่งมาให้",
+            images: [
+              "images/cms/p16-2.png"
+            ]
+          },
+          {
+            title: "หน้า Send CV To Customer",
+            table: {
+              head: [
+                "ช่องข้อมูล",
+                "หมายถึง"
+              ],
+              rows: [
+                [
+                  "Customer",
+                  "ชื่อลูกค้าใน Order"
+                ],
+                [
+                  "Position",
+                  "ตำแหน่งที่ลูกค้าต้องการ"
+                ],
+                [
+                  "No. of Order",
+                  "จำนวน Candidate ทั้งหมดที่ต้องการใน Order"
+                ],
+                [
+                  "Send",
+                  "จำนวนที่เคยส่งไปแล้วใน Order"
+                ],
+                [
+                  "Complete",
+                  "จำนวนที่เคยปิดได้ใน Order"
+                ]
+              ]
+            },
+            tip: "CV ที่ใช้งานได้จะมีไอคอน PDF สีแดงอยู่ด้านหน้า\nCV ที่เสียหายจะมีไอคอนประแจสีส้ม กดปุ่ม Repair แล้วระบบจะ Generate CV ใหม่ให้ใช้งานได้",
+            images: [
+              "images/cms/p17-0.png"
+            ]
+          }
+        ]
+      },
+      {
+        title: "การเลือก CV และส่งให้ลูกค้า",
+        steps: [
+          {
+            title: "ค้นหาและเลือก CV",
+            body: "① ค้นหา Resume ได้จากการพิมพ์ชื่อ-สกุลของ Candidate ในช่อง Search\n② คลิก Checkbox หน้า CV ที่ต้องการให้เป็นเครื่องหมายถูก\n③ ถ้าต้องการเฉพาะ CV ที่ตรงกับตำแหน่ง ให้ติ๊ก Match Position ระบบจะกรองให้",
+            images: [
+              "images/cms/p18-0.png",
+              "images/cms/p18-1.png",
+              "images/cms/p18-2.png"
+            ]
+          },
+          {
+            title: "กด Send To Customer และตรวจอีเมล",
+            body: "เลือก CV ครบตามจำนวนแล้ว กดปุ่ม Send To Customer ระบบจะแสดงฟอร์มส่งอีเมลพร้อมข้อมูล Candidate ที่เลือกไว้\nแก้ไขข้อความในฟอร์มได้ตามต้องการ และคลิกไฟล์ CV ด้านล่างฟอร์ม (ในกรอบสีแดง) เพื่อดูตัวอย่าง CV",
+            images: [
+              "images/cms/p19-0.png",
+              "images/cms/p19-1.png"
+            ]
+          },
+          {
+            title: "แก้ไขข้อมูล CV (ถ้าต้องการ)",
+            body: "กดปุ่ม Edit ในหน้าดู CV ระบบจะแสดงหน้าต่างสำหรับแก้ไข",
+            table: {
+              head: [
+                "ช่องข้อมูล",
+                "ใช้ทำอะไร"
+              ],
+              rows: [
+                [
+                  "Position",
+                  "เลือกตำแหน่งใหม่ ถ้าต้องการแก้ไขตำแหน่ง"
+                ],
+                [
+                  "Amount Experience",
+                  "จำนวนปีประสบการณ์รวม แก้ไขตรงไม่ได้ ระบบคำนวณใหม่ตามช่วงเดือน/ปีในส่วน Experience"
+                ],
+                [
+                  "Show Full Surname",
+                  "ปกติ CV แสดงชื่อและนามสกุลตัวแรก ถ้าลูกค้าต้องการชื่อ-นามสกุลเต็ม ให้เลือก Yes"
+                ],
+                [
+                  "Profile Report",
+                  "แก้ไขข้อความ Profile Report ที่ Recruit พิมพ์มา"
+                ]
+              ]
+            },
+            warn: "เมื่อแก้ช่วงเวลาใน Experience ระบบจะคำนวณจำนวนปีประสบการณ์รวมใหม่ แต่ไม่ได้แก้ตัวเลขในช่อง Profile Report ให้ Sale ต้องนำตัวเลขที่ระบบคำนวณมากรอกในช่องนี้เอง",
+            images: [
+              "images/cms/p20-0.png"
+            ]
+          },
+          {
+            title: "กด Save แล้วกด Send",
+            body: "① แก้ไข CV เสร็จแล้ว กด Save ระบบจะ Generate CV ใหม่สำหรับส่งอีเมลครั้งนี้เท่านั้น ไม่ทับ CV เดิมที่ Recruit ส่งมาให้\n② ข้อมูลพร้อมแล้ว กดปุ่ม Send\n③ ระบบจะส่งอีเมล CV ให้ลูกค้า แล้วพาไปที่หน้าประวัติการส่ง (Send to Customer)",
+            tip: "มาถึงขั้นตอนนี้แสดงว่าส่ง CV ให้ลูกค้าเรียบร้อยแล้ว อาจ Recheck กับลูกค้าอีกทีว่าได้รับอีเมลหรือไม่",
+            images: [
+              "images/cms/p21-2.png"
+            ]
+          }
+        ]
+      },
+      {
+        title: "ลูกค้าไม่ได้รับ Email CV",
+        steps: [
+          {
+            title: "เปิดประวัติการส่ง CV",
+            body: "① ที่ Sidebar Menu คลิกเมนู Send to Customer\n② คลิกไอคอนรูปเฟืองหน้าสถานะการส่ง CV ระบบจะเปิด Tab ใหม่แสดงรายละเอียดประวัติการส่ง CV ที่เลือก",
+            images: [
+              "images/cms/p22-0.png",
+              "images/cms/p22-2.png"
+            ]
+          },
+          {
+            title: "รายละเอียดในหน้าประวัติการส่ง",
+            table: {
+              head: [
+                "ช่องข้อมูล",
+                "หมายถึง"
+              ],
+              rows: [
+                [
+                  "Company Name",
+                  "ชื่อบริษัทที่เป็นลูกค้า"
+                ],
+                [
+                  "Position Order",
+                  "ตำแหน่งงานที่ส่ง CV"
+                ],
+                [
+                  "Work Date",
+                  "วันเวลาทำงานของบริษัทลูกค้า"
+                ],
+                [
+                  "Salary",
+                  "เงินเดือนที่ลูกค้าต้องการจ้าง"
+                ],
+                [
+                  "Full Name",
+                  "ชื่อ-สกุลของ Candidate ที่ส่งไปให้ลูกค้า"
+                ],
+                [
+                  "Resume Code",
+                  "รหัสประจำ Resume"
+                ],
+                [
+                  "CDD Mobile Number / CDD Email",
+                  "เบอร์โทรและอีเมลของ Candidate ถ้ายังไม่ได้รับ Confirm จาก Recruit ว่าจะไปสัมภาษณ์ จะแสดงเป็น xxx"
+                ],
+                [
+                  "Send Date",
+                  "วันที่ส่ง"
+                ],
+                [
+                  "Contact With / Mobile / Email",
+                  "ผู้ติดต่อ เบอร์ และอีเมลของลูกค้า"
+                ]
+              ]
+            }
+          },
+          {
+            title: "กด Send Email To Customer Again",
+            body: "① กดปุ่ม Send Email To Customer Again ระบบจะไปหน้าส่งอีเมลหาลูกค้า และดึงข้อมูลการส่งครั้งก่อนมาให้ ไม่ต้องกรอกใหม่\n② กดปุ่ม Send แล้วรอจนมี Popup แจ้งเตือน Success",
+            images: [
+              "images/cms/p24-0.png",
+              "images/cms/p24-2.png"
+            ]
+          }
+        ]
+      },
+      {
+        title: "การนัด Interview Appointment และ Update Status",
+        steps: [
+          {
+            title: "เปิดฟอร์ม Update Status",
+            body: "① ที่ Sidebar Menu คลิกเมนู Send to Customer\n② คลิกไอคอนรูปเฟืองของการส่ง CV ที่ต้องการ ระบบจะเปิด Tab ประวัติการส่ง CV\n③ กดปุ่ม + จะมีหน้าต่าง Update Status",
+            images: [
+              "images/cms/p25-0.png",
+              "images/cms/p25-3.png"
+            ]
+          },
+          {
+            title: "สถานะ (Status) ที่เลือกได้",
+            table: {
+              head: [
+                "Status",
+                "ใช้เมื่อ"
+              ],
+              rows: [
+                [
+                  "Appointment",
+                  "ลูกค้าต้องการนัด Candidate สัมภาษณ์งาน"
+                ],
+                [
+                  "Complete",
+                  "ลูกค้าสนใจรับ Candidate เข้าทำงาน"
+                ],
+                [
+                  "Fail",
+                  "สัมภาษณ์แล้วลูกค้าไม่รับเข้าทำงาน"
+                ],
+                [
+                  "Cancel",
+                  "ลูกค้ารับเข้าทำงาน แต่ Candidate ปฏิเสธที่จะไปร่วมงาน"
+                ],
+                [
+                  "End Contract",
+                  "Candidate หมดสัญญากับลูกค้า และลูกค้าไม่ต่อสัญญา หรือลูกค้าเลิกจ้าง"
+                ]
+              ]
+            },
+            images: [
+              "images/cms/p26-0.png"
+            ]
+          },
+          {
+            title: "นัด Interview: เลือก Status เป็น Appointment",
+            body: "เลือก Status เป็น Appointment แบบฟอร์มจะมีช่องให้กรอกเพิ่ม",
+            table: {
+              head: [
+                "ช่องข้อมูล",
+                "กรอกอะไร"
+              ],
+              rows: [
+                [
+                  "Type Appointment",
+                  "Interview (สัมภาษณ์ที่บริษัทลูกค้า) / Phone Interview (ทางโทรศัพท์) / Test (ทดสอบ) / Interview and Test"
+                ],
+                [
+                  "Date: Time",
+                  "วันเวลาที่นัดสัมภาษณ์"
+                ],
+                [
+                  "Location",
+                  "ที่อยู่"
+                ],
+                [
+                  "Job Description",
+                  "รายละเอียดของงาน"
+                ],
+                [
+                  "Interview Program",
+                  "โปรแกรมที่ใช้ในการสัมภาษณ์"
+                ],
+                [
+                  "How to go",
+                  "วิธีการเดินทาง"
+                ],
+                [
+                  "Test",
+                  "ข้อมูลการทดสอบ (ถ้ามี)"
+                ],
+                [
+                  "Remark",
+                  "ข้อมูลเพิ่มเติม"
+                ],
+                [
+                  "Attach",
+                  "ไฟล์แผนที่ คลิกที่ไฟล์เพื่อเลือก ไฟล์ที่เลือกจะมีเครื่องหมายถูกสีเขียว"
+                ]
+              ]
+            },
+            images: [
+              "images/cms/p27-0.png",
+              "images/cms/p28-0.png"
+            ]
+          },
+          {
+            title: "กด Save และรอ Recruit ตอบกลับ",
+            body: "① กรอกข้อมูลครบแล้วกด Save ระบบจะบันทึกและส่งอีเมลแจ้ง Recruit ให้ติดต่อนัด Candidate\n② เมื่อ Recruit ตอบกลับ จะมีแจ้งเตือนที่รูปกระดิ่ง\n③ ถ้า Recruit Confirm การนัด สถานะ Last Status Request จะเปลี่ยนเป็น Confirm",
+            images: [
+              "images/cms/p28-2.png",
+              "images/cms/p28-3.png"
+            ]
+          },
+          {
+            title: "ดูนัดหมายใน Calendar Appointment",
+            body: "ระบบจะแจ้งนัดลงใน Calendar Appointment › Interview Customer แสดงการนัดสัมภาษณ์บนปฏิทินตามวันที่ คลิกที่นัดเพื่อดู Contact Candidate สำหรับติดต่อ",
+            images: [
+              "images/cms/p29-0.png",
+              "images/cms/p29-1.png",
+              "images/cms/p29-2.png"
+            ]
+          },
+          {
+            title: "Last Status Request เมื่อ Recruit ตอบกลับ",
+            table: {
+              head: [
+                "Recruit เลือก",
+                "Last Status Request เปลี่ยนเป็น"
+              ],
+              rows: [
+                [
+                  "Confirm",
+                  "Confirm"
+                ],
+                [
+                  "No Answer",
+                  "Follow up"
+                ],
+                [
+                  "Busy",
+                  "Follow up"
+                ],
+                [
+                  "Call Later",
+                  "Follow up"
+                ],
+                [
+                  "Change Date Interview",
+                  "Change Date"
+                ],
+                [
+                  "Cancel",
+                  "Cancel"
+                ]
+              ]
+            },
+            images: [
+              "images/cms/p30-0.png",
+              "images/cms/p30-3.png",
+              "images/cms/p30-4.png"
+            ]
+          }
+        ]
+      },
+      {
+        title: "การกู้คืน Order ที่หมดอายุ (Renew)",
+        note: "Order จะหมดอายุทุกวันที่ 10 ของแต่ละเดือน",
+        steps: [
+          {
+            title: "เปิดเมนู Order",
+            body: "ที่ Sidebar Menu ด้านซ้าย คลิกเมนู Order ระบบจะแสดง Order ทั้งหมด รวมถึง Order ที่หมดอายุ (สถานะ Expire)",
+            images: [
+              "images/cms/p31-0.png",
+              "images/cms/p32-0.png"
+            ]
+          },
+          {
+            title: "ค้นหา Order ที่หมดอายุ",
+            body: "ค้นหาได้ที่ช่อง Search หรือกด Advanced search เพื่อค้นด้วย RC No, Position, Customer, Status, Month, Year",
+            images: [
+              "images/cms/p32-1.png"
+            ]
+          },
+          {
+            title: "กดปุ่ม Renew",
+            body: "หน้า Order ที่หมดอายุจะมีปุ่ม Renew (สีเขียว) กดเพื่อกู้คืน Order ที่ต้องการใช้",
+            images: [
+              "images/cms/p33-1.png"
+            ]
+          },
+          {
+            title: "Renew หลาย Order พร้อมกัน (Multi Renew)",
+            body: "① กดหัวข้อ Multi Renew ระบบจะแสดงหน้าต่าง Multi Renew Order\n② ติ๊ก Checkbox หน้า Order ที่ต้องการ (ติ๊กช่องบนสุดเพื่อเลือกทั้งหมด)\n③ กด Submit",
+            images: [
+              "images/cms/p33-5.png"
+            ]
+          }
+        ]
+      },
+      {
+        title: "การ Complete เมื่อปิดการขายกับลูกค้า",
+        steps: [
+          {
+            title: "เปิดฟอร์ม Update Status",
+            body: "① ที่ Sidebar Menu คลิกเมนู Send to Customer\n② คลิกไอคอนรูปเฟืองของการส่ง CV ที่ต้องการ แล้วกดปุ่ม +",
+            images: [
+              "images/cms/p34-0.png",
+              "images/cms/p35-2.png"
+            ]
+          },
+          {
+            title: "เลือก Status เป็น Complete และกรอกข้อมูล",
+            table: {
+              head: [
+                "ช่องข้อมูล",
+                "กรอกอะไร"
+              ],
+              rows: [
+                [
+                  "Period",
+                  "ระยะเวลาที่ Candidate ปฏิบัติงาน เช่น 6 เดือน / 1 ปี"
+                ],
+                [
+                  "Start Rate",
+                  "วันที่ Candidate เริ่มงาน"
+                ],
+                [
+                  "Charge Rate",
+                  "เรทเงินเดือนของ Candidate"
+                ],
+                [
+                  "Cost from Recruit",
+                  "ราคา Cost ที่ Recruit กรอกไว้"
+                ],
+                [
+                  "Notebook",
+                  "บริษัทต้องเตรียม Notebook ให้ Candidate หรือไม่"
+                ],
+                [
+                  "Remark",
+                  "ข้อมูลเพิ่มเติม"
+                ],
+                [
+                  "Email Information to Recruit: Position",
+                  "ตำแหน่ง"
+                ],
+                [
+                  "ASC Contact (Months)",
+                  "รายละเอียดของสัญญา"
+                ],
+                [
+                  "Type of service",
+                  "ประเภทของสัญญา"
+                ],
+                [
+                  "Customer Name",
+                  "ชื่อลูกค้า"
+                ],
+                [
+                  "Contact Person",
+                  "ข้อมูลผู้ติดต่อ"
+                ],
+                [
+                  "Location",
+                  "ที่อยู่"
+                ],
+                [
+                  "How to go",
+                  "วิธีการเดินทาง"
+                ]
+              ]
+            },
+            body: "กรอกข้อมูลครบแล้ว กด Save ระบบจะบันทึกข้อมูล",
+            images: [
+              "images/cms/p36-0.png"
+            ]
+          },
+          {
+            title: "กรณี Fail, Cancel และ End Contract",
+            body: "Fail: ปิด Order นี้ไม่ได้\nCancel: มีการยกเลิก Order\nEnd Contract: สิ้นสุดสัญญา\nทั้ง 3 สถานะจะมีช่อง Remark ให้กรอกรายละเอียดที่เกิดขึ้น แล้วกด Save",
+            images: [
+              "images/cms/p37-1.png",
+              "images/cms/p38-0.png",
+              "images/cms/p38-1.png"
+            ]
+          }
+        ]
+      },
+      {
+        title: "การ Check Status",
+        steps: [
+          {
+            title: "ค้นหา Candidate ที่เมนู CV",
+            body: "① ที่ Sidebar Menu คลิกเมนู CV\n② ค้นหาชื่อ Candidate ที่ต้องการ Check Status\nขอ Check Status ได้ 2 ทาง: กดปุ่ม Check Status (รูปโทรโข่ง สีส้ม) หน้าชื่อ Candidate หรือกดปุ่ม View (รูปตา สีเขียว) เพื่อเข้าหน้า View Resume",
+            images: [
+              "images/cms/p39-2.png"
+            ]
+          },
+          {
+            title: "ขอ Check Status จากหน้า View Resume",
+            body: "① ในหน้า View Resume กดปุ่ม Check Status (รูปโทรโข่ง) มุมขวาบน\n② พิมพ์ข้อความในส่วน Check Status Detail แล้วกด Send รอ Recruit ตอบกลับ พิมพ์โต้ตอบกันได้ไม่จำกัด และระบบจะแจ้งเตือนไปยัง Recruit",
+            images: [
+              "images/cms/p40-1.png",
+              "images/cms/p40-2.png"
+            ]
+          },
+          {
+            title: "Data Flow การขอ Check Status ระหว่าง Sale และ Recruit",
+            body: "Sale: Check Status → เลือก CV เพื่อ Check Status\nRecruit: ตอบรับการขอ Check Status → Call Candidate → Update Status (Answer, No Answer, Busy, Call Later, Postpone, Updating, Not Interested, Cancel) แล้วส่งผลกลับมาที่ Sale",
+            images: [
+              "images/cms/p41-0.png"
+            ]
           }
         ]
       }
