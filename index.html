@@ -113,6 +113,45 @@
   .feedback{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;font-size:15px}
   .feedback div{display:flex;gap:8px;flex-wrap:wrap}
 
+  /* ---------- หน้าแรก ---------- */
+  .hero .wrap{padding-top:44px;padding-bottom:48px}
+  .hero h1{font-size:36px}
+  .hero p{margin-bottom:22px}
+  .search{padding:6px 10px 6px 18px}
+  .search .clear{border:0;background:#EEF1F4;color:#4A5562;width:32px;height:32px;border-radius:50%;flex:none}
+  .search .clear:hover{background:#E1E5EA}
+  .block{margin-bottom:40px}
+  .listhead{gap:12px 16px;align-items:center}
+  .listhead .cats{margin:0}
+  .listhead .cats button{min-height:38px;padding:6px 14px;font-size:14px}
+  .grid{grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px}
+  input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+  .card{padding:22px;gap:12px;border-radius:16px}
+  .card h3 a{color:var(--ink)} .card h3 a:hover{color:var(--blue)}
+  .card .stats{display:flex;gap:16px;font-size:14px;color:var(--muted)}
+  .card .stats b{color:var(--ink);font-size:16px}
+  .heads{list-style:none;margin:0;padding:12px 0 0;border-top:1px solid #EEF1F4;display:flex;flex-direction:column;gap:2px}
+  .heads a{display:flex;gap:10px;align-items:center;padding:6px 8px;margin:0 -8px;border-radius:8px;color:#2A3440;font-size:14px}
+  .heads a:hover{background:#F4F6F8;color:var(--blue)}
+  .heads a span{flex:none;width:22px;height:22px;border-radius:50%;background:#EEF1F4;color:#4A5562;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center}
+  .heads .more a{color:var(--blue);font-weight:500}
+  .card .actions{display:flex;gap:10px;margin-top:auto;padding-top:6px}
+  .card .actions .btn{flex:1;text-align:center;display:inline-flex;align-items:center;justify-content:center;gap:6px;color:#fff}
+  .card .actions .btn.ghost{flex:0 0 auto}
+  .results{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .hit{display:flex;gap:14px;align-items:flex-start;padding:14px 18px;border-top:1px solid #EEF1F4;color:var(--ink)}
+  .hit:first-child{border-top:0}
+  .hit:hover{background:#F7F9FB;color:var(--ink)}
+  .hit .num{flex:none;min-width:40px;height:28px;padding:0 8px;border-radius:14px;background:var(--navy);color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:2px}
+  .hitBody{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+  .hitPath{font-size:13px;color:var(--muted)}
+  .hitTitle{font-weight:600;font-size:16px}
+  .hitSnip{font-size:14px;color:#4A5562;line-height:1.6}
+  .hitSnip mark{background:#FFE8A3;color:inherit;border-radius:3px;padding:0 2px}
+  .hitGo{font-size:22px;color:#9AA4B0;align-self:center}
+  .faq a{display:flex;justify-content:space-between;align-items:center}
+  .faqEmpty{display:flex;gap:12px;align-items:center;color:var(--muted);font-size:15px;padding:18px 22px}
+  @media (max-width:700px){ .hero h1{font-size:28px} .grid{grid-template-columns:1fr} }
   /* ---------- Export PDF ---------- */
   .mhead{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-start;justify-content:space-between}
   .exportbtn{display:inline-flex;align-items:center;gap:12px;padding:12px 20px;border-radius:12px;color:#fff;box-shadow:0 2px 8px rgba(11,92,173,.25);flex:none}
@@ -202,7 +241,7 @@ const CATEGORIES = [
   { id: 'network', label: 'อินเทอร์เน็ต / Wi-Fi',    color: ['#E9F3F7', '#1D5E77'] }
 ];
 
-const POPULAR = ['เพิ่มลูกค้า', 'ที่อยู่', 'ลืมรหัสผ่าน'];   // คำค้นหาบ่อย เช่น ['รหัสผ่าน', 'สแกน']
+const POPULAR = ['เพิ่มลูกค้า', 'Match CV', 'Complete', 'ลืมรหัสผ่าน'];   // คำค้นหาบ่อย เช่น ['รหัสผ่าน', 'สแกน']
 
 /* ตัวอย่างการเพิ่มคู่มือ (ก๊อปบล็อกนี้ไปวางใน MANUALS แล้วแก้)
   {
@@ -2293,67 +2332,113 @@ document.addEventListener('click', e => {
 const catOf = id => CATEGORIES.find(c => c.id === id) || { label: id, color: ['#EEF1F4', '#3A4552'] };
 const tag = id => { const c = catOf(id); return `<span class="tag" style="background:${c.color[0]};color:${c.color[1]}">${esc(c.label)}</span>`; };
 
+function stepText(st) { return [st.title, st.body, st.tip, st.warn, st.table ? st.table.rows.flat().join(' ') : ''].join(' '); }
+function snippet(text, q) {
+  const t = String(text || '').replace(/\s+/g, ' ').trim(); const i = t.toLowerCase().indexOf(q);
+  if (i < 0) return esc(t.slice(0, 110)) + (t.length > 110 ? '…' : '');
+  const from = Math.max(0, i - 40), part = t.slice(from, i + q.length + 70);
+  const k = i - from;
+  return (from ? '…' : '') + esc(part.slice(0, k)) + '<mark>' + esc(part.slice(k, k + q.length)) + '</mark>' + esc(part.slice(k + q.length)) + (i + q.length + 70 < t.length ? '…' : '');
+}
+const stepLink = (m, num) => `#/manual/${encodeURIComponent(m.id)}/${num}`;
+const pdfIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>';
+
 function renderHome(scrollTo) {
+  const totalSteps = MANUALS.reduce((n, m) => n + flatOf(m).length, 0);
   app.innerHTML = `
   <section class="hero"><div class="wrap">
-    <h1>วันนี้ต้องการความช่วยเหลือเรื่องอะไร?</h1>
-    <p>ค้นหาคู่มือการใช้งานระบบต่าง ๆ ของบริษัท พร้อมขั้นตอนและภาพประกอบ</p>
+    <h1>ศูนย์คู่มือการใช้งานระบบ</h1>
+    <p>ค้นหาวิธีใช้งานระบบของบริษัททีละขั้นตอน พร้อมภาพประกอบ · ${MANUALS.length} คู่มือ ${totalSteps} ขั้นตอน</p>
     <label for="q" class="sr">ค้นหาคู่มือ</label>
     <div class="search">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A6573" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="เช่น ตั้งค่าอีเมลในมือถือ, สแกนเอกสาร, ลืมรหัสผ่าน" value="${esc(state.query)}">
-      <button class="btn" id="qbtn" type="button">ค้นหา</button>
+      <input id="q" type="search" autocomplete="off" placeholder="ค้นหา เช่น เพิ่มลูกค้า, Match CV, ลืมรหัสผ่าน" value="${esc(state.query)}">
+      <button type="button" class="clear" id="qclear" aria-label="ล้างคำค้นหา" ${state.query ? '' : 'hidden'}>✕</button>
     </div>
     ${POPULAR.length ? `<div class="popular"><span>ค้นหาบ่อย:</span>${POPULAR.map(p => `<button type="button" data-pop="${esc(p)}">${esc(p)}</button>`).join('')}</div>` : ''}
   </div></section>
   <main><div class="wrap">
-    <div class="cats" id="cats"></div>
-    <div class="listhead"><h2 id="listTitle"></h2><span class="count" id="count"></span></div>
-    <div class="grid" id="grid"></div>
-    <div id="empty"></div>
-    <section class="bottom">
-      <div class="box faq" id="faq"><h2>คำถามที่พบบ่อย</h2>${FAQ.length ? FAQ.map(f => `<a href="${esc(f.link)}">${esc(f.q)}</a>`).join('') : '<p style="margin:0;color:#5A6573;font-size:15px">ยังไม่มีคำถามที่พบบ่อย</p>'}</div>
+    <div id="results"></div>
+    <section class="block">
+      <div class="listhead"><h2 id="listTitle">คู่มือทั้งหมด</h2><div class="cats" id="cats"></div></div>
+      <div class="grid" id="grid"></div>
+      <div id="empty"></div>
+    </section>
+    <section class="block" id="faq">
+      <div class="listhead"><h2>คำถามที่พบบ่อย</h2></div>
+      ${FAQ.length ? `<div class="box faq">${FAQ.map(f => `<a href="${esc(f.link)}">${esc(f.q)}<span aria-hidden="true">›</span></a>`).join('')}</div>`
+        : `<div class="box faqEmpty"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6B7684" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17h.01"/></svg><span>ยังไม่มีคำถามที่พบบ่อย ระหว่างนี้ลองค้นหาจากช่องด้านบนได้เลย</span></div>`}
     </section>
   </div></main>`;
 
-  const q = document.getElementById('q');
-  q.addEventListener('input', e => { state.query = e.target.value; renderList(); });
-  document.getElementById('qbtn').onclick = () => { renderList(); document.getElementById('grid').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
-  document.querySelectorAll('[data-pop]').forEach(b => b.onclick = () => { state.query = b.dataset.pop; state.cat = 'all'; q.value = state.query; renderCats(); renderList(); });
-  renderCats(); renderList();
+  const q = document.getElementById('q'), clr = document.getElementById('qclear');
+  const update = () => { clr.hidden = !state.query; renderResults(); renderList(); };
+  q.addEventListener('input', e => { state.query = e.target.value; update(); });
+  q.addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  clr.onclick = () => { state.query = ''; q.value = ''; update(); q.focus(); };
+  document.querySelectorAll('[data-pop]').forEach(b => b.onclick = () => { state.query = b.dataset.pop; state.cat = 'all'; q.value = state.query; renderCats(); update(); });
+  renderCats(); renderResults(); renderList();
   if (scrollTo) setTimeout(() => document.getElementById(scrollTo)?.scrollIntoView({ behavior: 'smooth' }), 30);
   else window.scrollTo(0, 0);
 }
 
 function renderCats() {
   const el = document.getElementById('cats');
-  el.innerHTML = [{ id: 'all', label: 'ทั้งหมด' }, ...CATEGORIES]
+  const used = CATEGORIES.filter(c => MANUALS.some(m => m.cat === c.id));   // แสดงเฉพาะหมวดที่มีคู่มือ
+  if (used.length < 2) { el.innerHTML = ''; return; }
+  el.innerHTML = [{ id: 'all', label: 'ทั้งหมด' }, ...used]
     .map(c => `<button type="button" data-cat="${c.id}" class="${state.cat === c.id ? 'on' : ''}">${esc(c.label)}</button>`).join('');
   el.querySelectorAll('button').forEach(b => b.onclick = () => { state.cat = b.dataset.cat; renderCats(); renderList(); });
 }
 
-function renderList() {
-  const q = state.query.trim().toLowerCase();
-  const shown = MANUALS.filter(m => (state.cat === 'all' || m.cat === state.cat) &&
-    (!q || [m.title, m.desc, catOf(m.cat).label, ...flatOf(m).map(s => [s.title, s.body, s.tip, s.warn, s.table ? s.table.rows.flat().join(' ') : ''].join(' '))].join(' ').toLowerCase().includes(q)));
-  document.getElementById('listTitle').textContent = 'คู่มือ' + (state.cat === 'all' ? 'ทั้งหมด' : catOf(state.cat).label);
-  document.getElementById('count').textContent = shown.length + ' รายการ';
-  document.getElementById('grid').innerHTML = shown.map(m => `
-    <a class="card" href="#/manual/${encodeURIComponent(m.id)}">
-      <div class="row">${tag(m.cat)}<span class="count">${countText(m)}</span></div>
-      <h3>${esc(m.title)}</h3>
-      <p>${esc(m.desc)}</p>
-      <div class="go">อ่านคู่มือ →</div>
-    </a>`).join('');
-  document.getElementById('empty').innerHTML = shown.length ? '' : !MANUALS.length ?
-    `<div class="empty"><b>ยังไม่มีคู่มือ</b>เร็ว ๆ นี้ฝ่าย IT จะเพิ่มคู่มือการใช้งานระบบต่าง ๆ</div>` :
-    `<div class="empty"><b>ไม่พบคู่มือที่ตรงกับคำค้นหา</b>ลองใช้คำอื่น หรือแจ้งฝ่าย IT เพื่อขอคู่มือเรื่องนี้</div>`;
+function renderResults() {
+  const el = document.getElementById('results'); const q = state.query.trim().toLowerCase();
+  if (!q) { el.innerHTML = ''; return; }
+  const hits = [];
+  MANUALS.forEach(m => flatOf(m).forEach(st => { if (stepText(st).toLowerCase().includes(q) || (st.sec && st.sec.title.toLowerCase().includes(q))) hits.push({ m, st }); }));
+  el.innerHTML = `<section class="block">
+    <div class="listhead"><h2>ผลการค้นหา “${esc(state.query.trim())}”</h2><span class="count">${hits.length} ขั้นตอน</span></div>
+    ${hits.length ? `<div class="results">${hits.slice(0, 30).map(({ m, st }) => `
+      <a class="hit" href="${stepLink(m, st.num)}">
+        <span class="num">${esc(st.num)}</span>
+        <span class="hitBody">
+          <span class="hitPath">${esc(catOf(m.cat).label)}${st.sec ? ' › ' + esc(st.sec.title) : ''}</span>
+          <span class="hitTitle">${esc(st.title)}</span>
+          <span class="hitSnip">${snippet([st.body, st.tip, st.warn, st.table ? st.table.rows.flat().join(' · ') : ''].filter(Boolean).join(' '), q)}</span>
+        </span>
+        <span class="hitGo" aria-hidden="true">›</span>
+      </a>`).join('')}</div>${hits.length > 30 ? `<p class="count" style="margin-top:10px">แสดง 30 รายการแรก ลองพิมพ์คำให้เจาะจงขึ้น</p>` : ''}`
+      : `<div class="empty"><b>ไม่พบขั้นตอนที่ตรงกับ “${esc(state.query.trim())}”</b>ลองใช้คำอื่น เช่น ชื่อเมนูหรือชื่อปุ่มในระบบ</div>`}
+  </section>`;
 }
 
-function renderManual(id) {
+function renderList() {
+  const shown = MANUALS.filter(m => state.cat === 'all' || m.cat === state.cat);
+  document.getElementById('grid').innerHTML = shown.map(m => {
+    const F = flatOf(m);
+    const heads = m.sections ? m.sections.map((sec, si) => ({ t: sec.title, num: `${si + 1}.1` })) : [];
+    return `<article class="card">
+      <div class="row">${tag(m.cat)}${m.updated ? `<span class="count">อัปเดต ${esc(m.updated)}</span>` : ''}</div>
+      <h3><a href="#/manual/${encodeURIComponent(m.id)}">${esc(m.title)}</a></h3>
+      <p>${esc(m.desc)}</p>
+      <div class="stats"><span><b>${m.sections ? m.sections.length : 1}</b> หัวข้อ</span><span><b>${F.length}</b> ขั้นตอน</span></div>
+      ${heads.length ? `<ol class="heads">${heads.slice(0, 5).map((h, k) => `<li><a href="${stepLink(m, h.num)}"><span>${k + 1}</span>${esc(h.t)}</a></li>`).join('')}
+        ${heads.length > 5 ? `<li class="more"><a href="#/manual/${encodeURIComponent(m.id)}">และอีก ${heads.length - 5} หัวข้อ…</a></li>` : ''}</ol>` : ''}
+      <div class="actions">
+        <a class="btn" href="#/manual/${encodeURIComponent(m.id)}">อ่านคู่มือ</a>
+        <a class="btn ghost" href="pdf/${encodeURIComponent(m.id)}.pdf?v=${Date.now()}" download="${esc(m.title)}.pdf" style="color:#2A3440">${pdfIcon} PDF</a>
+      </div>
+    </article>`;
+  }).join('');
+  document.getElementById('empty').innerHTML = MANUALS.length ? '' :
+    `<div class="empty"><b>ยังไม่มีคู่มือ</b>เร็ว ๆ นี้ฝ่าย IT จะเพิ่มคู่มือการใช้งานระบบต่าง ๆ</div>`;
+}
+
+function renderManual(id, stepNum) {
   const m = MANUALS.find(x => x.id === id);
   if (!m) { location.hash = '#/'; return; }
   if (state.manualId !== id) { state.manualId = id; state.step = 0; }
+  if (stepNum) { const k = flatOf(m).findIndex(x => x.num === stepNum); if (k >= 0) state.step = k; }
   const F = flatOf(m), n = F.length, i = state.step, s = F[i];
   app.innerHTML = `
   <div class="wrap reader">
@@ -2469,7 +2554,7 @@ function route() {
   document.getElementById('navAll').classList.toggle('on', h === '' );
   document.getElementById('navFaq').classList.toggle('on', h === 'faq');
   if (h === 'print' || h.startsWith('print/')) return renderPrint(h.startsWith('print/') ? decodeURIComponent(h.slice(6)) : null);
-  if (h.startsWith('manual/')) renderManual(decodeURIComponent(h.slice(7)));
+  if (h.startsWith('manual/')) { const [mid, num] = h.slice(7).split('/'); renderManual(decodeURIComponent(mid), num ? decodeURIComponent(num) : null); }
   else renderHome(h === 'faq' || h === 'contact' ? h : null);
 }
 window.addEventListener('hashchange', route);
