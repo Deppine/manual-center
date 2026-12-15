@@ -77,6 +77,11 @@
   .toc button{display:block;width:100%;text-align:left;border:0;background:transparent;color:#3A4552;border-radius:8px;padding:10px 12px;min-height:44px;font-size:15px}
   .toc button:hover{background:#F4F6F8}
   .toc button.on{background:var(--blue-soft);color:#0B4F94;font-weight:600}
+  .toc button.sec{font-weight:600;color:var(--ink)}
+  .toc button.sec.open{background:#F4F6F8}
+  .toc button.sub{padding-left:26px;font-size:14px;min-height:40px}
+  .secLabel{font-size:14px;font-weight:600;color:#8A5A00;margin-bottom:-6px}
+  .toc{max-height:calc(100vh - 32px);overflow-y:auto}
   .bar{margin-top:8px;height:6px;border-radius:3px;background:var(--line)}
   .bar div{height:6px;border-radius:3px;background:var(--blue);transition:width .2s}
   article{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:20px}
@@ -87,7 +92,7 @@
   .note{display:flex;gap:12px;background:#FFF6E5;border:1px solid #F2D9A6;border-radius:12px;padding:16px 18px;font-size:15px;line-height:1.6;color:#5C3D07}
   .step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:18px}
   .step .head{display:flex;align-items:center;gap:14px}
-  .num{width:44px;height:44px;flex:none;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center}
+  .num{min-width:44px;height:44px;padding:0 10px;flex:none;border-radius:22px;background:var(--navy);color:#fff;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center}
   .step h2{margin:0;font-size:22px;line-height:1.4}
   .step .body{margin:0;font-size:16px;line-height:1.8;color:#2A3440;white-space:pre-line}
   .shots{display:flex;flex-direction:column;gap:14px;align-items:center}
@@ -173,6 +178,8 @@ const POPULAR = ['เพิ่มลูกค้า', 'ที่อยู่', '
       { title: 'ขั้นตอนถัดไป', body: 'รายละเอียด' }
     ]
   },
+  คู่มือยาวแบ่งเป็นหัวข้อได้: ใช้ sections แทน steps
+    sections: [ { title: 'การเข้าสู่ระบบ', note: '(ไม่ใส่ก็ได้)', steps: [ {...}, {...} ] }, ... ]
   ช่องเสริมในแต่ละขั้นตอน (ใส่หรือไม่ใส่ก็ได้):
     table:  { head: ['หัวคอลัมน์1', 'หัวคอลัมน์2'], rows: [['ค่า', 'ค่า'], ['ค่า', 'ค่า']] }
     tip:    'กล่องข้อแนะนำสีฟ้า'
@@ -180,328 +187,654 @@ const POPULAR = ['เพิ่มลูกค้า', 'ที่อยู่', '
     images: ['images/a.png', 'images/b.png']   // หลายรูปต่อขั้นตอน
 */
 const MANUALS = [
-  /* ---------------- ระบบ CRM ---------------- */
   {
-    id: 'crm-overview', cat: 'crm', updated: '15/12/2026',
-    title: 'ภาพรวมการทำงานระบบ CRM',
-    desc: 'ระบบ CRM ใช้ทำอะไร งานหลัก 4 ขั้นตอน และแผนภาพลำดับการทำงาน',
-    steps: [
+    id: "crm",
+    cat: "crm",
+    updated: "15/12/2026",
+    title: "คู่มือการใช้งานระบบ CRM",
+    desc: "ตั้งแต่เข้าสู่ระบบ ค้นหา/เพิ่มลูกค้า เพิ่มที่อยู่ ไปจนถึงส่งต่องานที่ CMS",
+    sections: [
       {
-        title: 'ระบบ CRM ใช้ทำอะไร',
-        body: 'ระบบ CRM ใช้เก็บรายชื่อลูกค้า (บริษัท) และบันทึกการติดตามลูกค้าแต่ละราย\nเมื่อข้อมูลครบแล้วจึงส่งต่อไปจัดการ Order และ Match CV ที่เว็บไซต์ CMS'
+        title: "ภาพรวมการทำงาน",
+        steps: [
+          {
+            title: "ระบบ CRM ใช้ทำอะไร",
+            body: "ระบบ CRM ใช้เก็บรายชื่อลูกค้า (บริษัท) และบันทึกการติดตามลูกค้าแต่ละราย\nเมื่อข้อมูลครบแล้วจึงส่งต่อไปจัดการ Order และ Match CV ที่เว็บไซต์ CMS",
+            images: [
+              "images/crm/cover.png"
+            ]
+          },
+          {
+            title: "งานหลัก 4 ขั้นตอน",
+            body: "ทำตามลำดับนี้ทุกครั้ง",
+            table: {
+              head: [
+                "ขั้นที่",
+                "ทำอะไร",
+                "อ่านรายละเอียด"
+              ],
+              rows: [
+                [
+                  "1",
+                  "เข้าสู่ระบบ (Login) ด้วยอีเมลและรหัสผ่านของคุณ",
+                  "หัวข้อ 2"
+                ],
+                [
+                  "2",
+                  "ค้นหาลูกค้าก่อน ถ้ายังไม่มีในระบบ จึงเพิ่มลูกค้าใหม่",
+                  "หัวข้อ 4 และ 5"
+                ],
+                [
+                  "3",
+                  "เพิ่มที่อยู่ (Address) และแนบภาพแผนที่ของลูกค้า",
+                  "หัวข้อ 6"
+                ],
+                [
+                  "4",
+                  "ไปที่ CMS เพื่อจัดการ Order และส่ง CV ให้ลูกค้า",
+                  "หัวข้อ 7"
+                ]
+              ]
+            },
+            images: [
+              "images/crm/overview-steps.png"
+            ]
+          },
+          {
+            title: "แผนภาพลำดับการทำงาน",
+            body: "• เริ่มที่ Login ถ้าลืมรหัสผ่าน ให้ไปที่ Reset Password → เช็กอีเมล → กลับมา Login ใหม่\n• เข้าระบบแล้ว ให้ Search หาลูกค้าก่อนเสมอ\n• ถ้ามีข้อมูลอยู่แล้ว → ไม่ต้องเพิ่มซ้ำ (Cancel)\n• ถ้ายังไม่มีข้อมูล → Add Customer แล้วเพิ่ม Contact และ Activity\n• จากนั้น Add Address (ที่อยู่ + ภาพแผนที่) แล้วไปต่อที่ Go to CMS",
+            images: [
+              "images/crm/flow-diagram.png"
+            ]
+          }
+        ]
       },
       {
-        title: 'งานหลัก 4 ขั้นตอน',
-        body: 'ทำตามลำดับนี้ทุกครั้ง',
-        table: {
-          head: ['ขั้นที่', 'ทำอะไร', 'อ่านคู่มือ'],
-          rows: [
-            ['1', 'เข้าสู่ระบบ (Login) ด้วยอีเมลและรหัสผ่านของคุณ', 'เข้าสู่ระบบและลืมรหัสผ่าน'],
-            ['2', 'ค้นหาลูกค้าก่อน ถ้ายังไม่มีในระบบ จึงเพิ่มลูกค้าใหม่', 'ค้นหาลูกค้า / เพิ่มลูกค้าใหม่'],
-            ['3', 'เพิ่มที่อยู่ (Address) และแนบภาพแผนที่ของลูกค้า', 'เพิ่มที่อยู่และข้อมูลลูกค้า'],
-            ['4', 'ไปที่ CMS เพื่อจัดการ Order และส่ง CV ให้ลูกค้า', 'เมนูอื่นๆ และการส่งต่องาน']
-          ]
-        },
-        image: 'images/crm/overview-steps.png'
+        title: "การเข้าสู่ระบบ",
+        steps: [
+          {
+            title: "เข้าสู่ระบบ (Login)",
+            body: "1. เปิดเว็บไซต์ CRM จะพบหน้าจอ Login\n2. กรอก Email และ Password ให้ถูกต้อง\n3. กดปุ่ม Login ระบบจะพาเข้าสู่หน้าหลัก",
+            images: [
+              "images/crm/login.png"
+            ]
+          },
+          {
+            title: "ลืมรหัสผ่าน",
+            body: "1. ที่หน้า Login กด Forgot Password\n2. ระบบจะเปิดหน้า Reset Password ให้กรอกอีเมลของคุณ แล้วกด Send new password\n3. เปิดอีเมลของคุณ ยืนยันตัวตน และตั้งรหัสผ่านใหม่\n4. กลับมาเข้าสู่ระบบอีกครั้งด้วยรหัสผ่านใหม่",
+            images: [
+              "images/crm/login-forgot-link.png",
+              "images/crm/forgot-password.png"
+            ]
+          }
+        ]
       },
       {
-        title: 'แผนภาพลำดับการทำงาน',
-        body: '• เริ่มที่ Login ถ้าลืมรหัสผ่าน ให้ไปที่ Reset Password → เช็กอีเมล → กลับมา Login ใหม่\n• เข้าระบบแล้ว ให้ Search หาลูกค้าก่อนเสมอ\n• ถ้ามีข้อมูลอยู่แล้ว → ไม่ต้องเพิ่มซ้ำ (Cancel)\n• ถ้ายังไม่มีข้อมูล → Add Customer แล้วเพิ่ม Contact และ Activity\n• จากนั้น Add Address (ที่อยู่ + ภาพแผนที่) แล้วไปต่อที่ Go to CMS',
-        image: 'images/crm/flow-diagram.png'
-      }
-    ]
-  },
-  {
-    id: 'crm-login', cat: 'crm', updated: '15/12/2026',
-    title: 'เข้าสู่ระบบ CRM และลืมรหัสผ่าน',
-    desc: 'วิธี Login เข้าระบบ CRM และการตั้งรหัสผ่านใหม่เมื่อลืมรหัสผ่าน',
-    steps: [
-      {
-        title: 'เข้าสู่ระบบ (Login)',
-        body: '1. เปิดเว็บไซต์ CRM จะพบหน้าจอ Login\n2. กรอก Email และ Password ให้ถูกต้อง\n3. กดปุ่ม Login ระบบจะพาเข้าสู่หน้าหลัก',
-        image: 'images/crm/login.png'
+        title: "รู้จักเมนูในระบบ",
+        steps: [
+          {
+            title: "เมนูด้านซ้ายของหน้าจอ",
+            body: "หลังเข้าสู่ระบบ จะเห็นเมนูต่างๆ ด้านซ้ายของหน้าจอ แต่ละเมนูใช้ทำสิ่งต่อไปนี้",
+            table: {
+              head: [
+                "เมนู",
+                "ใช้ทำอะไร"
+              ],
+              rows: [
+                [
+                  "Dashboard",
+                  "ดูรายชื่อลูกค้าทั้งหมดที่เพิ่มไว้ในระบบ (เพิ่มลูกค้าใหม่ได้จากหน้านี้)"
+                ],
+                [
+                  "To do",
+                  "ดูรายละเอียดของลูกค้า (Customer) ที่เพิ่มเข้ามา"
+                ],
+                [
+                  "Summary",
+                  "ดูสรุปภาพรวมข้อมูลทั้งหมด"
+                ],
+                [
+                  "Report",
+                  "ดาวน์โหลดรายงานรายเดือนเป็นไฟล์ Excel"
+                ],
+                [
+                  "Customer List",
+                  "ดูรายชื่อลูกค้าทั้งหมดของทุก BU (เพิ่มลูกค้าใหม่ได้จากหน้านี้)"
+                ],
+                [
+                  "Search",
+                  "ค้นหารายชื่อลูกค้าในระบบ"
+                ],
+                [
+                  "Add Customer",
+                  "เพิ่มลูกค้ารายใหม่ที่ยังไม่มีในระบบ"
+                ],
+                [
+                  "Import",
+                  "นำเข้ารายชื่อลูกค้าจากไฟล์ CSV (ครั้งละไม่เกิน 10,000 บริษัท)"
+                ],
+                [
+                  "My Customer",
+                  "ดูเฉพาะลูกค้าที่คุณเป็นผู้เพิ่มและถือสิทธิ์ดูแล"
+                ],
+                [
+                  "Overdue",
+                  "ดูลูกค้าที่เลยกำหนดชำระเงิน"
+                ],
+                [
+                  "Document",
+                  "ดูเอกสารที่ฝ่ายบัญชียังขาดจากลูกค้า"
+                ],
+                [
+                  "Go to CMS",
+                  "ไปยังเว็บไซต์ CMS"
+                ]
+              ]
+            }
+          }
+        ]
       },
       {
-        title: 'ลืมรหัสผ่าน',
-        body: '1. ที่หน้า Login กด Forgot Password\n2. ระบบจะเปิดหน้า Reset Password ให้กรอกอีเมลของคุณ แล้วกด Send new password\n3. เปิดอีเมลของคุณ ยืนยันตัวตน และตั้งรหัสผ่านใหม่\n4. กลับมาเข้าสู่ระบบอีกครั้งด้วยรหัสผ่านใหม่',
-        image: 'images/crm/forgot-password.png'
-      }
-    ]
-  },
-  {
-    id: 'crm-menu', cat: 'crm', updated: '15/12/2026',
-    title: 'รู้จักเมนูในระบบ CRM',
-    desc: 'เมนูด้านซ้ายของหน้าจอแต่ละเมนูใช้ทำอะไร',
-    steps: [
-      {
-        title: 'เมนูด้านซ้ายของหน้าจอ',
-        body: 'หลังเข้าสู่ระบบ จะเห็นเมนูต่างๆ ด้านซ้ายของหน้าจอ แต่ละเมนูใช้ทำสิ่งต่อไปนี้',
-        table: {
-          head: ['เมนู', 'ใช้ทำอะไร'],
-          rows: [
-            ['Dashboard', 'ดูรายชื่อลูกค้าทั้งหมดที่เพิ่มไว้ในระบบ (เพิ่มลูกค้าใหม่ได้จากหน้านี้)'],
-            ['To do', 'ดูรายละเอียดของลูกค้า (Customer) ที่เพิ่มเข้ามา'],
-            ['Summary', 'ดูสรุปภาพรวมข้อมูลทั้งหมด'],
-            ['Report', 'ดาวน์โหลดรายงานรายเดือนเป็นไฟล์ Excel'],
-            ['Customer List', 'ดูรายชื่อลูกค้าทั้งหมดของทุก BU (เพิ่มลูกค้าใหม่ได้จากหน้านี้)'],
-            ['Search', 'ค้นหารายชื่อลูกค้าในระบบ'],
-            ['Add Customer', 'เพิ่มลูกค้ารายใหม่ที่ยังไม่มีในระบบ'],
-            ['Import', 'นำเข้ารายชื่อลูกค้าจากไฟล์ CSV (ครั้งละไม่เกิน 10,000 บริษัท)'],
-            ['My Customer', 'ดูเฉพาะลูกค้าที่คุณเป็นผู้เพิ่มและถือสิทธิ์ดูแล'],
-            ['Overdue', 'ดูลูกค้าที่เลยกำหนดชำระเงิน'],
-            ['Document', 'ดูเอกสารที่ฝ่ายบัญชียังขาดจากลูกค้า'],
-            ['Go to CMS', 'ไปยังเว็บไซต์ CMS']
-          ]
-        }
-      }
-    ]
-  },
-  {
-    id: 'crm-search', cat: 'crm', updated: '15/12/2026',
-    title: 'ค้นหาลูกค้าในระบบ CRM',
-    desc: 'ใช้แถบค้นหาและตัวกรองต่างๆ เพื่อเช็กว่ามีลูกค้าในระบบแล้วหรือยัง',
-    note: 'ค้นหาลูกค้าก่อนเพิ่มทุกครั้ง เพื่อป้องกันข้อมูลซ้ำในระบบ',
-    steps: [
-      {
-        title: 'แถบค้นหาและตัวกรอง',
-        body: 'ค้นหาได้จากหน้า Dashboard หรือ Customer List โดยใช้แถบค้นหาด้านบน ซึ่งมีตัวกรองหลายแบบ เลือกใช้เฉพาะช่องที่ต้องการก็ได้',
-        image: 'images/crm/search-bar.png'
+        title: "ค้นหาลูกค้า",
+        note: "ค้นหาลูกค้าก่อนเพิ่มทุกครั้ง เพื่อป้องกันข้อมูลซ้ำในระบบ",
+        steps: [
+          {
+            title: "แถบค้นหาและตัวกรอง",
+            body: "ค้นหาได้จากหน้า Dashboard หรือ Customer List โดยใช้แถบค้นหาด้านบน ซึ่งมีตัวกรองหลายแบบ เลือกใช้เฉพาะช่องที่ต้องการก็ได้",
+            images: [
+              "images/crm/search-bar.png"
+            ]
+          },
+          {
+            title: "สถานะการติดตาม",
+            body: "เลือกดูลูกค้าตามสถานะที่บันทึกไว้\n• All – แสดงทั้งหมด\n• Created – เฉพาะลูกค้าสถานะ Created\n• Call – เฉพาะลูกค้าสถานะ Call\n• Follow – เฉพาะลูกค้าสถานะ Follow",
+            images: [
+              "images/crm/filter-status.png"
+            ]
+          },
+          {
+            title: "All Status Activity – ผลการติดต่อล่าสุด",
+            body: "เลือกดูลูกค้าตามผลการติดต่อ (Activity) ที่อัปเดตไว้\n• All Status Activity – ทุกสถานะ\n• Contacted – ติดต่อได้\n• Not Contacted – ติดต่อไม่ได้\n• Wrong Number – เบอร์โทรไม่ถูกต้อง",
+            images: [
+              "images/crm/filter-activity.png"
+            ]
+          },
+          {
+            title: "Updated Start – Updated End (ช่วงวันที่)",
+            body: "เลือกวันที่เริ่มต้นและวันที่สิ้นสุด เพื่อดูลูกค้าที่มีการอัปเดตข้อมูลในช่วงเวลานั้น",
+            images: [
+              "images/crm/filter-date.png"
+            ]
+          },
+          {
+            title: "Search Company / Search Tax Number",
+            body: "พิมพ์ชื่อบริษัท หรือเลขประจำตัวผู้เสียภาษี (Tax Number) ของลูกค้าเพื่อค้นหาโดยตรง",
+            tip: "วิธีนี้แม่นยำที่สุดสำหรับเช็กว่ามีลูกค้าในระบบแล้วหรือยัง",
+            images: [
+              "images/crm/filter-company-tax.png"
+            ]
+          },
+          {
+            title: "All Status Customer – ประเภทลูกค้า แล้วกด Search",
+            body: "เลือกดูลูกค้าตามประเภทสถานะ: All Status Customer (ทุกสถานะ), Raw Customer, Current, Prospect, Potential, Send to Supervisor\n\nเลือกตัวกรองครบแล้ว กดปุ่ม Search เพื่อค้นหา",
+            tip: "ถ้าค้นหาแล้วพบลูกค้า ไม่ต้องเพิ่มใหม่ ถ้าไม่พบ ให้ไปที่หัวข้อ 5 เพิ่มลูกค้าใหม่",
+            images: [
+              "images/crm/filter-customer-type.png"
+            ]
+          }
+        ]
       },
       {
-        title: 'สถานะการติดตาม',
-        body: 'เลือกดูลูกค้าตามสถานะที่บันทึกไว้\n• All – แสดงทั้งหมด\n• Created – เฉพาะลูกค้าสถานะ Created\n• Call – เฉพาะลูกค้าสถานะ Call\n• Follow – เฉพาะลูกค้าสถานะ Follow',
-        image: 'images/crm/filter-status.png'
+        title: "เพิ่มลูกค้าใหม่",
+        note: "ค้นหาให้แน่ใจก่อนว่ายังไม่มีลูกค้าในระบบ และช่องที่มีเครื่องหมาย * สีแดงคือช่องที่ต้องกรอก ระบบจะไม่ให้บันทึกถ้ากรอกไม่ครบ",
+        steps: [
+          {
+            title: "ภาพรวมฟอร์ม 3 ส่วน",
+            body: "การเพิ่มลูกค้าทำในแบบฟอร์มเดียว แบ่งเป็น 3 ส่วน กรอกต่อกันไปตามลำดับ แล้วกด Save ครั้งเดียวตอนท้าย",
+            table: {
+              head: [
+                "ส่วน",
+                "ข้อมูล",
+                "เปิดด้วยปุ่ม"
+              ],
+              rows: [
+                [
+                  "ส่วน A",
+                  "ข้อมูลบริษัท",
+                  "Add Customer"
+                ],
+                [
+                  "ส่วน B",
+                  "ผู้ติดต่อของลูกค้า (Contact)",
+                  "+ Add Contact"
+                ],
+                [
+                  "ส่วน C",
+                  "บันทึกการติดต่อ (Activity)",
+                  "+ Add Activity"
+                ],
+                [
+                  "จบ",
+                  "บันทึกข้อมูลทั้งหมด",
+                  "Save"
+                ]
+              ]
+            }
+          },
+          {
+            title: "ส่วน A: ข้อมูลบริษัท",
+            body: "กดปุ่ม Add Customer ระบบจะเปิดแบบฟอร์มขึ้นมา",
+            table: {
+              head: [
+                "ช่องข้อมูล",
+                "กรอกอะไร",
+                "ต้องกรอก"
+              ],
+              rows: [
+                [
+                  "Company Name EN",
+                  "ชื่อบริษัทลูกค้า (ภาษาอังกฤษ)",
+                  "✔"
+                ],
+                [
+                  "URL",
+                  "ลิงก์เว็บไซต์ของบริษัท",
+                  "–"
+                ],
+                [
+                  "Tax ID",
+                  "เลขประจำตัวผู้เสียภาษีของบริษัท",
+                  "✔"
+                ],
+                [
+                  "Company Email",
+                  "อีเมลของบริษัท",
+                  "–"
+                ],
+                [
+                  "Mobile Phone",
+                  "เบอร์มือถือ",
+                  "✔"
+                ],
+                [
+                  "Office Phone",
+                  "เบอร์โทรสำนักงาน",
+                  "✔"
+                ],
+                [
+                  "Business Type",
+                  "ประเภทธุรกิจของบริษัท",
+                  "✔"
+                ]
+              ]
+            },
+            images: [
+              "images/crm/form-company.png"
+            ]
+          },
+          {
+            title: "ส่วน B: ผู้ติดต่อ (Contact)",
+            body: "กรอกส่วน A ครบแล้ว กด + Add Contact เพื่อเพิ่มข้อมูลผู้ติดต่อ",
+            table: {
+              head: [
+                "ช่องข้อมูล",
+                "กรอกอะไร",
+                "ต้องกรอก"
+              ],
+              rows: [
+                [
+                  "Email",
+                  "อีเมลของผู้ติดต่อ",
+                  "✔"
+                ],
+                [
+                  "First name",
+                  "ชื่อจริง",
+                  "✔"
+                ],
+                [
+                  "Last name",
+                  "นามสกุล",
+                  "✔"
+                ],
+                [
+                  "Nickname",
+                  "ชื่อเล่น",
+                  "–"
+                ],
+                [
+                  "Position",
+                  "ตำแหน่งงาน",
+                  "–"
+                ],
+                [
+                  "Mobile Phone",
+                  "เบอร์มือถือของผู้ติดต่อ",
+                  "✔"
+                ],
+                [
+                  "Office Phone",
+                  "เบอร์โทรสำนักงานของผู้ติดต่อ",
+                  "✔"
+                ]
+              ]
+            },
+            tip: "ถ้าไม่ต้องบันทึก Activity ตอนนี้ กด Save ได้เลย ถ้าต้องการบันทึกผลการโทรด้วย ให้กด + Add Activity แล้วทำส่วน C ต่อ",
+            images: [
+              "images/crm/form-contact.png"
+            ]
+          },
+          {
+            title: "ส่วน C: บันทึกการติดต่อ (Activity)",
+            body: "ใช้บันทึกว่าติดต่อลูกค้าทางไหน และได้ผลอย่างไร",
+            table: {
+              head: [
+                "ช่องข้อมูล",
+                "กรอกอะไร",
+                "ต้องกรอก"
+              ],
+              rows: [
+                [
+                  "Contact",
+                  "ผู้ติดต่อที่คุยด้วย",
+                  "✔"
+                ],
+                [
+                  "Category",
+                  "หมวดหมู่",
+                  "✔"
+                ],
+                [
+                  "Follow",
+                  "ช่องทางที่ติดต่อ: Call (โทร), Line หรือ Email",
+                  "✔"
+                ],
+                [
+                  "Contact No.",
+                  "เบอร์ที่ใช้ติดต่อ",
+                  "✔"
+                ],
+                [
+                  "Status",
+                  "ผลการติดต่อ (ดูขั้นตอนถัดไป)",
+                  "✔"
+                ],
+                [
+                  "Action",
+                  "สิ่งที่จะทำต่อ (ตัวเลือกขึ้นกับ Status)",
+                  "✔"
+                ],
+                [
+                  "Service Type",
+                  "บริการที่ลูกค้าสนใจ (แสดงเมื่อเลือก Interested)",
+                  "–"
+                ],
+                [
+                  "Call Again date",
+                  "วันที่จะติดต่อกลับ (บังคับเมื่อเลือก Interested หรือ Call Again)",
+                  "–"
+                ],
+                [
+                  "Description",
+                  "รายละเอียดเพิ่มเติม กดปุ่ม + Add Description เพื่อเปิดช่องนี้",
+                  "–"
+                ]
+              ]
+            },
+            images: [
+              "images/crm/form-activity.png"
+            ]
+          },
+          {
+            title: "เลือก Status และ Action",
+            body: "ให้เลือก Status ก่อน แล้วช่อง Action จะแสดงตัวเลือกที่เหมาะกับ Status นั้น",
+            table: {
+              head: [
+                "ถ้า Status คือ",
+                "หมายถึง",
+                "Action ที่เลือกได้"
+              ],
+              rows: [
+                [
+                  "Contacted",
+                  "ติดต่อลูกค้าได้",
+                  "Interested – สนใจ (เลือก Service Type ต่อ)\nCall Again – ติดต่อกลับอีกครั้ง\nNot Interested – ไม่สนใจ\nCancel – ยกเลิก"
+                ],
+                [
+                  "Not Contacted",
+                  "ติดต่อลูกค้าไม่ได้",
+                  "Call Again – ติดต่อกลับอีกครั้ง\nLine Busy – สายไม่ว่าง\nNot Answered – ไม่รับสาย\nUnfollow – เลิกติดตามลูกค้ารายนี้\nMarketing Email – ส่งอีเมลยืนยันไปให้ทีม Marketing"
+                ],
+                [
+                  "Wrong Number",
+                  "เบอร์โทรไม่ถูกต้อง",
+                  "Suspended number – เบอร์ถูกระงับ\nPhone number is not yet available – เบอร์ยังใช้งานไม่ได้"
+                ]
+              ]
+            },
+            warn: "ถ้าเลือก Action เป็น Interested หรือ Call Again ต้องเลือก Call Again date (วันที่จะติดต่อกลับ) ด้วยทุกครั้ง"
+          },
+          {
+            title: "Service Type และ Description",
+            body: "Service Type (เมื่อเลือก Interested) มีให้เลือก: IT Outsource, IT Placement, Non-IT Outsource, Non-IT Placement\n\nถ้าต้องการใส่รายละเอียดเพิ่มเติม กด + Add Description แล้วพิมพ์ในช่อง Description",
+            images: [
+              "images/crm/service-type.png",
+              "images/crm/description.png"
+            ]
+          },
+          {
+            title: "กรณีพิเศษ: ส่งให้ Supervisor",
+            body: "ถ้าลูกค้ารายนี้มีผู้ดูแลอยู่แล้วแต่คุณต้องการขอสิทธิ์ดูแลแทน หรือเพิ่มข้อมูลแล้วพบปัญหา ให้กดปุ่ม Send To Supervisor เพื่อส่งเรื่องให้ Supervisor พิจารณา"
+          },
+          {
+            title: "บันทึกและตรวจสอบ",
+            body: "1. กด Save เพื่อบันทึกข้อมูลทั้งหมด\n2. ระบบจะแสดงรายชื่อลูกค้าที่เพิ่งเพิ่ม คลิกที่ชื่อเพื่อเปิดดูรายละเอียด\n3. ทำต่อที่หัวข้อ 6 เพิ่มที่อยู่และข้อมูลลูกค้า",
+            images: [
+              "images/crm/customer-list.png"
+            ]
+          }
+        ]
       },
       {
-        title: 'All Status Activity – ผลการติดต่อล่าสุด',
-        body: 'เลือกดูลูกค้าตามผลการติดต่อ (Activity) ที่อัปเดตไว้\n• All Status Activity – ทุกสถานะ\n• Contacted – ติดต่อได้\n• Not Contacted – ติดต่อไม่ได้\n• Wrong Number – เบอร์โทรไม่ถูกต้อง',
-        image: 'images/crm/filter-activity.png'
+        title: "เพิ่มที่อยู่และข้อมูลลูกค้า",
+        note: "หลังเพิ่มลูกค้าแล้ว ต้องเพิ่มที่อยู่ (Address) ของลูกค้าทุกครั้ง",
+        steps: [
+          {
+            title: "เปิดหน้ารายละเอียดลูกค้า",
+            body: "คลิกปุ่มที่อยู่ใต้ชื่อลูกค้า (ไอคอนแก้ไข ในกรอบสีแดง) ระบบจะเปิดหน้ารายละเอียดของลูกค้ารายนั้น",
+            images: [
+              "images/crm/customer-profile.png",
+              "images/crm/company-detail.png"
+            ]
+          },
+          {
+            title: "ข้อมูลบริษัท",
+            table: {
+              head: [
+                "ช่องข้อมูล",
+                "กรอกอะไร"
+              ],
+              rows: [
+                [
+                  "Company Name",
+                  "ชื่อบริษัท"
+                ],
+                [
+                  "Company Name Initial",
+                  "ชื่อย่อของบริษัท"
+                ],
+                [
+                  "Business Type",
+                  "ประเภทธุรกิจ"
+                ],
+                [
+                  "URL",
+                  "ลิงก์เว็บไซต์บริษัท"
+                ],
+                [
+                  "Tax",
+                  "เลขประจำตัวผู้เสียภาษี"
+                ],
+                [
+                  "Add Email",
+                  "อีเมลบริษัท"
+                ],
+                [
+                  "Add Office Phone",
+                  "เบอร์โทรสำนักงาน"
+                ],
+                [
+                  "Add Mobile Phone",
+                  "เบอร์มือถือ"
+                ],
+                [
+                  "Add Address",
+                  "ที่อยู่บริษัท (ดูขั้นตอนถัดไป)"
+                ]
+              ]
+            }
+          },
+          {
+            title: "กรอกที่อยู่ (Add Address) และแนบภาพแผนที่",
+            table: {
+              head: [
+                "ช่องข้อมูล",
+                "กรอกอะไร"
+              ],
+              rows: [
+                [
+                  "Address No.",
+                  "เลขที่ (ใส่ได้เฉพาะตัวเลขเท่านั้น)"
+                ],
+                [
+                  "Building",
+                  "ชื่ออาคาร"
+                ],
+                [
+                  "Road",
+                  "ถนน"
+                ],
+                [
+                  "Zip code",
+                  "รหัสไปรษณีย์"
+                ],
+                [
+                  "Attach image",
+                  "แนบภาพแผนที่ไปยังที่อยู่ (แนะนำไฟล์ PNG หรือ JPEG)"
+                ]
+              ]
+            },
+            warn: "ช่อง Address No. ใส่ได้เฉพาะตัวเลขเท่านั้น",
+            images: [
+              "images/crm/address.png"
+            ]
+          },
+          {
+            title: "แท็บต่างๆ ในหน้ารายละเอียด",
+            table: {
+              head: [
+                "แท็บ",
+                "ใช้ทำอะไร",
+                "ปุ่มเพิ่มข้อมูล"
+              ],
+              rows: [
+                [
+                  "Timeline",
+                  "ดูประวัติทุกอย่างที่เกิดขึ้นกับลูกค้ารายนี้ เรียงตามเวลา",
+                  "–"
+                ],
+                [
+                  "Contact",
+                  "ดู/เพิ่มผู้ติดต่อของลูกค้า",
+                  "Add Contact"
+                ],
+                [
+                  "Activity Status",
+                  "ดู/เพิ่มบันทึกการติดต่อ",
+                  "Add Activity"
+                ],
+                [
+                  "Note",
+                  "ดู/เพิ่มโน้ตเกี่ยวกับลูกค้า",
+                  "Add Note"
+                ],
+                [
+                  "Send Email",
+                  "ส่งอีเมลถึงลูกค้า พร้อมแนบไฟล์ได้",
+                  "–"
+                ]
+              ]
+            },
+            images: [
+              "images/crm/tab-timeline.png"
+            ],
+            body: "Timeline แสดงลำดับเหตุการณ์ (Process) ที่เกิดขึ้นกับลูกค้าในแต่ละช่วงเวลา"
+          },
+          {
+            title: "แท็บ Contact – เพิ่มผู้ติดต่อ",
+            body: "แสดงผู้ติดต่อที่กรอกไว้ตอนเพิ่มลูกค้า ถ้ามีผู้ติดต่อเพิ่ม กด Add Contact แล้วกรอกข้อมูลให้ครบ",
+            images: [
+              "images/crm/tab-contact.png",
+              "images/crm/add-contact.png"
+            ]
+          },
+          {
+            title: "แท็บ Activity Status – บันทึกการติดต่อ",
+            body: "แสดงบันทึกการติดต่อทั้งหมด ถ้าต้องการบันทึกเพิ่ม กด Add Activity แล้วกรอกเหมือนส่วน C (หัวข้อ 5.4)",
+            images: [
+              "images/crm/tab-activity.png",
+              "images/crm/add-activity.png"
+            ]
+          },
+          {
+            title: "แท็บ Note และ Send Email",
+            body: "Note: แสดงโน้ตที่บันทึกไว้เกี่ยวกับลูกค้า เพิ่มโน้ตใหม่โดยกด Add Note แล้วกรอก Subject และ Note\n\nSend Email: ส่งอีเมลถึงลูกค้าได้จากหน้านี้ เพิ่ม ลบ หรือแก้ไขผู้รับ และแนบไฟล์ (Attach File) ได้ กรอกครบแล้วจึงกดส่ง",
+            images: [
+              "images/crm/tab-note.png",
+              "images/crm/add-note.png",
+              "images/crm/send-email.png"
+            ]
+          }
+        ]
       },
       {
-        title: 'Updated Start – Updated End (ช่วงวันที่)',
-        body: 'เลือกวันที่เริ่มต้นและวันที่สิ้นสุด เพื่อดูลูกค้าที่มีการอัปเดตข้อมูลในช่วงเวลานั้น',
-        image: 'images/crm/filter-date.png'
+        title: "เมนูอื่นๆ และการส่งต่องาน",
+        steps: [
+          {
+            title: "My Customer",
+            body: "กดเมนู My Customer เพื่อดูเฉพาะลูกค้าที่คุณเพิ่มไว้ คลิกที่ชื่อบริษัทเพื่อดูรายละเอียดได้เหมือนเมนู Customer List",
+            images: [
+              "images/crm/my-customer.png"
+            ]
+          },
+          {
+            title: "Overdue",
+            body: "กดเมนู Overdue เพื่อดูลูกค้าที่เลยกำหนดชำระเงิน",
+            images: [
+              "images/crm/overdue.png"
+            ]
+          },
+          {
+            title: "Document",
+            body: "กดเมนู Document เพื่อดูเอกสารที่ฝ่ายบัญชียังต้องการจากลูกค้า",
+            images: [
+              "images/crm/document.png"
+            ]
+          },
+          {
+            title: "Go to CMS (ขั้นสุดท้าย)",
+            body: "เมื่อเพิ่มข้อมูลลูกค้าและที่อยู่ครบแล้ว กดเมนู Go to The1Jobs ระบบจะลิงก์ไปที่เว็บไซต์ CMS เพื่อจัดการ Order ของลูกค้าและ Match CV ส่งให้ลูกค้า"
+          }
+        ]
       },
       {
-        title: 'Search Company / Search Tax Number',
-        body: 'พิมพ์ชื่อบริษัท หรือเลขประจำตัวผู้เสียภาษี (Tax Number) ของลูกค้าเพื่อค้นหาโดยตรง',
-        tip: 'วิธีนี้แม่นยำที่สุดสำหรับเช็กว่ามีลูกค้าในระบบแล้วหรือยัง',
-        image: 'images/crm/filter-company-tax.png'
-      },
-      {
-        title: 'All Status Customer – ประเภทลูกค้า แล้วกด Search',
-        body: 'เลือกดูลูกค้าตามประเภทสถานะ: All Status Customer (ทุกสถานะ), Raw Customer, Current, Prospect, Potential, Send to Supervisor\n\nเลือกตัวกรองครบแล้ว กดปุ่ม Search เพื่อค้นหา',
-        tip: 'ถ้าค้นหาแล้วพบลูกค้า ไม่ต้องเพิ่มใหม่ ถ้าไม่พบ ให้ไปที่คู่มือ "เพิ่มลูกค้าใหม่"',
-        image: 'images/crm/filter-customer-type.png'
-      }
-    ]
-  },
-  {
-    id: 'crm-add-customer', cat: 'crm', updated: '15/12/2026',
-    title: 'เพิ่มลูกค้าใหม่ในระบบ CRM',
-    desc: 'กรอกข้อมูลบริษัท ผู้ติดต่อ และบันทึกการติดต่อ (Activity) ในฟอร์มเดียว',
-    note: 'ค้นหาให้แน่ใจก่อนว่ายังไม่มีลูกค้าในระบบ และช่องที่มีเครื่องหมาย * สีแดงคือช่องที่ต้องกรอก ระบบจะไม่ให้บันทึกถ้ากรอกไม่ครบ',
-    steps: [
-      {
-        title: 'ภาพรวมฟอร์ม 3 ส่วน',
-        body: 'การเพิ่มลูกค้าทำในแบบฟอร์มเดียว แบ่งเป็น 3 ส่วน กรอกต่อกันไปตามลำดับ แล้วกด Save ครั้งเดียวตอนท้าย',
-        table: {
-          head: ['ส่วน', 'ข้อมูล', 'เปิดด้วยปุ่ม'],
-          rows: [
-            ['ส่วน A', 'ข้อมูลบริษัท', 'Add Customer'],
-            ['ส่วน B', 'ผู้ติดต่อของลูกค้า (Contact)', '+ Add Contact'],
-            ['ส่วน C', 'บันทึกการติดต่อ (Activity)', '+ Add Activity'],
-            ['จบ', 'บันทึกข้อมูลทั้งหมด', 'Save']
-          ]
-        }
-      },
-      {
-        title: 'ส่วน A: ข้อมูลบริษัท',
-        body: 'กดปุ่ม Add Customer ระบบจะเปิดแบบฟอร์มขึ้นมา',
-        table: {
-          head: ['ช่องข้อมูล', 'กรอกอะไร', 'ต้องกรอก'],
-          rows: [
-            ['Company Name EN', 'ชื่อบริษัทลูกค้า (ภาษาอังกฤษ)', '✔'],
-            ['URL', 'ลิงก์เว็บไซต์ของบริษัท', '–'],
-            ['Tax ID', 'เลขประจำตัวผู้เสียภาษีของบริษัท', '✔'],
-            ['Company Email', 'อีเมลของบริษัท', '–'],
-            ['Mobile Phone', 'เบอร์มือถือ', '✔'],
-            ['Office Phone', 'เบอร์โทรสำนักงาน', '✔'],
-            ['Business Type', 'ประเภทธุรกิจของบริษัท', '✔']
-          ]
-        },
-        image: 'images/crm/form-company.png'
-      },
-      {
-        title: 'ส่วน B: ผู้ติดต่อ (Contact)',
-        body: 'กรอกส่วน A ครบแล้ว กด + Add Contact เพื่อเพิ่มข้อมูลผู้ติดต่อ',
-        table: {
-          head: ['ช่องข้อมูล', 'กรอกอะไร', 'ต้องกรอก'],
-          rows: [
-            ['Email', 'อีเมลของผู้ติดต่อ', '✔'],
-            ['First name', 'ชื่อจริง', '✔'],
-            ['Last name', 'นามสกุล', '✔'],
-            ['Nickname', 'ชื่อเล่น', '–'],
-            ['Position', 'ตำแหน่งงาน', '–'],
-            ['Mobile Phone', 'เบอร์มือถือของผู้ติดต่อ', '✔'],
-            ['Office Phone', 'เบอร์โทรสำนักงานของผู้ติดต่อ', '✔']
-          ]
-        },
-        tip: 'ถ้าไม่ต้องบันทึก Activity ตอนนี้ กด Save ได้เลย ถ้าต้องการบันทึกผลการโทรด้วย ให้กด + Add Activity แล้วทำส่วน C ต่อ',
-        image: 'images/crm/form-contact.png'
-      },
-      {
-        title: 'ส่วน C: บันทึกการติดต่อ (Activity)',
-        body: 'ใช้บันทึกว่าติดต่อลูกค้าทางไหน และได้ผลอย่างไร',
-        table: {
-          head: ['ช่องข้อมูล', 'กรอกอะไร', 'ต้องกรอก'],
-          rows: [
-            ['Contact', 'ผู้ติดต่อที่คุยด้วย', '✔'],
-            ['Category', 'หมวดหมู่', '✔'],
-            ['Follow', 'ช่องทางที่ติดต่อ: Call (โทร), Line หรือ Email', '✔'],
-            ['Contact No.', 'เบอร์ที่ใช้ติดต่อ', '✔'],
-            ['Status', 'ผลการติดต่อ (ดูขั้นตอนถัดไป)', '✔'],
-            ['Action', 'สิ่งที่จะทำต่อ (ตัวเลือกขึ้นกับ Status)', '✔'],
-            ['Service Type', 'บริการที่ลูกค้าสนใจ (แสดงเมื่อเลือก Interested)', '–'],
-            ['Call Again date', 'วันที่จะติดต่อกลับ (บังคับเมื่อเลือก Interested หรือ Call Again)', '–'],
-            ['Description', 'รายละเอียดเพิ่มเติม กดปุ่ม + Add Description เพื่อเปิดช่องนี้', '–']
-          ]
-        },
-        image: 'images/crm/form-activity.png'
-      },
-      {
-        title: 'เลือก Status และ Action',
-        body: 'ให้เลือก Status ก่อน แล้วช่อง Action จะแสดงตัวเลือกที่เหมาะกับ Status นั้น',
-        table: {
-          head: ['ถ้า Status คือ', 'หมายถึง', 'Action ที่เลือกได้'],
-          rows: [
-            ['Contacted', 'ติดต่อลูกค้าได้', 'Interested – สนใจ (เลือก Service Type ต่อ)\nCall Again – ติดต่อกลับอีกครั้ง\nNot Interested – ไม่สนใจ\nCancel – ยกเลิก'],
-            ['Not Contacted', 'ติดต่อลูกค้าไม่ได้', 'Call Again – ติดต่อกลับอีกครั้ง\nLine Busy – สายไม่ว่าง\nNot Answered – ไม่รับสาย\nUnfollow – เลิกติดตามลูกค้ารายนี้\nMarketing Email – ส่งอีเมลยืนยันไปให้ทีม Marketing'],
-            ['Wrong Number', 'เบอร์โทรไม่ถูกต้อง', 'Suspended number – เบอร์ถูกระงับ\nPhone number is not yet available – เบอร์ยังใช้งานไม่ได้']
-          ]
-        },
-        warn: 'ถ้าเลือก Action เป็น Interested หรือ Call Again ต้องเลือก Call Again date (วันที่จะติดต่อกลับ) ด้วยทุกครั้ง'
-      },
-      {
-        title: 'Service Type และ Description',
-        body: 'Service Type (เมื่อเลือก Interested) มีให้เลือก: IT Outsource, IT Placement, Non-IT Outsource, Non-IT Placement\n\nถ้าต้องการใส่รายละเอียดเพิ่มเติม กด + Add Description แล้วพิมพ์ในช่อง Description',
-        images: ['images/crm/service-type.png', 'images/crm/description.png']
-      },
-      {
-        title: 'กรณีพิเศษ: ส่งให้ Supervisor',
-        body: 'ถ้าลูกค้ารายนี้มีผู้ดูแลอยู่แล้วแต่คุณต้องการขอสิทธิ์ดูแลแทน หรือเพิ่มข้อมูลแล้วพบปัญหา ให้กดปุ่ม Send To Supervisor เพื่อส่งเรื่องให้ Supervisor พิจารณา'
-      },
-      {
-        title: 'บันทึกและตรวจสอบ',
-        body: '1. กด Save เพื่อบันทึกข้อมูลทั้งหมด\n2. ระบบจะแสดงรายชื่อลูกค้าที่เพิ่งเพิ่ม คลิกที่ชื่อเพื่อเปิดดูรายละเอียด\n3. ทำต่อที่คู่มือ "เพิ่มที่อยู่และข้อมูลลูกค้า"'
-      }
-    ]
-  },
-  {
-    id: 'crm-address', cat: 'crm', updated: '15/12/2026',
-    title: 'เพิ่มที่อยู่และข้อมูลลูกค้า (CRM)',
-    desc: 'เปิดหน้ารายละเอียดลูกค้า เพิ่มที่อยู่ แนบภาพแผนที่ และใช้แท็บต่างๆ',
-    note: 'หลังเพิ่มลูกค้าแล้ว ต้องเพิ่มที่อยู่ (Address) ของลูกค้าทุกครั้ง',
-    steps: [
-      {
-        title: 'เปิดหน้ารายละเอียดลูกค้า',
-        body: 'คลิกปุ่มที่อยู่ใต้ชื่อลูกค้า (ไอคอนแก้ไข) ระบบจะเปิดหน้ารายละเอียดของลูกค้ารายนั้น'
-      },
-      {
-        title: 'ข้อมูลบริษัท',
-        table: {
-          head: ['ช่องข้อมูล', 'กรอกอะไร'],
-          rows: [
-            ['Company Name', 'ชื่อบริษัท'],
-            ['Company Name Initial', 'ชื่อย่อของบริษัท'],
-            ['Business Type', 'ประเภทธุรกิจ'],
-            ['URL', 'ลิงก์เว็บไซต์บริษัท'],
-            ['Tax', 'เลขประจำตัวผู้เสียภาษี'],
-            ['Add Email', 'อีเมลบริษัท'],
-            ['Add Office Phone', 'เบอร์โทรสำนักงาน'],
-            ['Add Mobile Phone', 'เบอร์มือถือ'],
-            ['Add Address', 'ที่อยู่บริษัท (ดูขั้นตอนถัดไป)']
-          ]
-        }
-      },
-      {
-        title: 'กรอกที่อยู่ (Add Address) และแนบภาพแผนที่',
-        table: {
-          head: ['ช่องข้อมูล', 'กรอกอะไร'],
-          rows: [
-            ['Address No.', 'เลขที่ (ใส่ได้เฉพาะตัวเลขเท่านั้น)'],
-            ['Building', 'ชื่ออาคาร'],
-            ['Road', 'ถนน'],
-            ['Zip code', 'รหัสไปรษณีย์'],
-            ['Attach image', 'แนบภาพแผนที่ไปยังที่อยู่ (แนะนำไฟล์ PNG หรือ JPEG)']
-          ]
-        },
-        warn: 'ช่อง Address No. ใส่ได้เฉพาะตัวเลขเท่านั้น',
-        image: 'images/crm/address.png'
-      },
-      {
-        title: 'แท็บต่างๆ ในหน้ารายละเอียด',
-        table: {
-          head: ['แท็บ', 'ใช้ทำอะไร', 'ปุ่มเพิ่มข้อมูล'],
-          rows: [
-            ['Timeline', 'ดูประวัติทุกอย่างที่เกิดขึ้นกับลูกค้ารายนี้ เรียงตามเวลา', '–'],
-            ['Contact', 'ดู/เพิ่มผู้ติดต่อของลูกค้า', 'Add Contact'],
-            ['Activity Status', 'ดู/เพิ่มบันทึกการติดต่อ', 'Add Activity'],
-            ['Note', 'ดู/เพิ่มโน้ตเกี่ยวกับลูกค้า', 'Add Note'],
-            ['Send Email', 'ส่งอีเมลถึงลูกค้า พร้อมแนบไฟล์ได้', '–']
-          ]
-        }
-      },
-      {
-        title: 'แท็บ Contact – เพิ่มผู้ติดต่อ',
-        body: 'แสดงผู้ติดต่อที่กรอกไว้ตอนเพิ่มลูกค้า ถ้ามีผู้ติดต่อเพิ่ม กด Add Contact แล้วกรอกข้อมูลให้ครบ',
-        image: 'images/crm/add-contact.png'
-      },
-      {
-        title: 'แท็บ Activity Status – บันทึกการติดต่อ',
-        body: 'แสดงบันทึกการติดต่อทั้งหมด ถ้าต้องการบันทึกเพิ่ม กด Add Activity แล้วกรอกเหมือนส่วน C ในคู่มือ "เพิ่มลูกค้าใหม่"',
-        image: 'images/crm/add-activity.png'
-      },
-      {
-        title: 'แท็บ Note และ Send Email',
-        body: 'Note: แสดงโน้ตที่บันทึกไว้เกี่ยวกับลูกค้า เพิ่มโน้ตใหม่โดยกด Add Note แล้วกรอก Subject และ Note\n\nSend Email: ส่งอีเมลถึงลูกค้าได้จากหน้านี้ เพิ่ม ลบ หรือแก้ไขผู้รับ และแนบไฟล์ (Attach File) ได้ กรอกครบแล้วจึงกดส่ง',
-        image: 'images/crm/add-note.png'
-      }
-    ]
-  },
-  {
-    id: 'crm-other', cat: 'crm', updated: '15/12/2026',
-    title: 'เมนูอื่นๆ และการส่งต่องานไป CMS',
-    desc: 'My Customer, Overdue, Document และขั้นสุดท้าย Go to CMS',
-    steps: [
-      {
-        title: 'My Customer',
-        body: 'กดเมนู My Customer เพื่อดูเฉพาะลูกค้าที่คุณเพิ่มไว้ คลิกที่ชื่อบริษัทเพื่อดูรายละเอียดได้เหมือนเมนู Customer List'
-      },
-      {
-        title: 'Overdue',
-        body: 'กดเมนู Overdue เพื่อดูลูกค้าที่เลยกำหนดชำระเงิน',
-        image: 'images/crm/overdue.png'
-      },
-      {
-        title: 'Document',
-        body: 'กดเมนู Document เพื่อดูเอกสารที่ฝ่ายบัญชียังต้องการจากลูกค้า',
-        image: 'images/crm/document.png'
-      },
-      {
-        title: 'Go to CMS (ขั้นสุดท้าย)',
-        body: 'เมื่อเพิ่มข้อมูลลูกค้าและที่อยู่ครบแล้ว กดเมนู Go to The1Jobs ระบบจะลิงก์ไปที่เว็บไซต์ CMS เพื่อจัดการ Order ของลูกค้าและ Match CV ส่งให้ลูกค้า'
-      }
-    ]
-  },
-  {
-    id: 'crm-checklist', cat: 'crm', updated: '15/12/2026',
-    title: 'Checklist เพิ่มลูกค้าใหม่ (CRM)',
-    desc: 'สรุปแบบย่อ ใช้ตรวจทานทุกครั้งที่เพิ่มลูกค้าใหม่',
-    steps: [
-      {
-        title: 'สิ่งที่ต้องทำทุกครั้งที่เพิ่มลูกค้าใหม่',
-        body: '☐ ค้นหาลูกค้าด้วยชื่อบริษัทหรือ Tax Number แล้ว ไม่พบในระบบ\n☐ กรอกข้อมูลบริษัท: Company Name EN, Tax ID, Mobile Phone, Office Phone, Business Type\n☐ เพิ่มผู้ติดต่อ: Email, First name, Last name, Mobile Phone, Office Phone\n☐ บันทึก Activity: เลือก Status → Action (และ Call Again date ถ้าเลือก Interested / Call Again)\n☐ กด Save\n☐ เปิดหน้ารายละเอียดลูกค้า แล้วเพิ่ม Address (Address No. เป็นตัวเลขเท่านั้น) และแนบภาพแผนที่\n☐ กด Go to CMS เพื่อจัดการ Order และ Match CV'
+        title: "สรุปแบบย่อ (Checklist)",
+        steps: [
+          {
+            title: "สิ่งที่ต้องทำทุกครั้งที่เพิ่มลูกค้าใหม่",
+            body: "☐ ค้นหาลูกค้าด้วยชื่อบริษัทหรือ Tax Number แล้ว ไม่พบในระบบ\n☐ กรอกข้อมูลบริษัท: Company Name EN, Tax ID, Mobile Phone, Office Phone, Business Type\n☐ เพิ่มผู้ติดต่อ: Email, First name, Last name, Mobile Phone, Office Phone\n☐ บันทึก Activity: เลือก Status → Action (และ Call Again date ถ้าเลือก Interested / Call Again)\n☐ กด Save\n☐ เปิดหน้ารายละเอียดลูกค้า แล้วเพิ่ม Address (Address No. เป็นตัวเลขเท่านั้น) และแนบภาพแผนที่\n☐ กด Go to CMS เพื่อจัดการ Order และ Match CV"
+          }
+        ]
       }
     ]
   }
@@ -515,6 +848,11 @@ const FAQ = [
 const app = document.getElementById('app');
 const state = { cat: 'all', query: '', step: 0, manualId: null };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// คู่มือแบบมีหัวข้อ (sections) หรือแบบขั้นตอนเดียว (steps) -> รายการขั้นตอนแบบเรียง
+const flatOf = m => m._flat || (m._flat = m.sections
+  ? m.sections.flatMap((sec, si) => sec.steps.map((st, k) => ({ ...st, num: `${si + 1}.${k + 1}`, si, sec, first: k === 0 })))
+  : m.steps.map((st, k) => ({ ...st, num: String(k + 1) })));
+const countText = m => m.sections ? `${m.sections.length} หัวข้อ` : `${m.steps.length} ขั้นตอน`;
 const imgsOf = s => s.images || (s.image ? [s.image] : []);
 document.addEventListener('click', e => {
   if (e.target.matches('.shots img')) { const z = document.createElement('div'); z.className = 'zoom'; z.innerHTML = `<img src="${e.target.getAttribute('src')}" alt="">`; z.onclick = () => z.remove(); document.body.appendChild(z); }
@@ -569,12 +907,12 @@ function renderCats() {
 function renderList() {
   const q = state.query.trim().toLowerCase();
   const shown = MANUALS.filter(m => (state.cat === 'all' || m.cat === state.cat) &&
-    (!q || [m.title, m.desc, catOf(m.cat).label, ...m.steps.map(s => [s.title, s.body, s.tip, s.warn, s.table ? s.table.rows.flat().join(' ') : ''].join(' '))].join(' ').toLowerCase().includes(q)));
+    (!q || [m.title, m.desc, catOf(m.cat).label, ...flatOf(m).map(s => [s.title, s.body, s.tip, s.warn, s.table ? s.table.rows.flat().join(' ') : ''].join(' '))].join(' ').toLowerCase().includes(q)));
   document.getElementById('listTitle').textContent = 'คู่มือ' + (state.cat === 'all' ? 'ทั้งหมด' : catOf(state.cat).label);
   document.getElementById('count').textContent = shown.length + ' รายการ';
   document.getElementById('grid').innerHTML = shown.map(m => `
     <a class="card" href="#/manual/${encodeURIComponent(m.id)}">
-      <div class="row">${tag(m.cat)}<span class="count">${m.steps.length} ขั้นตอน</span></div>
+      <div class="row">${tag(m.cat)}<span class="count">${countText(m)}</span></div>
       <h3>${esc(m.title)}</h3>
       <p>${esc(m.desc)}</p>
       <div class="go">อ่านคู่มือ →</div>
@@ -588,12 +926,18 @@ function renderManual(id) {
   const m = MANUALS.find(x => x.id === id);
   if (!m) { location.hash = '#/'; return; }
   if (state.manualId !== id) { state.manualId = id; state.step = 0; }
-  const n = m.steps.length, i = state.step, s = m.steps[i];
+  const F = flatOf(m), n = F.length, i = state.step, s = F[i];
   app.innerHTML = `
   <div class="wrap reader">
     <aside class="toc">
       <div class="label">ในคู่มือนี้</div>
-      ${m.steps.map((st, k) => `<button type="button" data-step="${k}" class="${k === i ? 'on' : ''}">${k + 1}. ${esc(st.title)}</button>`).join('')}
+      ${m.sections ? m.sections.map((sec, si) => {
+          const open = s.si === si;
+          const firstK = F.findIndex(x => x.si === si);
+          return `<button type="button" class="sec ${open ? 'open' : ''}" data-step="${firstK}">${si + 1}. ${esc(sec.title)}</button>` +
+            (open ? F.map((st, k) => st.si === si ? `<button type="button" data-step="${k}" class="sub ${k === i ? 'on' : ''}">${st.num} ${esc(st.title)}</button>` : '').join('') : '');
+        }).join('')
+      : F.map((st, k) => `<button type="button" data-step="${k}" class="${k === i ? 'on' : ''}">${st.num}. ${esc(st.title)}</button>`).join('')}
       <div style="margin-top:18px;padding-top:16px;border-top:1px solid #EEF1F4;font-size:14px;color:#4A5562">ความคืบหน้า ${i + 1} / ${n}</div>
       <div class="bar"><div style="width:${(i + 1) / n * 100}%"></div></div>
     </aside>
@@ -602,11 +946,13 @@ function renderManual(id) {
       <div>
         <h1>${esc(m.title)}</h1>
         <p class="lead">${esc(m.desc)}</p>
-        <div class="meta">${tag(m.cat)}<span class="chip">${n} ขั้นตอน</span>${m.updated ? `<span class="chip">อัปเดต ${esc(m.updated)}</span>` : ''}</div>
+        <div class="meta">${tag(m.cat)}<span class="chip">${countText(m)}</span>${m.updated ? `<span class="chip">อัปเดต ${esc(m.updated)}</span>` : ''}</div>
       </div>
       ${m.note ? `<div class="note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A5A0B" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg><div><b>ก่อนเริ่ม:</b> ${esc(m.note)}</div></div>` : ''}
       <section class="step">
-        <div class="head"><div class="num">${i + 1}</div><h2>${esc(s.title)}</h2></div>
+        ${s.sec ? `<div class="secLabel">หัวข้อ ${s.si + 1} · ${esc(s.sec.title)}</div>` : ''}
+        <div class="head"><div class="num">${s.num}</div><h2>${esc(s.title)}</h2></div>
+        ${s.first && s.sec.note ? `<div class="callout warn"><b>สำคัญ:</b> ${esc(s.sec.note)}</div>` : ''}
         ${s.body ? `<p class="body">${esc(s.body)}</p>` : ''}
         ${s.table ? `<div class="tbl"><table><thead><tr>${s.table.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${s.table.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
         ${s.tip ? `<div class="callout tip"><b>ข้อแนะนำ:</b> ${esc(s.tip)}</div>` : ''}
