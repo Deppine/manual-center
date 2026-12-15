@@ -1887,18 +1887,33 @@ const MANUALS = [
         ]
       },
       {
-        title: "การ Complete เมื่อปิดการขายกับลูกค้า",
+        title: "การ Complete เมื่อปิดการขาย (Sale)",
         steps: [
           {
-            title: "เปิดฟอร์ม Update Status",
-            body: "① ที่ Sidebar Menu คลิกเมนู Send to Customer\n② คลิกไอคอนรูปเฟืองของการส่ง CV ที่ต้องการ แล้วกดปุ่ม +",
+            title: "เปิดประวัติการส่ง CV",
+            body: "① ที่ Sidebar Menu เลือกเมนู Send to Customer\n② คลิกปุ่มรูปเฟือง (Manage Send to Customer) หน้า Order ที่ต้องการ Complete",
             images: [
-              "images/cms/p34-0.png",
-              "images/cms/p35-2.png"
+              "images/cms/sc-2.png"
             ]
           },
           {
-            title: "เลือก Status เป็น Complete และกรอกข้อมูล",
+            title: "กด Add Activity",
+            body: "ในหัวข้อ History Status กดปุ่ม + Add Activity",
+            images: [
+              "images/cms/sc-3.png"
+            ]
+          },
+          {
+            title: "เลือก Status เป็น Complete",
+            body: "ในช่อง Status เลือก Complete ระบบจะแสดงหน้าต่างให้กรอกข้อมูลสำหรับการ Complete ทั้งหมด",
+            warn: "ถ้าบริษัทลูกค้ายังไม่ได้รับการ Approve จากทีม Account (ฝ่ายบัญชี) จะเลือกสถานะ Complete ไม่ได้ (ดูการส่งอนุมัติลูกค้าในคู่มือ CRM หัวข้อ 6.7)",
+            images: [
+              "images/cms/sc-4.png",
+              "images/cms/sc-5.png"
+            ]
+          },
+          {
+            title: "กรณี Type of service เป็น Outsource",
             table: {
               head: [
                 "ช่องข้อมูล",
@@ -1906,20 +1921,32 @@ const MANUALS = [
               ],
               rows: [
                 [
+                  "Status",
+                  "แสดงสถานะ"
+                ],
+                [
+                  "Type of service",
+                  "เช่น Outsource / Placement"
+                ],
+                [
                   "Period",
                   "ระยะเวลาที่ Candidate ปฏิบัติงาน เช่น 6 เดือน / 1 ปี"
                 ],
                 [
-                  "Start Rate",
+                  "Start Date",
                   "วันที่ Candidate เริ่มงาน"
                 ],
                 [
                   "Charge Rate",
-                  "เรทเงินเดือนของ Candidate"
+                  "จำนวนเงินที่เก็บกับลูกค้า"
                 ],
                 [
                   "Cost from Recruit",
                   "ราคา Cost ที่ Recruit กรอกไว้"
+                ],
+                [
+                  "Margin (%) / Margin (฿)",
+                  "ส่วนต่างหรือกำไรขั้นต้น ระบบคำนวณจาก Charge Rate และ Cost ให้อัตโนมัติ"
                 ],
                 [
                   "Notebook",
@@ -1928,40 +1955,141 @@ const MANUALS = [
                 [
                   "Remark",
                   "ข้อมูลเพิ่มเติม"
-                ],
-                [
-                  "Email Information to Recruit: Position",
-                  "ตำแหน่ง"
-                ],
-                [
-                  "ASC Contact (Months)",
-                  "รายละเอียดของสัญญา"
-                ],
-                [
-                  "Type of service",
-                  "ประเภทของสัญญา"
-                ],
-                [
-                  "Customer Name",
-                  "ชื่อลูกค้า"
-                ],
-                [
-                  "Contact Person",
-                  "ข้อมูลผู้ติดต่อ"
-                ],
-                [
-                  "Location",
-                  "ที่อยู่"
-                ],
-                [
-                  "How to go",
-                  "วิธีการเดินทาง"
                 ]
               ]
             },
-            body: "กรอกข้อมูลครบแล้ว กด Save ระบบจะบันทึกข้อมูล",
             images: [
-              "images/cms/p36-0.png"
+              "images/cms/sc-6.png"
+            ]
+          },
+          {
+            title: "เงื่อนไข Charge Rate และ Margin (Outsource)",
+            table: {
+              head: [
+                "ถ้า",
+                "ระบบจะ"
+              ],
+              rows: [
+                [
+                  "Charge Rate ต่ำกว่า Cost from Recruit",
+                  "แจ้งเตือน \"Charge Rate ห้ามน้อยกว่า Cost\""
+                ],
+                [
+                  "Margin ต่ำกว่า 25% หรือ 10,000 บาท",
+                  "แจ้งเตือนว่า Complete ไม่ได้ Sale ต้องขออนุญาตขายต่ำกว่า Margin ก่อน และแสดงช่อง \"หลักฐานอนุญาตขายต่ำกว่า Margin\" ให้อัปโหลดไฟล์"
+                ],
+                [
+                  "กรอกราคาถูกต้อง",
+                  "แสดง Margin ที่คำนวณให้อัตโนมัติ"
+                ]
+              ]
+            },
+            warn: "ถ้า Recruit เจรจากับผู้สมัครแล้วเปลี่ยน Cost จน Margin ต่ำกว่า 25% หรือ 10,000 บาท Sale ต้องส่งเอกสารการขายในอัตราที่ต่ำกว่า Margin ให้ Recruit ก่อน จึงจะเปลี่ยนสถานะเป็น Complete ได้",
+            images: [
+              "images/cms/sc-7.png",
+              "images/cms/sc-8.png",
+              "images/cms/sc-10.png"
+            ]
+          },
+          {
+            title: "เมื่อ Recruit หรือ HR แก้ไข Cost หลัง Complete",
+            body: "ถ้า Sale ส่งสถานะ Complete แล้ว แต่ Recruit หรือ HR แก้ไข Cost ภายหลัง ระบบจะส่งอีเมลแจ้งให้ Sale เข้ามาตรวจสอบ\n• เห็นด้วย: กด Confirm\n• ไม่เห็นด้วย: กด Reject\nจากนั้นระบบจะส่งอีเมลแจ้ง Recruit และ Sale ให้รับทราบ",
+            images: [
+              "images/cms/sc-11.png"
+            ]
+          },
+          {
+            title: "กรณี Type of service เป็น Placement",
+            table: {
+              head: [
+                "ช่องข้อมูล",
+                "กรอกอะไร"
+              ],
+              rows: [
+                [
+                  "Period",
+                  "ระยะเวลาที่ Candidate ปฏิบัติงาน (ไม่บังคับ)"
+                ],
+                [
+                  "Start Date",
+                  "วันที่ Candidate เริ่มงาน"
+                ],
+                [
+                  "Fee",
+                  "ค่าธรรมเนียม"
+                ],
+                [
+                  "Salary",
+                  "เงินเดือน"
+                ],
+                [
+                  "Margin (%)",
+                  "Sale คำนวณและกรอกเอง ต้องไม่น้อยกว่า 18%"
+                ]
+              ]
+            },
+            warn: "Placement ต้องมี Margin ไม่น้อยกว่า 18% ถ้าต่ำกว่า ระบบจะแสดง \"ไม่อนุญาตให้ขายต่ำกว่า Margin\" และทำต่อไม่ได้",
+            images: [
+              "images/cms/sc-12.png",
+              "images/cms/sc-13.png"
+            ]
+          },
+          {
+            title: "Email Information to Recruit และแนบเอกสาร",
+            table: {
+              head: [
+                "ช่องข้อมูล",
+                "กรอกอะไร"
+              ],
+              rows: [
+                [
+                  "Position",
+                  "ตำแหน่งงานของ CDD"
+                ],
+                [
+                  "Contact (Months)",
+                  "ระยะเวลาของสัญญาจ้าง"
+                ],
+                [
+                  "Customer Name",
+                  "ชื่อบริษัทลูกค้า"
+                ],
+                [
+                  "How to go",
+                  "วิธีการเดินทางไปบริษัทลูกค้า"
+                ],
+                [
+                  "Contact Person",
+                  "เลือกผู้ติดต่อ"
+                ],
+                [
+                  "Location",
+                  "สถานที่ทำงาน"
+                ],
+                [
+                  "Documents",
+                  "แนบเอกสารสำคัญ (ไม่เกิน 10 ไฟล์ ขนาดไม่เกิน 2 MB ต่อไฟล์) แนบแล้วเลือกประเภทไฟล์ในช่อง File Type"
+                ]
+              ]
+            },
+            images: [
+              "images/cms/sc-14.png",
+              "images/cms/sc-15.png"
+            ]
+          },
+          {
+            title: "กด Save และยกเลิก Complete (ถ้าต้องการ)",
+            body: "① กรอกครบแล้วกด Save ระบบจะแสดงสรุปการ Complete ในหัวข้อ History Status และส่งอีเมลยืนยันให้ Sales, Recruit, Lead Sales และ Lead Recruit\n② ถ้าต้องการยกเลิกสถานะ Complete กดปุ่ม Cancel Complete",
+            images: [
+              "images/cms/sc-17.png"
+            ]
+          },
+          {
+            title: "Placement: Confirm Complete",
+            body: "ถ้าเป็น Placement ต้องระบุวันที่เริ่มงานจริง (Actual Start Work) แล้วกด Confirm Complete จากนั้นกด Confirm ในหน้าต่างยืนยันวันเริ่มงานของพนักงาน",
+            images: [
+              "images/cms/sc-18.png",
+              "images/cms/sc-19.png"
             ]
           },
           {
@@ -1971,6 +2099,144 @@ const MANUALS = [
               "images/cms/p37-1.png",
               "images/cms/p38-0.png",
               "images/cms/p38-1.png"
+            ]
+          }
+        ]
+      },
+      {
+        title: "Recruit Complete Candidate (สำหรับ Recruit)",
+        steps: [
+          {
+            title: "เปิดเมนู Complete Candidate",
+            body: "ที่หัวข้อ Dashboard เลือกเมนู Complete Candidate ระบบจะแสดงรายชื่อ Candidate ที่ Complete ทั้งหมด\nค้นหาได้จากช่อง Search และเลือกเดือน ปี สถานะ",
+            images: [
+              "images/cms/rc-1.png",
+              "images/cms/rc-2.png"
+            ]
+          },
+          {
+            title: "เปิดรายละเอียด Candidate",
+            body: "คลิกปุ่ม Detail (สีส้ม) ด้านหลังรายชื่อ Candidate ระบบจะแสดงข้อมูล 3 ส่วน คือ Complete Candidate Detail, Customer Information และ Recruit Feedback",
+            images: [
+              "images/cms/rc-4.png"
+            ]
+          },
+          {
+            title: "แก้ไข Cost from Recruit",
+            body: "① ในหัวข้อ Complete Candidate Detail กดปุ่ม แก้ไข Cost ระบบจะแสดงหน้าต่าง Edit Cost\n② แก้ไขแล้วกด Submit\nระบบจะส่งอีเมลแจ้ง Sales และ Recruit ให้พิจารณา และแสดงข้อความ \"มีการขอแก้ไข Cost\" ในช่อง Cost from Recruit",
+            images: [
+              "images/cms/rc-7.png",
+              "images/cms/rc-9.png"
+            ]
+          },
+          {
+            title: "ผลการพิจารณาของ Sales",
+            table: {
+              head: [
+                "Sales",
+                "ระบบแสดงข้อความ"
+              ],
+              rows: [
+                [
+                  "ยืนยันการเปลี่ยนแปลง (Confirm)",
+                  "\"Sales ยอมรับการแก้ไข Cost\" และส่งอีเมลแจ้ง Recruit และ Sales"
+                ],
+                [
+                  "ไม่ยืนยัน (Reject)",
+                  "\"Sales ไม่ยอมรับการแก้ไข Cost\" และส่งอีเมลแจ้ง Recruit และ Sales"
+                ]
+              ]
+            },
+            warn: "ถ้าต้องปรับ Cost จน Margin ต่ำกว่า 25% หรือ 10,000 บาท Recruit ต้องรอเอกสารยืนยันการขายในอัตราที่ต่ำกว่า Margin จาก Sale ก่อน จึงจะเปลี่ยนสถานะเป็น Complete ได้",
+            images: [
+              "images/cms/rc-10.png",
+              "images/cms/rc-11.png",
+              "images/cms/rc-12.png"
+            ]
+          },
+          {
+            title: "กรอก Recruit Feedback",
+            table: {
+              head: [
+                "ช่องข้อมูล",
+                "กรอกอะไร"
+              ],
+              rows: [
+                [
+                  "Name-Surname (Eng)",
+                  "ชื่อ-นามสกุล ภาษาอังกฤษ"
+                ],
+                [
+                  "Name-Surname (Thai)",
+                  "ชื่อ-นามสกุล ภาษาไทย"
+                ],
+                [
+                  "Nickname",
+                  "ชื่อเล่น"
+                ],
+                [
+                  "Mobile No",
+                  "เบอร์โทร"
+                ],
+                [
+                  "E-mail",
+                  "อีเมลหลัก"
+                ],
+                [
+                  "E-mail สำรอง",
+                  "อีเมลสำรอง ติ๊ก \"ใช้อีเมลสำรองแทนเมลหลัก\" ได้"
+                ],
+                [
+                  "ID Line",
+                  "ไอดีไลน์"
+                ],
+                [
+                  "Salary",
+                  "เงินเดือนและค่าใช้จ่ายอื่นๆ"
+                ],
+                [
+                  "Start Work",
+                  "วันเริ่มงานของ CDD"
+                ],
+                [
+                  "Sign Contract Date",
+                  "วันที่ CDD เซ็นสัญญา"
+                ],
+                [
+                  "Project Name",
+                  "ชื่อโปรเจกต์"
+                ],
+                [
+                  "Identification Card No.",
+                  "หมายเลขบัตรประชาชน"
+                ],
+                [
+                  "Address",
+                  "ที่อยู่ ติ๊ก \"ใช้ที่อยู่ปัจจุบันของ Candidate\" ได้"
+                ],
+                [
+                  "Remarks",
+                  "ข้อมูลเพิ่มเติม"
+                ],
+                [
+                  "Source Resume",
+                  "ที่มาของ Resume"
+                ],
+                [
+                  "Recommend Person",
+                  "ชื่อผู้แนะนำ"
+                ]
+              ]
+            },
+            images: [
+              "images/cms/rc-13.png"
+            ]
+          },
+          {
+            title: "กด Recruit Complete and Send To HR",
+            body: "① กรอกครบแล้วกดปุ่ม Recruit Complete and Send To HR ระบบจะส่งอีเมลแจ้ง Sales, Recruit, Lead Sales, Lead Recruit และ Lead HR อัตโนมัติ\n② ถ้าต้องการยกเลิก Complete เช่น Candidate ขอยกเลิก กดปุ่ม Recruit Cancel",
+            images: [
+              "images/cms/rc-18.png"
             ]
           }
         ]
@@ -2019,7 +2285,7 @@ const flatOf = m => m._flat || (m._flat = m.sections
   ? m.sections.flatMap((sec, si) => sec.steps.map((st, k) => ({ ...st, num: `${si + 1}.${k + 1}`, si, sec, first: k === 0 })))
   : m.steps.map((st, k) => ({ ...st, num: String(k + 1) })));
 const countText = m => m.sections ? `${m.sections.length} หัวข้อ` : `${m.steps.length} ขั้นตอน`;
-const IMG_VERSION = '3';   // เปลี่ยนเลขนี้เมื่อแก้รูป เพื่อให้เบราว์เซอร์โหลดรูปใหม่
+const IMG_VERSION = '4';   // เปลี่ยนเลขนี้เมื่อแก้รูป เพื่อให้เบราว์เซอร์โหลดรูปใหม่
 const imgsOf = s => (s.images || (s.image ? [s.image] : [])).map(u => u + (u.includes('?') ? '' : '?v=' + IMG_VERSION));
 document.addEventListener('click', e => {
   if (e.target.matches('.shots img')) { const z = document.createElement('div'); z.className = 'zoom'; z.innerHTML = `<img src="${e.target.getAttribute('src')}" alt="">`; z.onclick = () => z.remove(); document.body.appendChild(z); }
