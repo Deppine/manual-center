@@ -2143,7 +2143,971 @@ const MANUALS = [
         ]
       },
       {
-        title: "Recruit Complete Candidate (สำหรับ Recruit)",
+        title: "การ Check Status",
+        steps: [
+          {
+            title: "ค้นหา Candidate ที่เมนู CV",
+            body: "① ที่ Sidebar Menu คลิกเมนู CV\n② ค้นหาชื่อ Candidate ที่ต้องการ Check Status\nขอ Check Status ได้ 2 ทาง: กดปุ่ม Check Status (รูปโทรโข่ง สีส้ม) หน้าชื่อ Candidate หรือกดปุ่ม View (รูปตา สีเขียว) เพื่อเข้าหน้า View Resume",
+            images: [
+              "images/cms/p39-2.png"
+            ]
+          },
+          {
+            title: "ขอ Check Status จากหน้า View Resume",
+            body: "① ในหน้า View Resume กดปุ่ม Check Status (รูปโทรโข่ง) มุมขวาบน\n② พิมพ์ข้อความในส่วน Check Status Detail แล้วกด Send รอ Recruit ตอบกลับ พิมพ์โต้ตอบกันได้ไม่จำกัด และระบบจะแจ้งเตือนไปยัง Recruit",
+            images: [
+              "images/cms/p40-1.png",
+              "images/cms/p40-2.png"
+            ]
+          },
+          {
+            title: "Data Flow การขอ Check Status ระหว่าง Sale และ Recruit",
+            body: "Sale: Check Status → เลือก CV เพื่อ Check Status\nRecruit: ตอบรับการขอ Check Status → Call Candidate → Update Status (Answer, No Answer, Busy, Call Later, Postpone, Updating, Not Interested, Cancel) แล้วส่งผลกลับมาที่ Sale",
+            images: [
+              "images/cms/p41-0.png"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "cms-recruit",
+    cat: "cms",
+    updated: "15/12/2026",
+    title: "คู่มือการใช้งานระบบ CMS สำหรับ Recruit",
+    desc: "ตั้งแต่เพิ่ม Raw Resume, กรอกข้อมูล Candidate, ส่ง CV ให้ Sale, นัดสัมภาษณ์ ไปจนถึง Complete และ Check Status",
+    sections: [
+      {
+        title: "ภาพรวมการทำงาน",
+        steps: [
+          {
+            title: "ขั้นตอนการทำงานของ Recruit",
+            table: {
+              head: [
+                "ขั้นที่",
+                "ขั้นตอน",
+                "ทำอะไร"
+              ],
+              rows: [
+                [
+                  "1",
+                  "Login",
+                  "เข้าหน้าเว็บไซต์ CMS แล้ว Login เข้าสู่ระบบ"
+                ],
+                [
+                  "2",
+                  "Check Sale Requirement",
+                  "ดูตำแหน่งที่ Sale ขอเข้ามา เพื่อหา Candidate ที่ต้องการ"
+                ],
+                [
+                  "3",
+                  "Tele Resume",
+                  "แสดงข้อมูลและเพิ่มข้อมูลของ Resume"
+                ],
+                [
+                  "4",
+                  "CV",
+                  "เพิ่มข้อมูล CV ของ Candidate ให้ครบถ้วน"
+                ],
+                [
+                  "5",
+                  "Send CV",
+                  "ส่ง CV ของ Candidate ให้ Sale เพื่อ Match CV"
+                ],
+                [
+                  "6",
+                  "Reply Interview Appointment",
+                  "ตอบรับการนัด Interview Appointment จากฝ่าย Sale"
+                ]
+              ]
+            },
+            images: [
+              "images/cmsr/r3.png"
+            ]
+          },
+          {
+            title: "Data Flow Diagram ระหว่าง Sale, Recruit และ HR",
+            body: "Sale: สร้าง Order → ตรวจสอบ CV → Match CV ส่งให้ลูกค้า → แจ้งขอนัดสัมภาษณ์ → บันทึกผลสัมภาษณ์\nRecruit: ตรวจสอบ Order → ตรวจสอบและเพิ่มข้อมูล Candidate → นัดสัมภาษณ์ → อัปเดตข้อมูล Candidate → ส่ง CV ให้ Sale → นัดสัมภาษณ์ Candidate กับลูกค้า → แจ้งผลสัมภาษณ์ให้ Candidate และ HR\nHR: นัด Candidate เซ็นสัญญาจ้าง → แจ้งผลการเซ็นสัญญา → บันทึกข้อมูล Candidate เข้าเป็นพนักงาน",
+            images: [
+              "images/cmsr/r132.png"
+            ]
+          }
+        ]
+      },
+      {
+        title: "การเข้าสู่ระบบ",
+        steps: [
+          {
+            title: "เข้าสู่ระบบ (Sign In)",
+            body: "ระบบจะแสดงหน้าต่างเข้าสู่ระบบ กรอก Email และ Password ให้ถูกต้อง แล้วกด Sign In",
+            images: [
+              "images/cmsr/r4.png"
+            ]
+          },
+          {
+            title: "ลืมรหัสผ่าน",
+            body: "① ที่หน้าเข้าสู่ระบบ กด I forgot my password ระบบจะไปที่หน้า Reset Password\n② กรอก Email แล้วกด Reset Pass\n③ เข้าไปเช็กอีเมล ยืนยันตัวตน ใส่รหัสผ่านใหม่ แล้วเข้าสู่ระบบอีกครั้ง"
+          }
+        ]
+      },
+      {
+        title: "รู้จักเมนูและไอคอนในระบบ",
+        steps: [
+          {
+            title: "เมนูของ Recruit",
+            table: {
+              head: [
+                "เมนู",
+                "ใช้ทำอะไร"
+              ],
+              rows: [
+                [
+                  "Dashboard",
+                  "แสดงรายชื่อลูกค้าทั้งหมดที่เพิ่มข้อมูลไว้"
+                ],
+                [
+                  "  › New Candidate",
+                  "ข้อมูล Candidate ที่เพิ่มเข้ามาใหม่"
+                ],
+                [
+                  "  › Sales Requisition",
+                  "ตำแหน่งที่ Sale ขอเข้ามา"
+                ],
+                [
+                  "  › Tele Resume",
+                  "Resume ทั้งหมดที่เพิ่มข้อมูลไว้"
+                ],
+                [
+                  "  › Candidate ASCG Staff",
+                  "Candidate ที่เป็นพนักงานของ ASCG"
+                ],
+                [
+                  "CV",
+                  "ข้อมูลและสถานะ CV ของ Candidate ทั้งหมด"
+                ],
+                [
+                  "Request",
+                  "สถานะที่มีการร้องขอจากฝ่าย Sale"
+                ],
+                [
+                  "  › Test/Interview",
+                  "ข้อมูลที่โทรไปคุยกับ Candidate"
+                ],
+                [
+                  "  › Check Status",
+                  "รายการที่ Sale ขอ Check Status กับ Recruit"
+                ],
+                [
+                  "Calendar Appointment",
+                  "ปฏิทินนัดหมายกับ Candidate"
+                ],
+                [
+                  "  › Interview Company",
+                  "ตารางนัด Interview ของบริษัท"
+                ],
+                [
+                  "  › Interview Customer",
+                  "ตารางนัด Interview ของลูกค้า"
+                ],
+                [
+                  "Resume Shared",
+                  "Resume ที่มีการแชร์"
+                ],
+                [
+                  "Report › Raw Resume",
+                  "Report ของ Raw Resume"
+                ],
+                [
+                  "Report › Recruit Report",
+                  "เรียกดู Report ของแต่ละเดือน"
+                ],
+                [
+                  "Manual",
+                  "คู่มือการใช้งานระบบ ทั้งแผนก Recruit และ Sale"
+                ],
+                [
+                  "Check Sale Requirement",
+                  "ตำแหน่งที่ Sale ขอเข้ามา"
+                ],
+                [
+                  "Tele Resume",
+                  "Resume ที่เพิ่มเข้าระบบก่อนจะเป็น CV"
+                ]
+              ]
+            }
+          },
+          {
+            title: "ไอคอนต่างๆ ในระบบ",
+            table: {
+              head: [
+                "ไอคอน",
+                "ใช้ทำอะไร"
+              ],
+              rows: [
+                [
+                  "View Resume",
+                  "ดูข้อมูล CV ของ Candidate"
+                ],
+                [
+                  "View Edit",
+                  "แก้ไขข้อมูล Raw Resume ของ Candidate"
+                ],
+                [
+                  "Call",
+                  "Update Status หลังโทรหา Candidate"
+                ],
+                [
+                  "Call Appointment",
+                  "Update Status การนัดหมายหลังโทรหา Candidate"
+                ],
+                [
+                  "History Send CV",
+                  "ดูประวัติการส่ง CV"
+                ],
+                [
+                  "Manage Interview Appointment",
+                  "เพิ่มหรือแก้ไขการนัดสัมภาษณ์"
+                ],
+                [
+                  "Use Data Resume",
+                  "เลือกใช้ข้อมูลของ Candidate"
+                ],
+                [
+                  "View CV",
+                  "ดู CV ของ Candidate (รวมถึงไฟล์ PDF)"
+                ],
+                [
+                  "Copy Link",
+                  "Copy Link ของโปรไฟล์ Candidate"
+                ],
+                [
+                  "PDPA History",
+                  "เช็กประวัติของเอกสาร PDPA"
+                ],
+                [
+                  "Send Email Update Resume",
+                  "ส่งอีเมลให้ Candidate อัปเดต Resume"
+                ],
+                [
+                  "Send CV",
+                  "ส่ง CV ไปให้ Sale"
+                ],
+                [
+                  "Print Resume",
+                  "พิมพ์ Resume ของ Candidate"
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        title: "Check Sale Requirement",
+        steps: [
+          {
+            title: "ดูตำแหน่งที่ Sale ขอเข้ามา",
+            body: "หน้า Check Sale Requirement แสดงตำแหน่ง (Position), Site, ความเร่งด่วน (Priority), ผู้ขอ (By) และจำนวนที่ต้องการ (Total) ที่ Sale ขอ Requirement เข้ามาในแต่ละ Site",
+            images: [
+              "images/cmsr/r20.png"
+            ]
+          }
+        ]
+      },
+      {
+        title: "การเพิ่ม Raw Resume (Tele Resume)",
+        note: "ก่อนเพิ่มข้อมูล ให้กรอกชื่อ Candidate ในช่องค้นหาก่อน เพื่อป้องกันการเพิ่มข้อมูลซ้ำ",
+        steps: [
+          {
+            title: "เปิดเมนู Tele Resume และค้นหาก่อน",
+            body: "Tele Resume คือขั้นตอนแรกในการเพิ่ม Candidate เข้าระบบก่อนเป็น CV\nเปิดเมนู Tele Resume จากหน้า Dashboard แล้วค้นหาชื่อ Candidate ในช่องค้นหาก่อน",
+            images: [
+              "images/cmsr/r21.png"
+            ]
+          },
+          {
+            title: "กด New และตรวจชื่อซ้ำ",
+            body: "① กดปุ่ม New ในหัวข้อ Tele Resume ระบบจะแสดงหน้าต่าง New Raw Resume\n② เลือกคำนำหน้า (Title Name) กรอกชื่อ (Name) และนามสกุล (Surname)\n③ กดปุ่ม Check เพื่อตรวจว่ามี Candidate คนนี้ในระบบแล้วหรือยัง",
+            warn: "ถ้าชื่อซ้ำ ระบบจะแจ้งเตือน \"Candidate is already.\" ไม่ต้องเพิ่มใหม่",
+            images: [
+              "images/cmsr/r23.png",
+              "images/cmsr/r25.png"
+            ]
+          },
+          {
+            title: "กรอกข้อมูล Raw Resume",
+            body: "ถ้าชื่อไม่ซ้ำ ระบบจะแสดงช่องให้กรอกข้อมูลเพิ่มเติม",
+            table: {
+              head: [
+                "ช่องข้อมูล",
+                "กรอกอะไร",
+                "ต้องกรอก"
+              ],
+              rows: [
+                [
+                  "Name / Surname (English)",
+                  "ชื่อ-นามสกุล ภาษาอังกฤษ",
+                  "✔"
+                ],
+                [
+                  "Name / Surname (Thai)",
+                  "ชื่อ-นามสกุล ภาษาไทย",
+                  "–"
+                ],
+                [
+                  "Nickname (English / Thai)",
+                  "ชื่อเล่น",
+                  "–"
+                ],
+                [
+                  "Date of birth",
+                  "วันเกิด (ระบบคำนวณอายุให้)",
+                  "–"
+                ],
+                [
+                  "Position",
+                  "ตำแหน่ง",
+                  "✔"
+                ],
+                [
+                  "Skill",
+                  "ทักษะความสามารถ",
+                  "–"
+                ],
+                [
+                  "Email",
+                  "อีเมล",
+                  "✔"
+                ],
+                [
+                  "Mobile number",
+                  "เบอร์มือถือ",
+                  "✔"
+                ],
+                [
+                  "Upload Resume",
+                  "อัปโหลดไฟล์ Resume ของ Candidate",
+                  "–"
+                ],
+                [
+                  "Source",
+                  "ช่องทางที่ได้ CV เช่น JobBKK, JobsDB",
+                  "–"
+                ],
+                [
+                  "Source by",
+                  "วิธีที่ได้ CV เช่น Search, Walk in",
+                  "–"
+                ],
+                [
+                  "Action",
+                  "Create (สร้าง CV) / Screen (ตรวจสอบข้อมูลแล้ว) / Call (เคยโทรหา Candidate)",
+                  "–"
+                ],
+                [
+                  "Details",
+                  "ข้อมูลเพิ่มเติม",
+                  "–"
+                ]
+              ]
+            },
+            images: [
+              "images/cmsr/r26.png"
+            ]
+          },
+          {
+            title: "Action = Call และ Call Status",
+            body: "ถ้าเลือก Action เป็น Call ต้องระบุวันที่โทร และเลือก Call Status",
+            table: {
+              head: [
+                "Call Status",
+                "หมายถึง"
+              ],
+              rows: [
+                [
+                  "No Answer",
+                  "ไม่รับสาย"
+                ],
+                [
+                  "Busy",
+                  "สายไม่ว่าง"
+                ],
+                [
+                  "Call Later",
+                  "ติดต่อกลับภายหลัง (ต้องเลือกวันที่)"
+                ],
+                [
+                  "Postpone",
+                  "เลื่อน"
+                ],
+                [
+                  "Appointment Interview",
+                  "นัดสัมภาษณ์ (ต้องเลือกวันที่)"
+                ],
+                [
+                  "Phone Interview",
+                  "นัดสัมภาษณ์ทางโทรศัพท์ (ต้องเลือกวันที่)"
+                ],
+                [
+                  "Cancel",
+                  "ยกเลิก"
+                ]
+              ]
+            },
+            tip: "ถ้าเลือก Appointment หรือ Phone Interview จะมีช่องให้เลือกว่าจะส่งอีเมลหา Candidate ด้วยหรือไม่ (Yes = ส่ง / No = ไม่ส่ง)",
+            images: [
+              "images/cmsr/r27.png",
+              "images/cmsr/r28.png",
+              "images/cmsr/r29.png"
+            ]
+          },
+          {
+            title: "กด Save",
+            body: "กรอกข้อมูลครบแล้วกด Save ระบบจะบันทึก Raw Resume ใหม่ และแสดงรายชื่อในหน้า Raw Resume in Process"
+          }
+        ]
+      },
+      {
+        title: "การแก้ไขข้อมูล Candidate",
+        steps: [
+          {
+            title: "เปิดหน้าข้อมูล Candidate",
+            body: "ที่หน้า Raw Resume in Process คลิกปุ่ม View Edit ด้านหน้าชื่อ Candidate ที่ต้องการ ระบบจะเปิดหน้าแก้ไขข้อมูล ซึ่งด้านบนแสดงรูป ชื่อ-สกุล และตำแหน่งของ Candidate\nทุกหัวข้อในหน้านี้ แก้ไขได้โดยกดปุ่มรูปดินสอ (สีส้ม) ท้ายหัวข้อนั้น",
+            images: [
+              "images/cmsr/r32.png",
+              "images/cmsr/r33.png"
+            ]
+          },
+          {
+            title: "Apply Data: สถานะ CV",
+            body: "แสดง Resume Status, Staff Type, Resume Code, Company, Apply Position 1–2, Expected Salary, Experience, Cost และ Availability to start working\nกดปุ่มดินสอเพื่อแก้ไข",
+            table: {
+              head: [
+                "Status Resume",
+                "หมายถึง"
+              ],
+              rows: [
+                [
+                  "ASCG's Staff",
+                  "Candidate กำลังเป็นพนักงานของ ASC Group"
+                ],
+                [
+                  "Available",
+                  "CV สมบูรณ์ พร้อมนำไปใช้"
+                ],
+                [
+                  "Blacklist",
+                  "CV ติด Blacklist เช่น นัดสัมภาษณ์แล้วไม่ไปโดยไม่แจ้ง"
+                ],
+                [
+                  "Draft",
+                  "CV เพิ่งสร้าง ยังกรอกข้อมูลไม่ครบ"
+                ],
+                [
+                  "Ex-ASCG's Staff",
+                  "เคยเป็นพนักงาน ASC Group และกลับมาหางานอีกครั้ง"
+                ],
+                [
+                  "Got job",
+                  "ได้งานที่อื่น หรือไม่สนใจหางานกับ ASC Group"
+                ],
+                [
+                  "ITV Complete",
+                  "สัมภาษณ์กับ Recruit แล้ว"
+                ],
+                [
+                  "Resign",
+                  "เคยเป็นพนักงาน ASC Group แต่ลาออกแล้ว"
+                ],
+                [
+                  "Unavailable",
+                  "CV ไม่พร้อมใช้งาน"
+                ],
+                [
+                  "Waiting for ITV",
+                  "รอสัมภาษณ์กับ Recruit"
+                ]
+              ]
+            },
+            tip: "Resume Code แก้ไขไม่ได้ เพราะเป็นเลขที่ระบบสร้างให้ทุก CV และไม่ซ้ำกัน",
+            images: [
+              "images/cmsr/r34.png",
+              "images/cmsr/r35.png"
+            ]
+          },
+          {
+            title: "Recruit Comment",
+            body: "ใช้บันทึกข้อมูลเกี่ยวกับการสัมภาษณ์\n① กดปุ่มดินสอท้ายหัวข้อ Recruit Comment\n② พิมพ์ในช่อง Add New Comment แล้วกด Save หรือ Save & Exit",
+            warn: "แก้ไขได้เฉพาะ Comment ของ Account ตัวเอง กดไอคอนดินสอท้ายชื่อตัวเอง แล้วกด OK ในหน้าต่างยืนยัน ข้อความเดิมจะขึ้นในช่อง Add New Comment ให้แก้แล้วบันทึก",
+            images: [
+              "images/cmsr/r38.png",
+              "images/cmsr/r42.png",
+              "images/cmsr/r44.png",
+              "images/cmsr/r45.png"
+            ]
+          },
+          {
+            title: "Profile Report",
+            body: "ข้อมูลภาพรวมคุณสมบัติของ CV เช่น ตำแหน่ง ความสามารถ ประสบการณ์\nCV ใหม่ ระบบจะใส่หัวข้อตั้งต้นไว้ให้เป็นแนวทาง กรอกแล้วกด Save หรือ Save & Exit",
+            images: [
+              "images/cmsr/r46.png",
+              "images/cmsr/r47.png"
+            ]
+          }
+        ]
+      },
+      {
+        title: "ข้อมูลส่วนตัวและครอบครัว",
+        steps: [
+          {
+            title: "Personal Data",
+            body: "กรอกข้อมูลครบแล้ว กด Save เพื่อบันทึก หรือกด Save & Exit เพื่อบันทึกและปิดฟอร์ม",
+            table: {
+              head: [
+                "ช่องข้อมูล",
+                "กรอกอะไร"
+              ],
+              rows: [
+                [
+                  "Name / Surname (English)",
+                  "ชื่อ-นามสกุลภาษาอังกฤษ เลือกคำนำหน้า Mr. / Ms. / Mrs."
+                ],
+                [
+                  "Name / Surname (Thai)",
+                  "ชื่อ-นามสกุลภาษาไทย เลือกคำนำหน้า นาย / นางสาว / นาง"
+                ],
+                [
+                  "Nick name (English / Thai)",
+                  "ชื่อเล่น"
+                ],
+                [
+                  "Identification Type",
+                  "Identity No (บัตรประชาชน 13 หลัก) หรือ Passport"
+                ],
+                [
+                  "Birth place",
+                  "จังหวัดที่เกิด"
+                ],
+                [
+                  "Date of Birth / Age",
+                  "วันเกิด (ระบบคำนวณอายุให้)"
+                ],
+                [
+                  "Height / Weight",
+                  "ส่วนสูง / น้ำหนัก"
+                ],
+                [
+                  "Nationality / Religion",
+                  "สัญชาติ / ศาสนา"
+                ],
+                [
+                  "Issued by / Issued On / Expired On",
+                  "สถานที่ออกบัตร (เขต/อำเภอ) วันออกบัตร และวันหมดอายุ"
+                ],
+                [
+                  "Military Service",
+                  "Served (ได้ใบแดง) / Not Yet / Except (ได้ใบดำ) / Exempted because (ได้รับการยกเว้น)"
+                ]
+              ]
+            },
+            images: [
+              "images/cmsr/r49.png"
+            ]
+          },
+          {
+            title: "File Attach: แนบไฟล์",
+            body: "① กดปุ่มดินสอท้ายหัวข้อ File Attach\n② คลิก \"Click or Drag & Drop files\" หรือลากไฟล์มาวาง แล้วรอจนอัปโหลดครบ 100%\n③ คลิกไอคอนใต้ไฟล์ เพื่อระบุรายละเอียดไฟล์\n④ กรอกข้อมูลครบแล้ว กด Save เพื่อบันทึก หรือกด Save & Exit เพื่อบันทึกและปิดฟอร์ม",
+            table: {
+              head: [
+                "ช่องข้อมูล",
+                "กรอกอะไร"
+              ],
+              rows: [
+                [
+                  "Attach Type",
+                  "Profile (Picture) / Resume / Certificate / Transcript / ID / Home Registration"
+                ],
+                [
+                  "Attach Name",
+                  "ระบบตั้งชื่อให้ตามประเภทไฟล์"
+                ],
+                [
+                  "Attach By / Attach Date",
+                  "ผู้อัปโหลดและวันที่ (ระบบแสดงให้)"
+                ],
+                [
+                  "Description",
+                  "รายละเอียดเพิ่มเติม"
+                ]
+              ]
+            },
+            images: [
+              "images/cmsr/r53.png"
+            ]
+          },
+          {
+            title: "Address: ที่อยู่และช่องทางติดต่อ",
+            body: "กรอก Permanent Address (ตามทะเบียนบ้าน), Present Address (ที่อยู่ปัจจุบัน) และ Phone Number (Home / Mobile / Office Phone, Email, Line)\nติ๊ก \"Duplicate from Permanent Address\" ถ้าที่อยู่ปัจจุบันเหมือนทะเบียนบ้าน\nกรอกข้อมูลครบแล้ว กด Save เพื่อบันทึก หรือกด Save & Exit เพื่อบันทึกและปิดฟอร์ม",
+            tip: "ต้องกรอก Zip Code ก่อน จึงจะเลือก Sub Area (แขวง/ตำบล) ได้ แล้วระบบจะใส่ Area (เขต/อำเภอ) และ Province (จังหวัด) ให้เอง",
+            images: [
+              "images/cmsr/r55.png",
+              "images/cmsr/r56.png"
+            ]
+          },
+          {
+            title: "Father / Mother / Brother / Sister",
+            body: "กรอก Name, Surname (ต้องกรอก), Occupation, Contact No. และ Status (Alive / Passed away / Widowed)\nเพิ่มพี่น้องได้มากกว่า 1 คนด้วยปุ่ม Add และลบด้วยปุ่ม Delete\nกรอกข้อมูลครบแล้ว กด Save เพื่อบันทึก หรือกด Save & Exit เพื่อบันทึกและปิดฟอร์ม",
+            images: [
+              "images/cmsr/r57.png"
+            ]
+          },
+          {
+            title: "Marital Status",
+            body: "Marital: Status (Single / Married / Divorced / Separate / Widowed), Spouse Name, Surname, Occupation, Contact No\nChildren: Name, Surname, Age เพิ่มได้มากกว่า 1 คน\nกรอกข้อมูลครบแล้ว กด Save เพื่อบันทึก หรือกด Save & Exit เพื่อบันทึกและปิดฟอร์ม",
+            images: [
+              "images/cmsr/r61.png"
+            ]
+          }
+        ]
+      },
+      {
+        title: "การศึกษา ประสบการณ์ และทักษะ",
+        steps: [
+          {
+            title: "Education Background",
+            body: "Level (Primary / Secondary school / High school / Vocational ปวช. / Diploma ปวส. / Bachelor / Master / Ph.D.), Period, Name of Educational Institute, Cert./Dipl./Degree, Major Subj, GPA\nเพิ่มได้มากกว่า 1 รายการด้วยปุ่ม Add Education\nกรอกข้อมูลครบแล้ว กด Save เพื่อบันทึก หรือกด Save & Exit เพื่อบันทึกและปิดฟอร์ม",
+            images: [
+              "images/cmsr/r63.png"
+            ]
+          },
+          {
+            title: "Training Experience / Seminar",
+            body: "Course Name, Institution, Period From, Period To\nเพิ่มได้มากกว่า 1 รายการด้วยปุ่ม Add Training\nกรอกข้อมูลครบแล้ว กด Save เพื่อบันทึก หรือกด Save & Exit เพื่อบันทึกและปิดฟอร์ม",
+            images: [
+              "images/cmsr/r67.png"
+            ]
+          },
+          {
+            title: "Employment Record: ประวัติการทำงาน",
+            table: {
+              head: [
+                "ช่องข้อมูล",
+                "กรอกอะไร"
+              ],
+              rows: [
+                [
+                  "Type Job",
+                  "Permanent / Contract / Freelance / Internship / Final project"
+                ],
+                [
+                  "Period From / To",
+                  "เดือน-ปีที่เริ่มและสิ้นสุด (เลือก Present ได้ ถ้ายังทำงานอยู่)"
+                ],
+                [
+                  "Company name / Business type / Telephone No. / Total Employee",
+                  "ข้อมูลสถานที่ทำงาน"
+                ],
+                [
+                  "Starting / Last Position",
+                  "ตำแหน่งเริ่มต้น / ตำแหน่งสุดท้าย"
+                ],
+                [
+                  "Reason of leaving",
+                  "สาเหตุที่ย้ายงาน"
+                ],
+                [
+                  "Immediate supervisor position",
+                  "หัวหน้างาน"
+                ],
+                [
+                  "Responsibilities",
+                  "ความรับผิดชอบ"
+                ],
+                [
+                  "Salary Starting / Final, Bonus, Commission, Other",
+                  "เงินเดือนและรายได้อื่นๆ"
+                ],
+                [
+                  "Project Reference",
+                  "ข้อมูลโปรเจกต์ (เฉพาะสาย IT ไม่บังคับ): Project name, Client, Server / Client Platform, Period, Team size, Role, Programming/Database, Responsibilities"
+                ]
+              ]
+            },
+            body: "เพิ่มโปรเจกต์หรือประสบการณ์ได้มากกว่า 1 รายการ\nกรอกข้อมูลครบแล้ว กด Save เพื่อบันทึก หรือกด Save & Exit เพื่อบันทึกและปิดฟอร์ม",
+            images: [
+              "images/cmsr/r71.png"
+            ]
+          },
+          {
+            title: "Profile Skills",
+            body: "เลือกระดับความถนัด 0–4 (0 = น้อยที่สุด, 4 = มากที่สุด) ในแต่ละหมวด เช่น Programming Language, Application Programs, Database, Network, Cloud, Monitoring Tools\nกรอกข้อมูลครบแล้ว กด Save เพื่อบันทึก หรือกด Save & Exit เพื่อบันทึกและปิดฟอร์ม",
+            images: [
+              "images/cmsr/r76.png",
+              "images/cmsr/r77.png"
+            ]
+          },
+          {
+            title: "Other Skill",
+            body: "Typing: จำนวนคำต่อนาที ภาษาอังกฤษ / ไทย\nSkill Sport: ความถนัดด้านกีฬา\nHobbies: งานอดิเรก\nกรอกข้อมูลครบแล้ว กด Save เพื่อบันทึก หรือกด Save & Exit เพื่อบันทึกและปิดฟอร์ม",
+            images: [
+              "images/cmsr/r79.png"
+            ]
+          },
+          {
+            title: "Language Skill",
+            body: "เลือก Language แล้วเลือกระดับ Speaking, Reading, Write เป็น Fair / Good / Excellent\nกรอกข้อมูลครบแล้ว กด Save เพื่อบันทึก หรือกด Save & Exit เพื่อบันทึกและปิดฟอร์ม",
+            images: [
+              "images/cmsr/r81.png"
+            ]
+          }
+        ]
+      },
+      {
+        title: "ข้อมูลอื่นๆ ของ Candidate",
+        steps: [
+          {
+            title: "Appropriate Answer",
+            body: "เลือก Yes หรือ No ในแต่ละคำถาม เช่น เคยถูกให้ออกจากงานหรือไม่, มีโรคประจำตัวหรือความพิการหรือไม่, เคยถูกตัดสินว่ามีความผิดทางอาญาหรือไม่, ยินยอมให้สอบถามนายจ้างเดิมหรือไม่\nกรอกข้อมูลครบแล้ว กด Save เพื่อบันทึก หรือกด Save & Exit เพื่อบันทึกและปิดฟอร์ม",
+            images: [
+              "images/cmsr/r83.png"
+            ]
+          },
+          {
+            title: "Source: ช่องทางที่ได้ข้อมูล Candidate",
+            table: {
+              head: [
+                "ช่องข้อมูล",
+                "ตัวเลือก"
+              ],
+              rows: [
+                [
+                  "Source",
+                  "JobBKK, JobsDB, JobTH, Jobtopgun, JobThai, Website, Facebook, Line, DB, LinkedIn, Recommended, Job Fair, Pantip, TechStars, a Searcher, Connection"
+                ],
+                [
+                  "Source By",
+                  "Search / Write In / Walk In (ถ้าเป็น Recommended: RC Team / Facebook / Website / Line)"
+                ],
+                [
+                  "ข้อมูลผู้แนะนำ (กรณี Recommended)",
+                  "Name, Surname, Position, Relationship, Email, Mobile Number, Date, Remark"
+                ]
+              ]
+            },
+            body: "กดปุ่ม + ท้ายหัวข้อ Source เพื่อเพิ่ม กดไอคอนดินสอหน้าแถวเพื่อแก้ไข หรือกดปุ่มลบท้ายแถว แล้วกด OK ในหน้าต่างยืนยัน \"You want delete this source?\"",
+            images: [
+              "images/cmsr/r86.png",
+              "images/cmsr/r89.png"
+            ]
+          },
+          {
+            title: "Reference Person (ไม่ใช่คนในครอบครัว)",
+            body: "ผู้ที่ติดต่อได้ เช่น หัวหน้างาน เพื่อนร่วมงาน กรอกได้ 2 คน (ต้องกรอกอย่างน้อย 1 คน): Name – Surname, Position, Address, Telephone, Relationship\nกรอกข้อมูลครบแล้ว กด Save เพื่อบันทึก หรือกด Save & Exit เพื่อบันทึกและปิดฟอร์ม",
+            images: [
+              "images/cmsr/r91.png"
+            ]
+          },
+          {
+            title: "Emergency / Notify Person",
+            body: "ผู้ที่ติดต่อได้ในกรณีฉุกเฉิน: Name-Surname, Relationship, Telephone, Address (ต้องกรอกทุกช่อง)\nกรอกข้อมูลครบแล้ว กด Save เพื่อบันทึก หรือกด Save & Exit เพื่อบันทึกและปิดฟอร์ม",
+            images: [
+              "images/cmsr/r93.png"
+            ]
+          },
+          {
+            title: "The reasons why you deserve to be selected",
+            body: "อธิบายภาพรวมของ Candidate เช่น ความสามารถที่บริษัทควรจ้างเข้าทำงาน\nกรอกข้อมูลครบแล้ว กด Save เพื่อบันทึก หรือกด Save & Exit เพื่อบันทึกและปิดฟอร์ม",
+            images: [
+              "images/cmsr/r94.png"
+            ]
+          }
+        ]
+      },
+      {
+        title: "การส่ง CV ให้ Sale",
+        steps: [
+          {
+            title: "เลือก CV ที่ต้องการส่ง",
+            body: "① เลือกเมนู CV เพื่อดู CV ทั้งหมด\n② เลือก CV ที่ต้องการส่งให้ Sale",
+            images: [
+              "images/cmsr/r95.png",
+              "images/cmsr/r96.png",
+              "images/cmsr/r97.png"
+            ]
+          },
+          {
+            title: "กด Send CV และเลือก Sale",
+            body: "① กดปุ่ม Send CV ระบบจะแสดงหน้าต่าง Send CV To Sale\n② เลือกรายชื่อ Sale ที่จะส่งให้ แล้วกด Send\nระบบจะส่งอีเมลพร้อมข้อมูล CV ไปให้ Sale",
+            images: [
+              "images/cmsr/r100.png",
+              "images/cmsr/r101.png"
+            ]
+          }
+        ]
+      },
+      {
+        title: "Call Appointment",
+        steps: [
+          {
+            title: "Update สถานะการโทรหา Candidate",
+            body: "คลิกปุ่ม Call Appointment ในหน้าโปรไฟล์ของ Candidate ระบบจะแสดงหน้าต่าง Call Appointment เลือก Action เป็น Call เลือก Status แล้วกด Save",
+            table: {
+              head: [
+                "Status",
+                "หมายถึง"
+              ],
+              rows: [
+                [
+                  "No Answer",
+                  "ไม่รับสาย"
+                ],
+                [
+                  "Answer",
+                  "รับสาย"
+                ],
+                [
+                  "Busy",
+                  "สายไม่ว่าง"
+                ],
+                [
+                  "Call Later",
+                  "ติดต่อกลับภายหลัง"
+                ],
+                [
+                  "Postpone",
+                  "เลื่อน"
+                ],
+                [
+                  "Appointment Interview",
+                  "นัดสัมภาษณ์"
+                ],
+                [
+                  "Phone Interview",
+                  "นัดสัมภาษณ์ทางโทรศัพท์"
+                ],
+                [
+                  "Not Interested",
+                  "ไม่สนใจ"
+                ],
+                [
+                  "Got Job",
+                  "ได้งานแล้ว"
+                ]
+              ]
+            },
+            images: [
+              "images/cmsr/r103.png"
+            ]
+          },
+          {
+            title: "ดูนัดหมายใน Calendar Appointment",
+            body: "หลัง Update สถานะ ระบบจะแสดงการนัดหมายที่เมนู Calendar Appointment › Interview Company กดที่นัดหมายเพื่อดูรายละเอียด Appointment Interview",
+            images: [
+              "images/cmsr/r104.png",
+              "images/cmsr/r105.png",
+              "images/cmsr/r106.png"
+            ]
+          },
+          {
+            title: "จัดการนัดหมาย (Action)",
+            table: {
+              head: [
+                "Action",
+                "ระบบให้กรอก"
+              ],
+              rows: [
+                [
+                  "Change Date Appointment",
+                  "วันสัมภาษณ์ใหม่"
+                ],
+                [
+                  "Cancel Appointment",
+                  "วันที่ยกเลิกการนัดหมาย"
+                ],
+                [
+                  "Confirm Appointment",
+                  "วันที่ตกลงการนัดหมาย"
+                ],
+                [
+                  "Complete Interview",
+                  "เลือกว่าเป็น ITV (Interview) หรือ Phone ITV"
+                ]
+              ]
+            },
+            body: "เลือก Action แล้วกด Save",
+            images: [
+              "images/cmsr/r107.png",
+              "images/cmsr/r108.png",
+              "images/cmsr/r109.png",
+              "images/cmsr/r110.png"
+            ]
+          }
+        ]
+      },
+      {
+        title: "การตอบรับ Interview Appointment จาก Sale",
+        steps: [
+          {
+            title: "เปิดคำขอนัดจากการแจ้งเตือน",
+            body: "เมื่อ Sale ขอนัดสัมภาษณ์ จะมีแจ้งเตือนที่รูปกระดิ่งมุมขวาบน กดเข้าไปจะแสดงหน้าต่าง Reply Interview Appointment พร้อมรายละเอียดการขอนัด",
+            images: [
+              "images/cmsr/r112.png",
+              "images/cmsr/r113.png"
+            ]
+          },
+          {
+            title: "Update Call Status",
+            body: "เลือก Call Status และกรอก Remark",
+            table: {
+              head: [
+                "Call Status",
+                "ผลลัพธ์"
+              ],
+              rows: [
+                [
+                  "No Answer",
+                  "ส่งข้อความแจ้ง Sale ทันที"
+                ],
+                [
+                  "Busy",
+                  "ส่งข้อความแจ้ง Sale ทันที"
+                ],
+                [
+                  "Call Later",
+                  "ให้เลือกวันที่ที่จะโทรหา Candidate อีกครั้ง"
+                ],
+                [
+                  "Confirm",
+                  "ให้เลือกวันนัดสัมภาษณ์ แล้วไปขั้นตอนส่งอีเมลยืนยัน"
+                ],
+                [
+                  "Change Date Interview",
+                  "ส่งข้อความแจ้ง Sale ทันที"
+                ],
+                [
+                  "Cancel",
+                  "ส่งข้อความแจ้ง Sale ทันที"
+                ]
+              ]
+            },
+            images: [
+              "images/cmsr/r114.png",
+              "images/cmsr/r116.png",
+              "images/cmsr/r117.png"
+            ]
+          },
+          {
+            title: "Confirm: ส่งอีเมลยืนยันการสัมภาษณ์",
+            body: "① เลือก Confirm แล้วกด Save ระบบจะเข้าหน้า Send mail พร้อมข้อมูลยืนยันการสัมภาษณ์\n② ตรวจข้อมูลแล้วกด Send\nระบบจะอัปเดตวันนัดสัมภาษณ์ที่ Calendar Appointment › Interview Customer",
+            images: [
+              "images/cmsr/r119.png",
+              "images/cmsr/r121.png"
+            ]
+          }
+        ]
+      },
+      {
+        title: "Recruit Complete Candidate",
         steps: [
           {
             title: "เปิดเมนู Complete Candidate",
@@ -2281,27 +3245,81 @@ const MANUALS = [
         ]
       },
       {
+        title: "Summary Report",
+        steps: [
+          {
+            title: "ดูสรุปภาพรวม",
+            body: "หน้า Summary Report สรุปภาพรวมการทำงานของแต่ละ BU เลือก BU, Year, Month Type (Monthly / Quarter) และ Sale name แล้วกด Export เพื่อดาวน์โหลดรายงานได้",
+            images: [
+              "images/cmsr/r124.png"
+            ]
+          }
+        ]
+      },
+      {
         title: "การ Check Status",
         steps: [
           {
-            title: "ค้นหา Candidate ที่เมนู CV",
-            body: "① ที่ Sidebar Menu คลิกเมนู CV\n② ค้นหาชื่อ Candidate ที่ต้องการ Check Status\nขอ Check Status ได้ 2 ทาง: กดปุ่ม Check Status (รูปโทรโข่ง สีส้ม) หน้าชื่อ Candidate หรือกดปุ่ม View (รูปตา สีเขียว) เพื่อเข้าหน้า View Resume",
+            title: "เปิดคำขอจากการแจ้งเตือน",
+            body: "เมื่อ Sale ขอ Check Status จะมีแจ้งเตือนที่รูปโทรโข่งมุมขวาบน กดเพื่อดูรายการคำขอ",
             images: [
-              "images/cms/p39-2.png"
+              "images/cmsr/r126.png"
             ]
           },
           {
-            title: "ขอ Check Status จากหน้า View Resume",
-            body: "① ในหน้า View Resume กดปุ่ม Check Status (รูปโทรโข่ง) มุมขวาบน\n② พิมพ์ข้อความในส่วน Check Status Detail แล้วกด Send รอ Recruit ตอบกลับ พิมพ์โต้ตอบกันได้ไม่จำกัด และระบบจะแจ้งเตือนไปยัง Recruit",
+            title: "หน้าต่าง Request Check Status",
+            body: "แสดงข้อมูลเบื้องต้นของ Candidate: CDD Name, Position, Phone Number, Email Address\nRecruit เพิ่มรายละเอียดเพื่ออัปเดตให้ Sale: เลือก Action เป็น Call และวันที่โทร, เลือก Status แล้วกรอก Remark",
+            table: {
+              head: [
+                "Status",
+                "หมายถึง"
+              ],
+              rows: [
+                [
+                  "No Answer",
+                  "ไม่รับสาย"
+                ],
+                [
+                  "Answer",
+                  "รับสาย"
+                ],
+                [
+                  "Busy",
+                  "สายไม่ว่าง"
+                ],
+                [
+                  "Call Later",
+                  "ติดต่อกลับภายหลัง"
+                ],
+                [
+                  "Postpone",
+                  "เลื่อน"
+                ],
+                [
+                  "Updating",
+                  "กำลังอัปเดตสถานะ"
+                ],
+                [
+                  "Not Interested",
+                  "Candidate ไม่สนใจ"
+                ],
+                [
+                  "Cancel",
+                  "ยกเลิก"
+                ]
+              ]
+            },
             images: [
-              "images/cms/p40-1.png",
-              "images/cms/p40-2.png"
+              "images/cmsr/r127.png",
+              "images/cmsr/r128.png",
+              "images/cmsr/r129.png"
             ]
           },
           {
-            title: "Data Flow การขอ Check Status ระหว่าง Sale และ Recruit",
-            body: "Sale: Check Status → เลือก CV เพื่อ Check Status\nRecruit: ตอบรับการขอ Check Status → Call Candidate → Update Status (Answer, No Answer, Busy, Call Later, Postpone, Updating, Not Interested, Cancel) แล้วส่งผลกลับมาที่ Sale",
+            title: "History Call และ Data Flow",
+            body: "History Call แสดงประวัติการโทรหา Candidate\nData Flow: Sale ขอ Check Status → Recruit ตอบรับ → โทรหา Candidate → Update Status ส่งผลกลับไปที่ Sale",
             images: [
+              "images/cmsr/r130.png",
               "images/cms/p41-0.png"
             ]
           }
