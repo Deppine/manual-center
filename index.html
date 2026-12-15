@@ -2416,14 +2416,11 @@ function renderList() {
   const shown = MANUALS.filter(m => state.cat === 'all' || m.cat === state.cat);
   document.getElementById('grid').innerHTML = shown.map(m => {
     const F = flatOf(m);
-    const heads = m.sections ? m.sections.map((sec, si) => ({ t: sec.title, num: `${si + 1}.1` })) : [];
     return `<article class="card">
       <div class="row">${tag(m.cat)}${m.updated ? `<span class="count">อัปเดต ${esc(m.updated)}</span>` : ''}</div>
       <h3><a href="#/manual/${encodeURIComponent(m.id)}">${esc(m.title)}</a></h3>
       <p>${esc(m.desc)}</p>
       <div class="stats"><span><b>${m.sections ? m.sections.length : 1}</b> หัวข้อ</span><span><b>${F.length}</b> ขั้นตอน</span></div>
-      ${heads.length ? `<ol class="heads">${heads.slice(0, 5).map((h, k) => `<li><a href="${stepLink(m, h.num)}"><span>${k + 1}</span>${esc(h.t)}</a></li>`).join('')}
-        ${heads.length > 5 ? `<li class="more"><a href="#/manual/${encodeURIComponent(m.id)}">และอีก ${heads.length - 5} หัวข้อ…</a></li>` : ''}</ol>` : ''}
       <div class="actions">
         <a class="btn" href="#/manual/${encodeURIComponent(m.id)}">อ่านคู่มือ</a>
         <a class="btn ghost" href="pdf/${encodeURIComponent(m.id)}.pdf?v=${Date.now()}" download="${esc(m.title)}.pdf" style="color:#2A3440">${pdfIcon} PDF</a>
