@@ -2313,11 +2313,6 @@ function renderHome(scrollTo) {
     <div id="empty"></div>
     <section class="bottom">
       <div class="box faq" id="faq"><h2>คำถามที่พบบ่อย</h2>${FAQ.length ? FAQ.map(f => `<a href="${esc(f.link)}">${esc(f.q)}</a>`).join('') : '<p style="margin:0;color:#5A6573;font-size:15px">ยังไม่มีคำถามที่พบบ่อย</p>'}</div>
-      <div class="box contact" id="contact">
-        <h2 style="margin:0">ยังแก้ไม่ได้? ติดต่อ IT Support</h2>
-        <p>เวลาทำการ ${esc(SETTINGS.hours)}<br>โทรภายใน: ${esc(SETTINGS.phone)}<br>อีเมล: ${esc(SETTINGS.email)}</p>
-        <a class="btn" style="align-self:flex-start;color:#fff" href="${esc(SETTINGS.reportLink)}">แจ้งปัญหา</a>
-      </div>
     </section>
   </div></main>`;
 
@@ -2403,7 +2398,7 @@ function renderManual(id) {
         </div>
       </section>
       <div class="feedback"><span id="fbText">คู่มือนี้ช่วยแก้ปัญหาของคุณได้ไหม?</span>
-        <div><button type="button" class="btn ghost" id="fbYes">ได้ ขอบคุณ</button><a class="btn ghost" href="#/contact" style="color:#2A3440">ยังไม่ได้ ติดต่อ IT</a></div>
+        <div><button type="button" class="btn ghost" id="fbYes">ได้ ขอบคุณ</button><button type="button" class="btn ghost" id="fbNo">ยังไม่ได้</button></div>
       </div>
     </article>
   </div>`;
@@ -2412,6 +2407,7 @@ function renderManual(id) {
   document.getElementById('prev').onclick = () => i > 0 && go(i - 1);
   document.getElementById('next').onclick = () => i < n - 1 ? go(i + 1) : (location.hash = '#/');
   document.getElementById('fbYes').onclick = () => { document.getElementById('fbText').textContent = 'ขอบคุณสำหรับความคิดเห็น 🙏'; };
+  document.getElementById('fbNo').onclick = () => { document.getElementById('fbText').textContent = 'ขอบคุณสำหรับความคิดเห็น เราจะปรับปรุงคู่มือนี้ให้ดีขึ้น'; };
   window.scrollTo(0, 0);
 }
 
