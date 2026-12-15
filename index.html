@@ -754,6 +754,11 @@ const MANUALS = [
                   "Add Activity"
                 ],
                 [
+                  "Approve Customer",
+                  "ส่งรายชื่อลูกค้าให้ฝ่ายบัญชี (Account) อนุมัติ",
+                  "Submit"
+                ],
+                [
                   "Note",
                   "ดู/เพิ่มโน้ตเกี่ยวกับลูกค้า",
                   "Add Note"
@@ -784,6 +789,100 @@ const MANUALS = [
             images: [
               "images/crm/tab-activity.png",
               "images/crm/add-activity.png"
+            ]
+          },
+          {
+            title: "ส่งอนุมัติลูกค้า (Send Approve): เปิดแท็บ Approve Customer",
+            body: "1. ที่หน้า Customer List เลือก (คลิก) รายชื่อลูกค้าที่ต้องการ Send Approve\n2. ในหน้ารายละเอียดลูกค้า เลือกแท็บ Approve Customer ระบบจะแสดงแบบฟอร์ม Send Approve Customer Form",
+            images: [
+              "images/crm/approve-select-customer.png",
+              "images/crm/approve-tab.png"
+            ]
+          },
+          {
+            title: "กรอก Send Approve Customer Form แล้วกด Submit",
+            table: {
+              head: [
+                "ช่องข้อมูล",
+                "กรอกอะไร",
+                "ต้องกรอก"
+              ],
+              rows: [
+                [
+                  "ชื่อบริษัท",
+                  "ระบบดึงชื่อบริษัทให้อัตโนมัติ",
+                  "–"
+                ],
+                [
+                  "เลขประจำตัวผู้เสียภาษี",
+                  "ระบบดึงเลขประจำตัวผู้เสียภาษีให้อัตโนมัติ",
+                  "–"
+                ],
+                [
+                  "ทุนจดทะเบียน",
+                  "กรอกทุนจดทะเบียนของลูกค้า เช่น 1,000,000",
+                  "✔"
+                ],
+                [
+                  "สถานะนิติบุคคล",
+                  "สถานะนิติบุคคลของบริษัทลูกค้า เช่น ยังดำเนินกิจการอยู่",
+                  "–"
+                ],
+                [
+                  "สำเนาหนังสือรับรองบริษัท",
+                  "กด Choose File เพื่อแนบไฟล์ (ถ้ามี) ขนาดไม่เกิน 1 MB",
+                  "–"
+                ],
+                [
+                  "ภ.พ. 20",
+                  "กด Choose File เพื่อแนบไฟล์ (ถ้ามี) ขนาดไม่เกิน 1 MB",
+                  "–"
+                ]
+              ]
+            },
+            body: "กรอกข้อมูลเรียบร้อยแล้ว กดปุ่ม Submit เป็นอันเสร็จสิ้นการส่งอนุมัติ",
+            images: [
+              "images/crm/approve-form.png"
+            ]
+          },
+          {
+            title: "สถานะหลังส่งอนุมัติ",
+            body: "หลังกด Submit ระบบจะแสดงสถานะที่ด้านบนของแบบฟอร์ม และส่งอีเมลแจ้งเตือนไปยังฝ่ายบัญชี (Account) และฝ่ายขาย (Sales) โดยอัตโนมัติ",
+            table: {
+              head: [
+                "สถานะ",
+                "หมายถึง",
+                "ฝ่ายขายต้องทำอะไร"
+              ],
+              rows: [
+                [
+                  "Waiting Approve from Accounting",
+                  "ส่งข้อมูลแล้ว รอฝ่ายบัญชีตรวจสอบและอนุมัติ",
+                  "ทำขั้นตอนถัดไปได้ทันที ไม่ต้องรอการอนุมัติ"
+                ],
+                [
+                  "แจ้งให้แก้ไขข้อมูล",
+                  "ฝ่ายบัญชีพบว่ากรอกทุนจดทะเบียนไม่ถูกต้อง ระบบจะส่งอีเมลแจ้ง",
+                  "แก้ไขข้อมูลให้ถูกต้อง แล้วกด Submit อีกครั้ง"
+                ],
+                [
+                  "Approved by (ชื่อผู้อนุมัติ)",
+                  "ฝ่ายบัญชีอนุมัติแล้ว และจะได้รับอีเมลแจ้งเตือนอัตโนมัติ",
+                  "–"
+                ],
+                [
+                  "Reject by (ชื่อผู้อนุมัติ)",
+                  "ฝ่ายบัญชีไม่อนุมัติ ระบบแจ้งวันที่ส่งคำร้องได้อีกครั้ง และส่งอีเมลแจ้งเตือนอัตโนมัติ",
+                  "รอส่งคำร้องใหม่ตามวันที่ระบบแจ้ง"
+                ]
+              ]
+            },
+            tip: "ระหว่างสถานะ Waiting Approve from Accounting ฝ่ายขายดำเนินการขั้นตอนถัดไปได้เลย ไม่ต้องรอฝ่ายบัญชี",
+            images: [
+              "images/crm/approve-waiting.png",
+              "images/crm/approve-fix.png",
+              "images/crm/approve-approved.png",
+              "images/crm/approve-rejected.png"
             ]
           },
           {
@@ -832,7 +931,7 @@ const MANUALS = [
         steps: [
           {
             title: "สิ่งที่ต้องทำทุกครั้งที่เพิ่มลูกค้าใหม่",
-            body: "☐ ค้นหาลูกค้าด้วยชื่อบริษัทหรือ Tax Number แล้ว ไม่พบในระบบ\n☐ กรอกข้อมูลบริษัท: Company Name EN, Tax ID, Mobile Phone, Office Phone, Business Type\n☐ เพิ่มผู้ติดต่อ: Email, First name, Last name, Mobile Phone, Office Phone\n☐ บันทึก Activity: เลือก Status → Action (และ Call Again date ถ้าเลือก Interested / Call Again)\n☐ กด Save\n☐ เปิดหน้ารายละเอียดลูกค้า แล้วเพิ่ม Address (Address No. เป็นตัวเลขเท่านั้น) และแนบภาพแผนที่\n☐ กด Go to CMS เพื่อจัดการ Order และ Match CV"
+            body: "☐ ค้นหาลูกค้าด้วยชื่อบริษัทหรือ Tax Number แล้ว ไม่พบในระบบ\n☐ กรอกข้อมูลบริษัท: Company Name EN, Tax ID, Mobile Phone, Office Phone, Business Type\n☐ เพิ่มผู้ติดต่อ: Email, First name, Last name, Mobile Phone, Office Phone\n☐ บันทึก Activity: เลือก Status → Action (และ Call Again date ถ้าเลือก Interested / Call Again)\n☐ กด Save\n☐ เปิดหน้ารายละเอียดลูกค้า แล้วเพิ่ม Address (Address No. เป็นตัวเลขเท่านั้น) และแนบภาพแผนที่\n☐ ส่งอนุมัติลูกค้า (แท็บ Approve Customer) กรอกทุนจดทะเบียน แล้วกด Submit\n☐ กด Go to CMS เพื่อจัดการ Order และ Match CV"
           }
         ]
       }
