@@ -261,7 +261,7 @@ const MANUALS = [
           },
           {
             title: "ลืมรหัสผ่าน",
-            body: "1. ที่หน้า Login กด Forgot Password\n2. ระบบจะเปิดหน้า Reset Password ให้กรอกอีเมลของคุณ แล้วกด Send new password\n3. เปิดอีเมลของคุณ ยืนยันตัวตน และตั้งรหัสผ่านใหม่\n4. กลับมาเข้าสู่ระบบอีกครั้งด้วยรหัสผ่านใหม่",
+            body: "① ที่หน้า Login กด Forgot Password\n② ระบบจะเปิดหน้า Reset Password ให้กรอกอีเมลของคุณ แล้วกด Send new password\n③ เปิดอีเมลของคุณ ยืนยันตัวตน และตั้งรหัสผ่านใหม่\n④ กลับมาเข้าสู่ระบบอีกครั้งด้วยรหัสผ่านใหม่",
             images: [
               "images/crm/login-forgot-link.png",
               "images/crm/forgot-password.png"
@@ -777,7 +777,7 @@ const MANUALS = [
           },
           {
             title: "แท็บ Contact – เพิ่มผู้ติดต่อ",
-            body: "แสดงผู้ติดต่อที่กรอกไว้ตอนเพิ่มลูกค้า ถ้ามีผู้ติดต่อเพิ่ม กด Add Contact แล้วกรอกข้อมูลให้ครบ",
+            body: "แสดงผู้ติดต่อที่กรอกไว้ตอนเพิ่มลูกค้า ถ้ามีผู้ติดต่อเพิ่ม\n① กดแท็บ Contacts\n② กด Add Contact แล้วกรอกข้อมูลให้ครบ",
             images: [
               "images/crm/tab-contact.png",
               "images/crm/add-contact.png"
@@ -785,7 +785,7 @@ const MANUALS = [
           },
           {
             title: "แท็บ Activity Status – บันทึกการติดต่อ",
-            body: "แสดงบันทึกการติดต่อทั้งหมด ถ้าต้องการบันทึกเพิ่ม กด Add Activity แล้วกรอกเหมือนส่วน C (หัวข้อ 5.4)",
+            body: "แสดงบันทึกการติดต่อทั้งหมด ถ้าต้องการบันทึกเพิ่ม\n① กดแท็บ Activity Status\n② กด Add Activity แล้วกรอกเหมือนส่วน C (หัวข้อ 5.4)",
             images: [
               "images/crm/tab-activity.png",
               "images/crm/add-activity.png"
@@ -793,7 +793,7 @@ const MANUALS = [
           },
           {
             title: "ส่งอนุมัติลูกค้า (Send Approve): เปิดแท็บ Approve Customer",
-            body: "1. ที่หน้า Customer List เลือก (คลิก) รายชื่อลูกค้าที่ต้องการ Send Approve\n2. ในหน้ารายละเอียดลูกค้า เลือกแท็บ Approve Customer ระบบจะแสดงแบบฟอร์ม Send Approve Customer Form",
+            body: "① ที่หน้า Customer List คลิกรายชื่อลูกค้าที่ต้องการ Send Approve\n② ในหน้ารายละเอียดลูกค้า กดแท็บ Approve Customer ระบบจะแสดงแบบฟอร์ม Send Approve Customer Form",
             images: [
               "images/crm/approve-select-customer.png",
               "images/crm/approve-tab.png"
@@ -887,7 +887,7 @@ const MANUALS = [
           },
           {
             title: "แท็บ Note และ Send Email",
-            body: "Note: แสดงโน้ตที่บันทึกไว้เกี่ยวกับลูกค้า เพิ่มโน้ตใหม่โดยกด Add Note แล้วกรอก Subject และ Note\n\nSend Email: ส่งอีเมลถึงลูกค้าได้จากหน้านี้ เพิ่ม ลบ หรือแก้ไขผู้รับ และแนบไฟล์ (Attach File) ได้ กรอกครบแล้วจึงกดส่ง",
+            body: "Note: แสดงโน้ตที่บันทึกไว้เกี่ยวกับลูกค้า\n① กดแท็บ Notes\n② กด Add Note แล้วกรอก Subject และ Note\n\nSend Email: ส่งอีเมลถึงลูกค้าได้จากหน้านี้ เพิ่ม ลบ หรือแก้ไขผู้รับ และแนบไฟล์ (Attach File) ได้ กรอกครบแล้วจึงกดส่ง",
             images: [
               "images/crm/tab-note.png",
               "images/crm/add-note.png",
@@ -952,7 +952,8 @@ const flatOf = m => m._flat || (m._flat = m.sections
   ? m.sections.flatMap((sec, si) => sec.steps.map((st, k) => ({ ...st, num: `${si + 1}.${k + 1}`, si, sec, first: k === 0 })))
   : m.steps.map((st, k) => ({ ...st, num: String(k + 1) })));
 const countText = m => m.sections ? `${m.sections.length} หัวข้อ` : `${m.steps.length} ขั้นตอน`;
-const imgsOf = s => s.images || (s.image ? [s.image] : []);
+const IMG_VERSION = '2';   // เปลี่ยนเลขนี้เมื่อแก้รูป เพื่อให้เบราว์เซอร์โหลดรูปใหม่
+const imgsOf = s => (s.images || (s.image ? [s.image] : [])).map(u => u + (u.includes('?') ? '' : '?v=' + IMG_VERSION));
 document.addEventListener('click', e => {
   if (e.target.matches('.shots img')) { const z = document.createElement('div'); z.className = 'zoom'; z.innerHTML = `<img src="${e.target.getAttribute('src')}" alt="">`; z.onclick = () => z.remove(); document.body.appendChild(z); }
 });
