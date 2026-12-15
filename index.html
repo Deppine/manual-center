@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ศูนย์คู่มือการใช้งาน – IT Support</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#17202B; --muted:#5A6573; --line:#E1E5EA; --bg:#F4F6F8;
+    --navy:#0F2A47; --blue:#0B5CAD; --blue-soft:#E8F1FB;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'IBM Plex Sans Thai',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+  a{color:var(--blue);text-decoration:none} a:hover{color:#08427C}
+  button{font:inherit;cursor:pointer}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  .sr{position:absolute;left:-9999px}
+
+  header{background:#fff;border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+  .brand{display:flex;align-items:center;gap:12px;color:var(--ink)}
+  .logo{width:40px;height:40px;border-radius:10px;background:var(--blue);display:flex;align-items:center;justify-content:center}
+  .brand b{display:block;font-size:18px;line-height:1.2}
+  .brand small{font-size:13px;color:var(--muted)}
+  nav.top{display:flex;flex-wrap:wrap;gap:4px}
+  nav.top a{padding:10px 14px;border-radius:8px;color:#3A4552;font-size:15px}
+  nav.top a.on{background:var(--blue-soft);color:var(--blue);font-weight:600}
+
+  .hero{background:var(--navy);color:#fff}
+  .hero .wrap{padding-top:56px;padding-bottom:64px}
+  .hero h1{margin:0 0 10px;font-size:40px;line-height:1.25}
+  .hero p{margin:0 0 28px;font-size:17px;color:#C5D3E3;max-width:640px}
+  .search{display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:6px 6px 6px 18px;max-width:720px}
+  .search input{flex:1;min-width:0;border:0;outline:none;font:inherit;font-size:16px;padding:10px 0;color:var(--ink)}
+  .btn{border:0;border-radius:8px;background:var(--blue);color:#fff;font-weight:600;font-size:15px;padding:12px 22px;min-height:44px}
+  .btn:hover{background:#08427C}
+  .btn.ghost{background:#fff;color:#2A3440;border:1px solid #C3CAD3;font-weight:400}
+  .btn.ghost:hover{background:#F4F6F8}
+  .popular{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:#C5D3E3}
+  .popular button{border:1px solid #3B5878;background:transparent;color:#fff;border-radius:999px;padding:6px 14px;font-size:14px}
+  .popular button:hover{background:#1B3B5E}
+
+  main .wrap{padding-top:40px;padding-bottom:56px}
+  .cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+  .cats button{border:1px solid #C3CAD3;background:#fff;color:#2A3440;border-radius:999px;padding:10px 18px;min-height:44px;font-size:15px}
+  .cats button.on{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:600}
+  .listhead{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;justify-content:space-between;margin-bottom:16px}
+  .listhead h2{margin:0;font-size:22px}
+  .count{font-size:14px;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .card{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;color:var(--ink);transition:border-color .15s, box-shadow .15s}
+  .card:hover{border-color:#9DB8D6;box-shadow:0 4px 14px rgba(15,42,71,.08);color:var(--ink)}
+  .card .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .card h3{margin:0;font-size:18px;font-weight:600;line-height:1.4}
+  .card p{margin:0;font-size:15px;color:#4A5562;line-height:1.6}
+  .card .go{margin-top:auto;padding-top:6px;font-size:14px;font-weight:600;color:var(--blue)}
+  .tag{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px}
+  .chip{font-size:13px;padding:4px 10px;border-radius:999px;background:#EEF1F4;color:#3A4552}
+  .empty{background:#fff;border:1px dashed #C3CAD3;border-radius:14px;padding:40px;text-align:center;color:#4A5562}
+  .empty b{display:block;font-size:18px;color:var(--ink);margin-bottom:6px}
+
+  .bottom{margin-top:48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+  .box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px}
+  .box h2{margin:0 0 14px;font-size:20px}
+  .faq a{display:block;padding:12px 0;border-bottom:1px solid #EEF1F4;color:var(--ink);font-size:15px}
+  .faq a:last-child{border-bottom:0}
+  .faq a:hover{color:var(--blue)}
+  .contact{background:var(--blue-soft);border:0;display:flex;flex-direction:column;gap:10px}
+  .contact p{margin:0;font-size:15px;color:#3A4552;line-height:1.8}
+
+  /* reader */
+  .reader{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start;padding-top:28px;padding-bottom:56px}
+  .toc{flex:1 1 240px;max-width:280px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;position:sticky;top:16px}
+  .toc .label{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:12px}
+  .toc button{display:block;width:100%;text-align:left;border:0;background:transparent;color:#3A4552;border-radius:8px;padding:10px 12px;min-height:44px;font-size:15px}
+  .toc button:hover{background:#F4F6F8}
+  .toc button.on{background:var(--blue-soft);color:#0B4F94;font-weight:600}
+  .bar{margin-top:8px;height:6px;border-radius:3px;background:var(--line)}
+  .bar div{height:6px;border-radius:3px;background:var(--blue);transition:width .2s}
+  article{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:20px}
+  .crumb{font-size:14px;color:var(--muted)}
+  article h1{margin:0 0 10px;font-size:34px;line-height:1.3}
+  .lead{margin:0;font-size:17px;color:#4A5562;line-height:1.7}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .note{display:flex;gap:12px;background:#FFF6E5;border:1px solid #F2D9A6;border-radius:12px;padding:16px 18px;font-size:15px;line-height:1.6;color:#5C3D07}
+  .step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:18px}
+  .step .head{display:flex;align-items:center;gap:14px}
+  .num{width:44px;height:44px;flex:none;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center}
+  .step h2{margin:0;font-size:22px;line-height:1.4}
+  .step .body{margin:0;font-size:16px;line-height:1.8;color:#2A3440;white-space:pre-line}
+  .shot{width:100%;aspect-ratio:16/9;background:#EEF1F4;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:15px;overflow:hidden}
+  .shot img{width:100%;height:100%;object-fit:contain;background:#fff}
+  .nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .btn:disabled{opacity:.45;cursor:default}
+  .feedback{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;font-size:15px}
+  .feedback div{display:flex;gap:8px;flex-wrap:wrap}
+
+  @media (max-width:700px){
+    .hero h1{font-size:30px}
+    article h1{font-size:26px}
+    .toc{max-width:none;position:static}
+    .step{padding:20px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#/">
+      <div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2.5z"/><path d="M8 7h7"/><path d="M8 11h5"/></svg></div>
+      <div><b>ศูนย์คู่มือการใช้งาน</b><small>ฝ่าย IT Support</small></div>
+    </a>
+    <nav class="top">
+      <a href="#/" id="navAll">คู่มือทั้งหมด</a>
+      <a href="#/faq">คำถามที่พบบ่อย</a>
+      <a href="#/contact">ติดต่อ IT</a>
+    </nav>
+  </div>
+</header>
+
+<div id="app"></div>
+
+<script>
+/* =========================================================
+   แก้ไขข้อมูลตรงนี้ได้เลย
+   - SETTINGS : ข้อมูลติดต่อฝ่าย IT
+   - CATEGORIES : หมวดหมู่ (id ห้ามซ้ำ)
+   - MANUALS : คู่มือแต่ละเรื่อง
+       id     = ชื่อใช้ในลิงก์ (ภาษาอังกฤษ ไม่มีช่องว่าง)
+       steps  = ขั้นตอน { title, body, image }
+       image  = path รูปหน้าจอ เช่น "images/mail-01.png" (วางโฟลเดอร์ images ไว้ข้างไฟล์นี้) หรือเว้นว่าง
+   ========================================================= */
+const SETTINGS = {
+  hours: 'จันทร์–ศุกร์ 08:30–17:30 น.',
+  phone: '[เบอร์ภายใน]',
+  email: '[อีเมลฝ่าย IT]',
+  reportLink: '#/contact'   // ลิงก์ฟอร์มแจ้งปัญหา (ถ้ามี)
+};
+
+const CATEGORIES = [
+  { id: 'mail',    label: 'อีเมล',                 color: ['#E8F1FB', '#0B4F94'] },
+  { id: 'hr',      label: 'HRM / ลงเวลา',          color: ['#E6F4EE', '#1B6B45'] },
+  { id: 'print',   label: 'เครื่องพิมพ์ / สแกน',     color: ['#FDF0E4', '#8A4A10'] },
+  { id: 'account', label: 'บัญชีผู้ใช้ / รหัสผ่าน',   color: ['#F1ECFA', '#5B3A99'] },
+  { id: 'network', label: 'อินเทอร์เน็ต / Wi-Fi',    color: ['#E9F3F7', '#1D5E77'] }
+];
+
+const POPULAR = ['รหัสผ่าน', 'มือถือ', 'สแกน', 'ลา'];
+
+const MANUALS = [
+  {
+    id: 'webmail', cat: 'mail', updated: '[วันที่]',
+    title: 'เข้าใช้งานอีเมลผ่านเว็บ (Webmail)',
+    desc: 'วิธีเข้าสู่ระบบอีเมลบริษัทผ่านเบราว์เซอร์ และการใช้งานเบื้องต้น',
+    note: 'เตรียมอีเมลและรหัสผ่านของคุณให้พร้อม',
+    steps: [
+      { title: 'เปิดหน้า Webmail', body: 'เปิดเบราว์เซอร์ (Chrome / Edge) แล้วไปที่ [ลิงก์ WEBMAIL]' },
+      { title: 'เข้าสู่ระบบ', body: 'กรอกอีเมลแบบเต็ม เช่น name@company.com และรหัสผ่าน แล้วกด "เข้าสู่ระบบ"' },
+      { title: 'อ่านและส่งอีเมล', body: 'กล่องจดหมายอยู่ด้านซ้าย กด "เขียนใหม่" เพื่อส่งอีเมล' },
+      { title: 'ออกจากระบบ', body: 'ถ้าใช้เครื่องส่วนกลาง ให้กดรูปโปรไฟล์ > ออกจากระบบ ทุกครั้งหลังใช้งาน' }
+    ]
+  },
+  {
+    id: 'mail-mobile', cat: 'mail', updated: '[วันที่]',
+    title: 'ตั้งค่าอีเมลบริษัทบนมือถือ',
+    desc: 'เพิ่มบัญชีอีเมลในแอปเมลบน iPhone และ Android',
+    note: 'เตรียมอีเมลและรหัสผ่านของคุณ และค่าเซิร์ฟเวอร์ที่ได้รับจากฝ่าย IT',
+    steps: [
+      { title: 'เปิดการตั้งค่าบัญชีในมือถือ', body: 'iPhone: การตั้งค่า > แอป > Mail > บัญชี > เพิ่มบัญชี\nAndroid: เปิดแอป Gmail > รูปโปรไฟล์ > เพิ่มบัญชีอื่น' },
+      { title: 'เลือกประเภทบัญชีเป็น "อื่นๆ"', body: 'iPhone: เลือก "อื่นๆ" > "เพิ่มบัญชีเมล"\nAndroid: เลือก "อื่นๆ" > "IMAP ส่วนตัว"' },
+      { title: 'กรอกชื่อ อีเมล และรหัสผ่าน', body: 'ใส่ชื่อที่ต้องการแสดง อีเมลบริษัทแบบเต็ม และรหัสผ่าน แล้วกด "ถัดไป"' },
+      { title: 'ตั้งค่าเซิร์ฟเวอร์ขาเข้า (IMAP)', body: 'ชื่อโฮสต์: [IMAP SERVER]\nพอร์ต: [PORT]\nความปลอดภัย: SSL/TLS\nชื่อผู้ใช้: อีเมลแบบเต็ม' },
+      { title: 'ตั้งค่าเซิร์ฟเวอร์ขาออก (SMTP)', body: 'ชื่อโฮสต์: [SMTP SERVER]\nพอร์ต: [PORT]\nเปิดการยืนยันตัวตน ใช้อีเมลและรหัสผ่านเดียวกับขาเข้า' },
+      { title: 'ทดสอบรับ–ส่งอีเมล', body: 'ส่งอีเมลทดสอบถึงตัวเอง ถ้าได้รับภายในไม่กี่นาทีแสดงว่าตั้งค่าสำเร็จ ถ้าไม่ได้รับ ให้ตรวจค่าเซิร์ฟเวอร์อีกครั้ง หรือติดต่อฝ่าย IT' }
+    ]
+  },
+  {
+    id: 'mail-group', cat: 'mail', updated: '[วันที่]',
+    title: 'ส่งอีเมลถึงกลุ่ม (Email Group)',
+    desc: 'การส่งถึงอีเมลกลุ่มของแผนก และสิ่งที่ต้องรู้เมื่อส่งไม่ผ่าน',
+    steps: [
+      { title: 'ใส่อีเมลกลุ่มในช่องผู้รับ', body: 'พิมพ์อีเมลกลุ่ม เช่น [ชื่อกลุ่ม]@company.com ในช่อง "ถึง"' },
+      { title: 'ตรวจว่าคุณมีสิทธิ์ส่ง', body: 'บางกลุ่มรับเฉพาะสมาชิก ถ้าอีเมลเด้งกลับ ให้แจ้งฝ่าย IT เพื่อเพิ่มสิทธิ์' },
+      { title: 'ตรวจอีเมลตีกลับ', body: 'ถ้าได้รับอีเมลแจ้ง "Delivery failed" ให้แคปหน้าจอส่งฝ่าย IT' }
+    ]
+  },
+  {
+    id: 'hrm-time', cat: 'hr', updated: '[วันที่]',
+    title: 'ดูเวลาเข้า–ออกงานในระบบ HRM',
+    desc: 'ตรวจสอบประวัติการลงเวลา และแจ้งแก้ไขเมื่อเวลาไม่ตรง',
+    steps: [
+      { title: 'เข้าสู่ระบบ HRM', body: 'ไปที่ [ลิงก์ HRM] แล้วเข้าสู่ระบบด้วยรหัสพนักงาน' },
+      { title: 'เปิดเมนูเวลาทำงาน', body: 'เลือกเมนู "เวลาทำงาน" หรือ "Time Attendance"' },
+      { title: 'เลือกช่วงวันที่', body: 'เลือกเดือนหรือช่วงวันที่ที่ต้องการดู' },
+      { title: 'ตรวจสอบเวลา', body: 'ดูเวลาเข้า–ออกของแต่ละวัน วันที่ไม่มีข้อมูลจะแสดงเป็นช่องว่าง' },
+      { title: 'แจ้งแก้ไขเวลา', body: 'ถ้าเวลาไม่ตรง ให้กด "ขอแก้ไขเวลา" ระบุเหตุผล แล้วส่งให้หัวหน้าอนุมัติ' }
+    ]
+  },
+  {
+    id: 'leave', cat: 'hr', updated: '[วันที่]',
+    title: 'ยื่นใบลาออนไลน์',
+    desc: 'ขั้นตอนการยื่นลา แนบเอกสาร และติดตามสถานะการอนุมัติ',
+    steps: [
+      { title: 'เข้าสู่ระบบ HRM', body: 'ไปที่ [ลิงก์ HRM] แล้วเข้าสู่ระบบ' },
+      { title: 'เลือกเมนูการลา', body: 'กดเมนู "การลา" > "ยื่นใบลา"' },
+      { title: 'กรอกรายละเอียด', body: 'เลือกประเภทการลา วันที่ และเหตุผล' },
+      { title: 'แนบเอกสาร (ถ้ามี)', body: 'เช่น ใบรับรองแพทย์ กรณีลาป่วยตามที่บริษัทกำหนด' },
+      { title: 'ติดตามสถานะ', body: 'ดูสถานะได้ที่ "ประวัติการลา" จะแสดง รออนุมัติ / อนุมัติ / ไม่อนุมัติ' }
+    ]
+  },
+  {
+    id: 'printer-add', cat: 'print', updated: '[วันที่]',
+    title: 'สั่งพิมพ์และเลือกเครื่องพิมพ์',
+    desc: 'เพิ่มเครื่องพิมพ์ในคอมพิวเตอร์ และตั้งค่าพิมพ์สี / ขาวดำ / สองหน้า',
+    steps: [
+      { title: 'เปิดการตั้งค่าเครื่องพิมพ์', body: 'Windows: Settings > Bluetooth & devices > Printers & scanners' },
+      { title: 'เพิ่มเครื่องพิมพ์', body: 'กด "Add device" แล้วเลือกเครื่องพิมพ์ของชั้น/แผนกคุณ\nถ้าไม่เจอ ให้กด "Add manually" และใส่ IP: [IP เครื่องพิมพ์]' },
+      { title: 'สั่งพิมพ์', body: 'กด Ctrl + P ในโปรแกรมที่ใช้ แล้วเลือกเครื่องพิมพ์' },
+      { title: 'ตั้งค่าสี / สองหน้า', body: 'กด "Printer properties" เลือก Color หรือ Black & White และ 2-sided' },
+      { title: 'รับเอกสาร', body: 'ไปรับเอกสารที่เครื่องพิมพ์ ถ้าเครื่องขึ้น Offline ให้ดูคู่มือแก้ปัญหาหรือติดต่อ IT' }
+    ]
+  },
+  {
+    id: 'scan-email', cat: 'print', updated: '[วันที่]',
+    title: 'สแกนเอกสารส่งเข้าอีเมล',
+    desc: 'ใช้เครื่องถ่ายเอกสารสแกนเป็น PDF แล้วส่งเข้าอีเมลของตัวเอง',
+    steps: [
+      { title: 'วางเอกสาร', body: 'วางเอกสารบนกระจก หรือใส่ในถาดป้อนกระดาษด้านบน' },
+      { title: 'เลือกเมนู Scan to Email', body: 'ที่หน้าจอเครื่อง กด "Scan" > "Email"' },
+      { title: 'ใส่อีเมลผู้รับ', body: 'พิมพ์อีเมลของคุณ หรือเลือกจากสมุดรายชื่อ' },
+      { title: 'กดเริ่มสแกน', body: 'เลือกไฟล์เป็น PDF แล้วกด Start ไฟล์จะเข้าอีเมลภายในไม่กี่นาที' }
+    ]
+  },
+  {
+    id: 'change-password', cat: 'account', updated: '[วันที่]',
+    title: 'เปลี่ยนรหัสผ่านคอมพิวเตอร์',
+    desc: 'การตั้งรหัสผ่านใหม่ให้ปลอดภัย และสิ่งที่ควรหลีกเลี่ยง',
+    note: 'ห้ามบอกรหัสผ่านกับผู้อื่น รวมถึงฝ่าย IT',
+    steps: [
+      { title: 'กด Ctrl + Alt + Delete', body: 'เลือก "Change a password"' },
+      { title: 'กรอกรหัสผ่านเดิมและรหัสใหม่', body: 'รหัสใหม่ควรยาวอย่างน้อย [จำนวน] ตัว มีตัวพิมพ์ใหญ่ เล็ก ตัวเลข และสัญลักษณ์' },
+      { title: 'ยืนยันและจดจำ', body: 'กด Enter เพื่อยืนยัน และอย่าจดรหัสผ่านแปะไว้ที่หน้าจอ' }
+    ]
+  },
+  {
+    id: 'wifi', cat: 'network', updated: '[วันที่]',
+    title: 'เชื่อมต่อ Wi-Fi ของบริษัท',
+    desc: 'เลือกเครือข่ายที่ถูกต้องสำหรับพนักงานและแขก',
+    steps: [
+      { title: 'เปิดรายการ Wi-Fi', body: 'คลิกไอคอน Wi-Fi มุมขวาล่างของจอ หรือในการตั้งค่ามือถือ' },
+      { title: 'เลือกเครือข่าย', body: 'พนักงาน: [ชื่อ WIFI พนักงาน]\nแขก: [ชื่อ WIFI แขก]' },
+      { title: 'กรอกรหัสผ่าน', body: 'ใส่รหัสผ่านที่ได้รับจากฝ่าย IT แล้วกด "เชื่อมต่อ"' }
+    ]
+  }
+];
+
+const FAQ = [
+  { q: 'ลืมรหัสผ่านอีเมล ต้องทำอย่างไร?', link: '#/contact' },
+  { q: 'ส่งอีเมลถึงกลุ่ม (Group) ไม่ได้', link: '#/manual/mail-group' },
+  { q: 'เครื่องพิมพ์ขึ้น Offline', link: '#/manual/printer-add' },
+  { q: 'ลงเวลาแล้วไม่ขึ้นในระบบ HRM', link: '#/manual/hrm-time' }
+];
+
+/* ===================== ส่วนทำงาน (ไม่ต้องแก้) ===================== */
+const app = document.getElementById('app');
+const state = { cat: 'all', query: '', step: 0, manualId: null };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const catOf = id => CATEGORIES.find(c => c.id === id) || { label: id, color: ['#EEF1F4', '#3A4552'] };
+const tag = id => { const c = catOf(id); return `<span class="tag" style="background:${c.color[0]};color:${c.color[1]}">${esc(c.label)}</span>`; };
+
+function renderHome(scrollTo) {
+  app.innerHTML = `
+  <section class="hero"><div class="wrap">
+    <h1>วันนี้ต้องการความช่วยเหลือเรื่องอะไร?</h1>
+    <p>ค้นหาคู่มือการใช้งานระบบต่าง ๆ ของบริษัท พร้อมขั้นตอนและภาพประกอบ</p>
+    <label for="q" class="sr">ค้นหาคู่มือ</label>
+    <div class="search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A6573" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="เช่น ตั้งค่าอีเมลในมือถือ, สแกนเอกสาร, ลืมรหัสผ่าน" value="${esc(state.query)}">
+      <button class="btn" id="qbtn" type="button">ค้นหา</button>
+    </div>
+    <div class="popular"><span>ค้นหาบ่อย:</span>${POPULAR.map(p => `<button type="button" data-pop="${esc(p)}">${esc(p)}</button>`).join('')}</div>
+  </div></section>
+  <main><div class="wrap">
+    <div class="cats" id="cats"></div>
+    <div class="listhead"><h2 id="listTitle"></h2><span class="count" id="count"></span></div>
+    <div class="grid" id="grid"></div>
+    <div id="empty"></div>
+    <section class="bottom">
+      <div class="box faq" id="faq"><h2>คำถามที่พบบ่อย</h2>${FAQ.map(f => `<a href="${esc(f.link)}">${esc(f.q)}</a>`).join('')}</div>
+      <div class="box contact" id="contact">
+        <h2 style="margin:0">ยังแก้ไม่ได้? ติดต่อ IT Support</h2>
+        <p>เวลาทำการ ${esc(SETTINGS.hours)}<br>โทรภายใน: ${esc(SETTINGS.phone)}<br>อีเมล: ${esc(SETTINGS.email)}</p>
+        <a class="btn" style="align-self:flex-start;color:#fff" href="${esc(SETTINGS.reportLink)}">แจ้งปัญหา</a>
+      </div>
+    </section>
+  </div></main>`;
+
+  const q = document.getElementById('q');
+  q.addEventListener('input', e => { state.query = e.target.value; renderList(); });
+  document.getElementById('qbtn').onclick = () => { renderList(); document.getElementById('grid').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  document.querySelectorAll('[data-pop]').forEach(b => b.onclick = () => { state.query = b.dataset.pop; state.cat = 'all'; q.value = state.query; renderCats(); renderList(); });
+  renderCats(); renderList();
+  if (scrollTo) setTimeout(() => document.getElementById(scrollTo)?.scrollIntoView({ behavior: 'smooth' }), 30);
+  else window.scrollTo(0, 0);
+}
+
+function renderCats() {
+  const el = document.getElementById('cats');
+  el.innerHTML = [{ id: 'all', label: 'ทั้งหมด' }, ...CATEGORIES]
+    .map(c => `<button type="button" data-cat="${c.id}" class="${state.cat === c.id ? 'on' : ''}">${esc(c.label)}</button>`).join('');
+  el.querySelectorAll('button').forEach(b => b.onclick = () => { state.cat = b.dataset.cat; renderCats(); renderList(); });
+}
+
+function renderList() {
+  const q = state.query.trim().toLowerCase();
+  const shown = MANUALS.filter(m => (state.cat === 'all' || m.cat === state.cat) &&
+    (!q || [m.title, m.desc, catOf(m.cat).label, ...m.steps.map(s => s.title + ' ' + s.body)].join(' ').toLowerCase().includes(q)));
+  document.getElementById('listTitle').textContent = 'คู่มือ' + (state.cat === 'all' ? 'ทั้งหมด' : catOf(state.cat).label);
+  document.getElementById('count').textContent = shown.length + ' รายการ';
+  document.getElementById('grid').innerHTML = shown.map(m => `
+    <a class="card" href="#/manual/${encodeURIComponent(m.id)}">
+      <div class="row">${tag(m.cat)}<span class="count">${m.steps.length} ขั้นตอน</span></div>
+      <h3>${esc(m.title)}</h3>
+      <p>${esc(m.desc)}</p>
+      <div class="go">อ่านคู่มือ →</div>
+    </a>`).join('');
+  document.getElementById('empty').innerHTML = shown.length ? '' :
+    `<div class="empty"><b>ไม่พบคู่มือที่ตรงกับคำค้นหา</b>ลองใช้คำอื่น หรือแจ้งฝ่าย IT เพื่อขอคู่มือเรื่องนี้</div>`;
+}
+
+function renderManual(id) {
+  const m = MANUALS.find(x => x.id === id);
+  if (!m) { location.hash = '#/'; return; }
+  if (state.manualId !== id) { state.manualId = id; state.step = 0; }
+  const n = m.steps.length, i = state.step, s = m.steps[i];
+  app.innerHTML = `
+  <div class="wrap reader">
+    <aside class="toc">
+      <div class="label">ในคู่มือนี้</div>
+      ${m.steps.map((st, k) => `<button type="button" data-step="${k}" class="${k === i ? 'on' : ''}">${k + 1}. ${esc(st.title)}</button>`).join('')}
+      <div style="margin-top:18px;padding-top:16px;border-top:1px solid #EEF1F4;font-size:14px;color:#4A5562">ความคืบหน้า ${i + 1} / ${n}</div>
+      <div class="bar"><div style="width:${(i + 1) / n * 100}%"></div></div>
+    </aside>
+    <article>
+      <div class="crumb"><a href="#/">คู่มือทั้งหมด</a> / ${esc(catOf(m.cat).label)}</div>
+      <div>
+        <h1>${esc(m.title)}</h1>
+        <p class="lead">${esc(m.desc)}</p>
+        <div class="meta">${tag(m.cat)}<span class="chip">${n} ขั้นตอน</span>${m.updated ? `<span class="chip">อัปเดต ${esc(m.updated)}</span>` : ''}</div>
+      </div>
+      ${m.note ? `<div class="note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A5A0B" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg><div><b>ก่อนเริ่ม:</b> ${esc(m.note)}</div></div>` : ''}
+      <section class="step">
+        <div class="head"><div class="num">${i + 1}</div><h2>${esc(s.title)}</h2></div>
+        <p class="body">${esc(s.body)}</p>
+        <div class="shot">${s.image ? `<img src="${esc(s.image)}" alt="ภาพประกอบ: ${esc(s.title)}">` : 'ภาพหน้าจอประกอบขั้นตอน'}</div>
+        <div class="nav">
+          <button type="button" class="btn ghost" id="prev" ${i === 0 ? 'disabled' : ''}>← ขั้นตอนก่อนหน้า</button>
+          <button type="button" class="btn" id="next">${i === n - 1 ? 'เสร็จสิ้น ✓' : 'ขั้นตอนถัดไป →'}</button>
+        </div>
+      </section>
+      <div class="feedback"><span id="fbText">คู่มือนี้ช่วยแก้ปัญหาของคุณได้ไหม?</span>
+        <div><button type="button" class="btn ghost" id="fbYes">ได้ ขอบคุณ</button><a class="btn ghost" href="#/contact" style="color:#2A3440">ยังไม่ได้ ติดต่อ IT</a></div>
+      </div>
+    </article>
+  </div>`;
+  const go = k => { state.step = k; renderManual(id); document.querySelector('.step').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
+  app.querySelectorAll('[data-step]').forEach(b => b.onclick = () => go(+b.dataset.step));
+  document.getElementById('prev').onclick = () => i > 0 && go(i - 1);
+  document.getElementById('next').onclick = () => i < n - 1 ? go(i + 1) : (location.hash = '#/');
+  document.getElementById('fbYes').onclick = () => { document.getElementById('fbText').textContent = 'ขอบคุณสำหรับความคิดเห็น 🙏'; };
+  window.scrollTo(0, 0);
+}
+
+function route() {
+  const h = location.hash.replace(/^#\/?/, '');
+  document.getElementById('navAll').classList.toggle('on', !h.startsWith('manual/'));
+  if (h.startsWith('manual/')) renderManual(decodeURIComponent(h.slice(7)));
+  else renderHome(h === 'faq' || h === 'contact' ? h : null);
+}
+window.addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
