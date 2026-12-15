@@ -2019,7 +2019,7 @@ const flatOf = m => m._flat || (m._flat = m.sections
   ? m.sections.flatMap((sec, si) => sec.steps.map((st, k) => ({ ...st, num: `${si + 1}.${k + 1}`, si, sec, first: k === 0 })))
   : m.steps.map((st, k) => ({ ...st, num: String(k + 1) })));
 const countText = m => m.sections ? `${m.sections.length} หัวข้อ` : `${m.steps.length} ขั้นตอน`;
-const IMG_VERSION = '2';   // เปลี่ยนเลขนี้เมื่อแก้รูป เพื่อให้เบราว์เซอร์โหลดรูปใหม่
+const IMG_VERSION = '3';   // เปลี่ยนเลขนี้เมื่อแก้รูป เพื่อให้เบราว์เซอร์โหลดรูปใหม่
 const imgsOf = s => (s.images || (s.image ? [s.image] : [])).map(u => u + (u.includes('?') ? '' : '?v=' + IMG_VERSION));
 document.addEventListener('click', e => {
   if (e.target.matches('.shots img')) { const z = document.createElement('div'); z.className = 'zoom'; z.innerHTML = `<img src="${e.target.getAttribute('src')}" alt="">`; z.onclick = () => z.remove(); document.body.appendChild(z); }
