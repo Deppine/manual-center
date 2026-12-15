@@ -114,6 +114,11 @@
   .feedback div{display:flex;gap:8px;flex-wrap:wrap}
 
   /* ---------- Export PDF ---------- */
+  .mhead{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-start;justify-content:space-between}
+  .exportbtn{display:inline-flex;align-items:center;gap:12px;padding:12px 20px;border-radius:12px;color:#fff;box-shadow:0 2px 8px rgba(11,92,173,.25);flex:none}
+  .exportbtn:hover{color:#fff}
+  .exportbtn span{display:flex;flex-direction:column;line-height:1.3;font-size:16px}
+  .exportbtn small{font-weight:400;font-size:13px;opacity:.85}
   .pdfbtn{display:inline-flex;align-items:center;gap:6px}
   .printbar{position:sticky;top:0;z-index:5;background:#FFF6E5;border-bottom:1px solid #F2D9A6}
   .printbar .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px;font-size:15px}
@@ -161,12 +166,6 @@
       <div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2.5z"/><path d="M8 7h7"/><path d="M8 11h5"/></svg></div>
       <div><b>ศูนย์คู่มือการใช้งาน</b><small>ฝ่าย IT Support</small></div>
     </a>
-    <nav class="top">
-      <a href="#/" id="navAll">คู่มือทั้งหมด</a>
-      <a href="#/faq">คำถามที่พบบ่อย</a>
-      <a href="#/contact">ติดต่อ IT</a>
-      <a href="#/print" class="pdfbtn" title="รวมคู่มือทั้งหมดเป็นไฟล์ PDF"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Export PDF</a>
-    </nav>
   </div>
 </header>
 
@@ -1076,11 +1075,16 @@ function renderManual(id) {
     </aside>
     <article>
       <div class="crumb"><a href="#/">คู่มือทั้งหมด</a> / ${esc(catOf(m.cat).label)}</div>
-      <div>
-        <h1>${esc(m.title)}</h1>
-        <p class="lead">${esc(m.desc)}</p>
-        <div class="meta">${tag(m.cat)}<span class="chip">${countText(m)}</span>${m.updated ? `<span class="chip">อัปเดต ${esc(m.updated)}</span>` : ''}
-          <a class="chip pdfbtn" style="background:var(--blue-soft);color:var(--blue);font-weight:600" href="#/print/${encodeURIComponent(m.id)}">⤓ Export PDF คู่มือนี้</a></div>
+      <div class="mhead">
+        <div style="flex:1 1 360px;min-width:0">
+          <h1>${esc(m.title)}</h1>
+          <p class="lead">${esc(m.desc)}</p>
+          <div class="meta">${tag(m.cat)}<span class="chip">${countText(m)}</span>${m.updated ? `<span class="chip">อัปเดต ${esc(m.updated)}</span>` : ''}</div>
+        </div>
+        <a class="btn exportbtn" href="#/print/${encodeURIComponent(m.id)}" title="ดาวน์โหลดคู่มือนี้ทั้งเล่มเป็นไฟล์ PDF">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 12v6"/><path d="m9 15 3 3 3-3"/></svg>
+          <span>ดาวน์โหลด PDF<small>คู่มือนี้ทั้งเล่ม</small></span>
+        </a>
       </div>
       ${m.note ? `<div class="note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A5A0B" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg><div><b>ก่อนเริ่ม:</b> ${esc(m.note)}</div></div>` : ''}
       <section class="step">
@@ -1165,7 +1169,6 @@ function renderPrint(id) {
 
 function route() {
   const h = location.hash.replace(/^#\/?/, '');
-  document.getElementById('navAll').classList.toggle('on', !h.startsWith('manual/'));
   if (h === 'print' || h.startsWith('print/')) return renderPrint(h.startsWith('print/') ? decodeURIComponent(h.slice(6)) : null);
   if (h.startsWith('manual/')) renderManual(decodeURIComponent(h.slice(7)));
   else renderHome(h === 'faq' || h === 'contact' ? h : null);
