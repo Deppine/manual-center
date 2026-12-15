@@ -166,6 +166,10 @@
       <div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2.5z"/><path d="M8 7h7"/><path d="M8 11h5"/></svg></div>
       <div><b>ศูนย์คู่มือการใช้งาน</b><small>ฝ่าย IT Support</small></div>
     </a>
+    <nav class="top">
+      <a href="#/" id="navAll">คู่มือทั้งหมด</a>
+      <a href="#/faq" id="navFaq">คำถามที่พบบ่อย</a>
+    </nav>
   </div>
 </header>
 
@@ -1011,7 +1015,7 @@ function renderHome(scrollTo) {
     <div class="grid" id="grid"></div>
     <div id="empty"></div>
     <section class="bottom">
-      ${FAQ.length ? `<div class="box faq" id="faq"><h2>คำถามที่พบบ่อย</h2>${FAQ.map(f => `<a href="${esc(f.link)}">${esc(f.q)}</a>`).join('')}</div>` : ''}
+      <div class="box faq" id="faq"><h2>คำถามที่พบบ่อย</h2>${FAQ.length ? FAQ.map(f => `<a href="${esc(f.link)}">${esc(f.q)}</a>`).join('') : '<p style="margin:0;color:#5A6573;font-size:15px">ยังไม่มีคำถามที่พบบ่อย</p>'}</div>
       <div class="box contact" id="contact">
         <h2 style="margin:0">ยังแก้ไม่ได้? ติดต่อ IT Support</h2>
         <p>เวลาทำการ ${esc(SETTINGS.hours)}<br>โทรภายใน: ${esc(SETTINGS.phone)}<br>อีเมล: ${esc(SETTINGS.email)}</p>
@@ -1169,6 +1173,8 @@ function renderPrint(id) {
 
 function route() {
   const h = location.hash.replace(/^#\/?/, '');
+  document.getElementById('navAll').classList.toggle('on', h === '' );
+  document.getElementById('navFaq').classList.toggle('on', h === 'faq');
   if (h === 'print' || h.startsWith('print/')) return renderPrint(h.startsWith('print/') ? decodeURIComponent(h.slice(6)) : null);
   if (h.startsWith('manual/')) renderManual(decodeURIComponent(h.slice(7)));
   else renderHome(h === 'faq' || h === 'contact' ? h : null);
