@@ -1085,7 +1085,7 @@ function renderManual(id) {
           <p class="lead">${esc(m.desc)}</p>
           <div class="meta">${tag(m.cat)}<span class="chip">${countText(m)}</span>${m.updated ? `<span class="chip">อัปเดต ${esc(m.updated)}</span>` : ''}</div>
         </div>
-        <a class="btn exportbtn" href="#/print/${encodeURIComponent(m.id)}" title="ดาวน์โหลดคู่มือนี้ทั้งเล่มเป็นไฟล์ PDF">
+        <a class="btn exportbtn" href="pdf/${encodeURIComponent(m.id)}.pdf?v=${Date.now()}" download="${esc(m.title)}.pdf" title="ดาวน์โหลดคู่มือนี้ทั้งเล่มเป็นไฟล์ PDF">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 12v6"/><path d="m9 15 3 3 3-3"/></svg>
           <span>ดาวน์โหลด PDF<small>คู่มือนี้ทั้งเล่ม</small></span>
         </a>
