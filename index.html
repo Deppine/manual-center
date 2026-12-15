@@ -113,6 +113,38 @@
   .feedback{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;font-size:15px}
   .feedback div{display:flex;gap:8px;flex-wrap:wrap}
 
+  /* ---------- Export PDF ---------- */
+  .pdfbtn{display:inline-flex;align-items:center;gap:6px}
+  .printbar{position:sticky;top:0;z-index:5;background:#FFF6E5;border-bottom:1px solid #F2D9A6}
+  .printbar .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px;font-size:15px}
+  .printdoc{max-width:860px;margin:24px auto 56px;background:#fff;padding:48px 56px;border:1px solid var(--line);border-radius:12px}
+  .printdoc .cover{min-height:70vh;display:flex;flex-direction:column;justify-content:center;gap:14px;border-bottom:4px solid var(--navy);margin-bottom:32px}
+  .printdoc .cover h1{font-size:40px;margin:0;line-height:1.25}
+  .printdoc .cover p{margin:0;color:#4A5562;font-size:17px}
+  .printdoc .ptoc h2{font-size:24px;margin:0 0 12px}
+  .printdoc .ptoc ol{margin:0;padding-left:22px;line-height:2}
+  .printdoc .ptoc ol ol{padding-left:22px;line-height:1.8;color:#4A5562}
+  .printdoc .manual{break-before:page;page-break-before:always}
+  .printdoc .manual > h1{font-size:30px;margin:0 0 6px;padding-bottom:10px;border-bottom:3px solid #D9A441}
+  .printdoc .psec{margin-top:28px}
+  .printdoc .psec > h2{font-size:24px;margin:0 0 10px;color:var(--navy)}
+  .printdoc .pstep{margin:18px 0 8px;display:flex;flex-direction:column;gap:12px}
+  .printdoc .pstep h3{font-size:18px;margin:0;color:#8A5A00}
+  .printdoc .pstep .body{font-size:15px;margin:0;line-height:1.8;white-space:pre-line;color:#2A3440}
+  .printdoc .psec + .psec{break-before:page;page-break-before:always}
+  .printdoc .psec:first-of-type{margin-top:20px}
+  .printdoc .shots img{cursor:default;max-height:520px}
+  .printdoc .tbl tr, .printdoc .shots img, .printdoc .callout{break-inside:avoid;page-break-inside:avoid}
+  .printdoc h2, .printdoc h3{break-after:avoid;page-break-after:avoid}
+  @page{size:A4;margin:14mm 14mm 16mm}
+  @media print{
+    body{background:#fff}
+    header, .printbar, .noprint{display:none !important}
+    .printdoc{margin:0;padding:0;border:0;border-radius:0;max-width:none}
+    .printdoc .cover{min-height:240mm}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    a{color:inherit}
+  }
   @media (max-width:700px){
     .hero h1{font-size:30px}
     article h1{font-size:26px}
@@ -133,6 +165,7 @@
       <a href="#/" id="navAll">คู่มือทั้งหมด</a>
       <a href="#/faq">คำถามที่พบบ่อย</a>
       <a href="#/contact">ติดต่อ IT</a>
+      <a href="#/print" class="pdfbtn" title="รวมคู่มือทั้งหมดเป็นไฟล์ PDF"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Export PDF</a>
     </nav>
   </div>
 </header>
@@ -1046,7 +1079,8 @@ function renderManual(id) {
       <div>
         <h1>${esc(m.title)}</h1>
         <p class="lead">${esc(m.desc)}</p>
-        <div class="meta">${tag(m.cat)}<span class="chip">${countText(m)}</span>${m.updated ? `<span class="chip">อัปเดต ${esc(m.updated)}</span>` : ''}</div>
+        <div class="meta">${tag(m.cat)}<span class="chip">${countText(m)}</span>${m.updated ? `<span class="chip">อัปเดต ${esc(m.updated)}</span>` : ''}
+          <a class="chip pdfbtn" style="background:var(--blue-soft);color:var(--blue);font-weight:600" href="#/print/${encodeURIComponent(m.id)}">⤓ Export PDF คู่มือนี้</a></div>
       </div>
       ${m.note ? `<div class="note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A5A0B" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg><div><b>ก่อนเริ่ม:</b> ${esc(m.note)}</div></div>` : ''}
       <section class="step">
@@ -1076,9 +1110,63 @@ function renderManual(id) {
   window.scrollTo(0, 0);
 }
 
+/* ---------- Export PDF: แสดงคู่มือทั้งหมดแบบเอกสาร แล้วสั่งพิมพ์ (เลือก "บันทึกเป็น PDF") ---------- */
+function stepHTML(st, num) {
+  const imgs = imgsOf(st);
+  return `<div class="pstep">
+    <h3>${esc(num)} ${esc(st.title)}</h3>
+    ${st.body ? `<p class="body">${esc(st.body)}</p>` : ''}
+    ${st.table ? `<div class="tbl"><table><thead><tr>${st.table.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${st.table.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
+    ${st.tip ? `<div class="callout tip"><b>ข้อแนะนำ:</b> ${esc(st.tip)}</div>` : ''}
+    ${st.warn ? `<div class="callout warn"><b>สำคัญ:</b> ${esc(st.warn)}</div>` : ''}
+    ${imgs.length ? `<div class="shots">${imgs.map(src => `<img src="${esc(src)}" alt="ภาพประกอบ: ${esc(st.title)}">`).join('')}</div>` : ''}
+  </div>`;
+}
+function renderPrint(id) {
+  const list = id ? MANUALS.filter(m => m.id === id) : MANUALS;
+  if (!list.length) { app.innerHTML = `<div class="wrap" style="padding:40px 24px"><div class="empty"><b>ยังไม่มีคู่มือให้ Export</b></div></div>`; return; }
+  const today = new Date().toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' });
+  const title = id ? list[0].title : 'คู่มือการใช้งานระบบ';
+  const tocItem = m => `<li><a href="#p-${esc(m.id)}">${esc(m.title)}</a>${m.sections ? `<ol>${m.sections.map(sec => `<li>${esc(sec.title)}</li>`).join('')}</ol>` : ''}</li>`;
+  const manualHTML = m => `<section class="manual" id="p-${esc(m.id)}">
+    <h1>${esc(m.title)}</h1>
+    <p class="lead">${esc(m.desc)}</p>
+    ${m.note ? `<div class="callout warn" style="margin-top:14px"><b>ก่อนเริ่ม:</b> ${esc(m.note)}</div>` : ''}
+    ${m.sections
+      ? m.sections.map((sec, si) => `<div class="psec"><h2>${si + 1}. ${esc(sec.title)}</h2>
+          ${sec.note ? `<div class="callout warn"><b>สำคัญ:</b> ${esc(sec.note)}</div>` : ''}
+          ${sec.steps.map((st, k) => stepHTML(st, `${si + 1}.${k + 1}`)).join('')}</div>`).join('')
+      : `<div class="psec">${m.steps.map((st, k) => stepHTML(st, `${k + 1}.`)).join('')}</div>`}
+  </section>`;
+  app.innerHTML = `
+  <div class="printbar"><div class="wrap">
+    <span>กำลังเตรียมไฟล์ PDF… ในหน้าต่างพิมพ์ให้เลือกปลายทางเป็น <b>"บันทึกเป็น PDF" (Save as PDF)</b></span>
+    <span style="display:flex;gap:8px"><a class="btn ghost" style="color:#2A3440" href="${id ? '#/manual/' + encodeURIComponent(id) : '#/'}">← กลับ</a><button type="button" class="btn" id="doPrint">พิมพ์ / บันทึกเป็น PDF</button></span>
+  </div></div>
+  <div class="printdoc">
+    <div class="cover">
+      <div style="font-size:15px;font-weight:600;color:#8A5A00">ศูนย์คู่มือการใช้งาน · ฝ่าย IT Support</div>
+      <h1>${esc(title)}</h1>
+      <p>${id ? esc(list[0].desc) : `รวมคู่มือ ${list.length} เรื่อง`}</p>
+      <p style="font-size:15px">ส่งออกเมื่อ ${esc(today)}</p>
+    </div>
+    <div class="ptoc"><h2>สารบัญ</h2><ol>${id && list[0].sections ? list[0].sections.map(sec => `<li>${esc(sec.title)}</li>`).join('') : list.map(tocItem).join('')}</ol></div>
+    ${list.map(manualHTML).join('')}
+  </div>`;
+  window.scrollTo(0, 0);
+  const doPrint = () => window.print();
+  document.getElementById('doPrint').onclick = doPrint;
+  // รอรูปโหลดครบก่อนเปิดหน้าต่างพิมพ์
+  const imgs = [...app.querySelectorAll('.printdoc img')];
+  Promise.all(imgs.map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })))
+    .then(() => (document.fonts ? document.fonts.ready : 0))
+    .then(() => setTimeout(doPrint, 300));
+}
+
 function route() {
   const h = location.hash.replace(/^#\/?/, '');
   document.getElementById('navAll').classList.toggle('on', !h.startsWith('manual/'));
+  if (h === 'print' || h.startsWith('print/')) return renderPrint(h.startsWith('print/') ? decodeURIComponent(h.slice(6)) : null);
   if (h.startsWith('manual/')) renderManual(decodeURIComponent(h.slice(7)));
   else renderHome(h === 'faq' || h === 'contact' ? h : null);
 }
